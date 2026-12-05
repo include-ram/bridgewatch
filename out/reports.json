@@ -14,23 +14,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "61": {
     "value": "3",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SERIOUS"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -94,7 +99,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Deck: Spalls with exposed rebar in wheel paths (approximately 183 SF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Beams/girders: Section loss on bottom flanges near bearings (approximately 18 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in poor condition. Abutments: Spalled bridge seat; bearing area reduced (approximately 143 SF). CHANNEL: Overall the channel is in serious condition. Channel: Bank erosion near abutment (approximately 365 LF). Scour: Following the July 29, 2026 flood, undermining up to 2 ft deep beneath the west abutment footing; riprap displaced downstream. (approximately 18 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -112,23 +125,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -195,7 +213,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Joints: Joint seal torn; debris-filled; leaking onto bearings (approximately 554 LF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Bearings: Bearings frozen and tipped; masonry plate corroded (approximately 19 EA). Beams/girders: Section loss on bottom flanges near bearings (approximately 31 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Piers: Pier cap spalling with exposed rebar (approximately 217 SF). CHANNEL: Overall the channel is in fair condition. Scour: Undermining at abutment footing (approximately 279 LF). Channel: Bank erosion near abutment (approximately 294 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -213,23 +239,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -296,7 +327,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Wearing surface: Potholes and delaminated patches (approximately 318 SF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Bearings: Bearings frozen and tipped; masonry plate corroded (approximately 23 EA). Beams/girders: Section loss on bottom flanges near bearings (approximately 8 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Abutments: Vertical cracks with efflorescence at abutment stem (approximately 540 LF). CHANNEL: Overall the channel is in fair condition. Scour: Undermining at abutment footing (approximately 372 LF). Channel: Debris accumulation at upstream face (approximately 29 EA).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -314,23 +353,28 @@
   "ratings": {
    "58": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "59": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -426,7 +470,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in fair condition. Railing: Railing posts loose; section collision-damaged (approximately 26 LF). Joints: Joint seal torn; debris-filled; leaking onto bearings (approximately 421 LF). SUPERSTRUCTURE: Overall the superstructure is in poor condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 4 EA). Bearings: Bearings frozen and tipped; masonry plate corroded (approximately 3 EA). Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 28 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. Piers: Pier cap spalling with exposed rebar (approximately 281 SF). CHANNEL: Overall the channel is in good condition. Scour: Undermining at abutment footing (approximately 316 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -444,23 +496,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -497,7 +554,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Deck: Map cracking and efflorescence on underside (approximately 555 SF). SUPERSTRUCTURE: Overall the superstructure is in good condition. Beams/girders: Section loss on bottom flanges near bearings (approximately 9 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Wingwalls: Wingwall rotation and open joint (approximately 32 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -515,23 +580,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -588,7 +658,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Railing: Railing posts loose; section collision-damaged (approximately 559 LF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 39 EA). Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 141 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in fair condition. Piers: Pier cap spalling with exposed rebar (approximately 242 SF). Wingwalls: Wingwall rotation and open joint (approximately 494 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -606,23 +684,28 @@
   "ratings": {
    "58": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "59": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "60": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "61": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -679,7 +762,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Wearing surface: Potholes and delaminated patches (approximately 520 SF). SUPERSTRUCTURE: Overall the superstructure is in good condition. Beams/girders: Section loss on bottom flanges near bearings (approximately 37 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in fair condition. Abutments: Vertical cracks with efflorescence at abutment stem (approximately 425 LF). Piers: Pier cap spalling with exposed rebar (approximately 348 SF). CHANNEL: Overall the channel is in satisfactory condition. Channel: Debris accumulation at upstream face (approximately 10 EA).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -697,23 +788,28 @@
   "ratings": {
    "58": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -837,7 +933,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in poor condition. Deck: Map cracking and efflorescence on underside (approximately 588 SF). Deck: Spalls with exposed rebar in wheel paths (approximately 48 SF). Joints: Joint seal torn; debris-filled; leaking onto bearings (approximately 257 LF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Beams/girders: Section loss on bottom flanges near bearings (approximately 32 EA). Diaphragms: Diaphragm connections with rusted-through bolts (approximately 13 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in poor condition. Wingwalls: Wingwall rotation and open joint (approximately 254 LF). Piers: Pier cap spalling with exposed rebar (approximately 195 SF). Abutments: Spalled bridge seat; bearing area reduced (approximately 350 SF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -855,23 +959,28 @@
   "ratings": {
    "58": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -957,7 +1066,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in fair condition. Deck: Partial-depth deck repair required over 240 SF of delaminated concrete; full-depth repair at 35 SY near joints. (approximately 240 SF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 19 EA). Bearings: Replace 4 elastomeric bearings; jack superstructure. (approximately 4 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in poor condition. Abutments: Spalled bridge seat; bearing area reduced (approximately 366 SF). Wingwalls: Wingwall rotation and open joint (approximately 455 LF). Abutments: Vertical cracks with efflorescence at abutment stem (approximately 352 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -975,23 +1092,28 @@
   "ratings": {
    "58": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "59": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "60": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -1143,7 +1265,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in poor condition. Deck: Spalls with exposed rebar in wheel paths (approximately 166 SF). Deck: Map cracking and efflorescence on underside (approximately 415 SF). Joints: Joint seal torn; debris-filled; leaking onto bearings (approximately 405 LF). SUPERSTRUCTURE: Overall the superstructure is in poor condition. Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 390 LF). Diaphragms: Diaphragm connections with rusted-through bolts (approximately 36 EA). Beams/girders: Section loss on bottom flanges near bearings (approximately 25 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in poor condition. Wingwalls: Wingwall rotation and open joint (approximately 252 LF). Abutments: Vertical cracks with efflorescence at abutment stem (approximately 277 LF). Abutments: Spalled bridge seat; bearing area reduced (approximately 406 SF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -1161,23 +1291,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -1241,7 +1376,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Railing: Railing posts loose; section collision-damaged (approximately 596 LF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Beams/girders: Section loss on bottom flanges near bearings (approximately 5 EA). Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 27 LF). Beams/girders: Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised. (approximately 1 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. Abutments: Vertical cracks with efflorescence at abutment stem (approximately 243 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -1259,23 +1402,28 @@
   "ratings": {
    "58": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -1342,7 +1490,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in fair condition. Joints: Joint seal torn; debris-filled; leaking onto bearings (approximately 254 LF). Deck: Map cracking and efflorescence on underside (approximately 171 SF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Bearings: Bearings frozen and tipped; masonry plate corroded (approximately 14 EA). Beams/girders: Section loss on bottom flanges near bearings (approximately 10 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in fair condition. Abutments: Spalled bridge seat; bearing area reduced (approximately 563 SF). Wingwalls: Wingwall rotation and open joint (approximately 272 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -1360,23 +1516,28 @@
   "ratings": {
    "58": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -1452,7 +1613,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Deck: Map cracking and efflorescence on underside (approximately 507 SF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 296 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in poor condition. Abutments: Spalled bridge seat; bearing area reduced (approximately 216 SF). Piers: Pier cap spalling with exposed rebar (approximately 131 SF). Abutments: Vertical cracks with efflorescence at abutment stem (approximately 169 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -1470,23 +1639,28 @@
   "ratings": {
    "58": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -1600,7 +1774,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in poor condition. Wearing surface: Potholes and delaminated patches (approximately 217 SF). Deck: Map cracking and efflorescence on underside (approximately 565 SF). Joints: Joint seal torn; debris-filled; leaking onto bearings (approximately 218 LF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 27 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in poor condition. Piers: Pier cap spalling with exposed rebar (approximately 75 SF). Abutments: Spalled bridge seat; bearing area reduced (approximately 160 SF). Abutments: Vertical cracks with efflorescence at abutment stem (approximately 473 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -1618,23 +1800,28 @@
   "ratings": {
    "58": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -1746,7 +1933,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in fair condition. Wearing surface: Potholes and delaminated patches (approximately 358 SF). Deck: Spalls with exposed rebar in wheel paths (approximately 425 SF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Bearings: Bearings frozen and tipped; masonry plate corroded (approximately 6 EA). Beams/girders: Section loss on bottom flanges near bearings (approximately 8 EA). Load rating: Re-rating with measured section loss indicates posting required: H 20 tons, 3S2 33 tons. Recommend posting signs be installed. (approximately 1 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in poor condition. Wingwalls: Wingwall rotation and open joint (approximately 390 LF). Abutments: Spalled bridge seat; bearing area reduced (approximately 546 SF). Abutments: Vertical cracks with efflorescence at abutment stem (approximately 225 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -1764,23 +1959,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -1817,7 +2017,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Deck: Spalls with exposed rebar in wheel paths (approximately 548 SF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 14 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Abutments: Spalled bridge seat; bearing area reduced (approximately 511 SF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -1835,23 +2043,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -1888,7 +2101,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Joints: Joint seal torn; debris-filled; leaking onto bearings (approximately 35 LF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Beams/girders: Section loss on bottom flanges near bearings (approximately 39 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Wingwalls: Wingwall rotation and open joint (approximately 187 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -1906,23 +2127,28 @@
   "ratings": {
    "58": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -1979,7 +2205,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in fair condition. Wearing surface: Potholes and delaminated patches (approximately 41 SF). Deck: Map cracking and efflorescence on underside (approximately 300 SF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Beams/girders: Section loss on bottom flanges near bearings (approximately 6 EA). Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 141 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. Piers: Pier cap spalling with exposed rebar (approximately 208 SF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -1997,23 +2231,28 @@
   "ratings": {
    "58": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -2037,7 +2276,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in fair condition. No significant changes since the previous inspection. SUPERSTRUCTURE: Overall the superstructure is in fair condition. No significant changes since the previous inspection. SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in poor condition. Piers: Pier 1 cap: large spall with exposed and section-lost rebar; bearing seat cracked. Not consistent with routine report rating. (approximately 45 SF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -2055,23 +2302,28 @@
   "ratings": {
    "58": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -2118,7 +2370,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in fair condition. Wearing surface: Potholes and delaminated patches (approximately 140 SF). Railing: Railing posts loose; section collision-damaged (approximately 348 LF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Bearings: Bearings frozen and tipped; masonry plate corroded (approximately 39 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. Piers: Pier cap spalling with exposed rebar (approximately 62 SF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -2136,23 +2396,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "3",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SERIOUS"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -2228,7 +2493,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Railing: Railing posts loose; section collision-damaged (approximately 154 LF). SUPERSTRUCTURE: Overall the superstructure is in serious condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 11 EA). Beams/girders: Section loss on bottom flanges near bearings (approximately 11 EA). Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 86 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. Abutments: Spalled bridge seat; bearing area reduced (approximately 195 SF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 6,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 6 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -2246,23 +2519,28 @@
   "ratings": {
    "58": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -2299,7 +2577,15 @@
   ],
   "recommendations": [],
   "remarks": "SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 90 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. Wingwalls: Wingwall rotation and open joint (approximately 268 LF). CHANNEL: Overall the channel is in satisfactory condition. Channel: Debris accumulation at upstream face (approximately 38 EA).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -2317,23 +2603,28 @@
   "ratings": {
    "58": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -2429,7 +2720,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in fair condition. Railing: Railing posts loose; section collision-damaged (approximately 188 LF). Deck: Map cracking and efflorescence on underside (approximately 375 SF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 462 LF). Beams/girders: Section loss on bottom flanges near bearings (approximately 35 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in poor condition. Abutments: Vertical cracks with efflorescence at abutment stem (approximately 512 LF). Abutments: Spalled bridge seat; bearing area reduced (approximately 137 SF). Wingwalls: Wingwall rotation and open joint (approximately 283 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -2447,23 +2746,28 @@
   "ratings": {
    "58": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "61": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -2597,7 +2901,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in poor condition. Joints: Joint seal torn; debris-filled; leaking onto bearings (approximately 122 LF). Wearing surface: Potholes and delaminated patches (approximately 435 SF). Deck: Map cracking and efflorescence on underside (approximately 120 SF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 39 EA). Beams/girders: Section loss on bottom flanges near bearings (approximately 23 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in poor condition. Piers: Pier cap spalling with exposed rebar (approximately 492 SF). Abutments: Vertical cracks with efflorescence at abutment stem (approximately 392 LF). Abutments: Spalled bridge seat; bearing area reduced (approximately 489 SF). CHANNEL: Overall the channel is in satisfactory condition. Channel: Bank erosion near abutment (approximately 558 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -2615,23 +2927,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -2668,7 +2985,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Deck: Spalls with exposed rebar in wheel paths (approximately 389 SF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 9 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Piers: Pier cap spalling with exposed rebar (approximately 169 SF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -2686,23 +3011,28 @@
   "ratings": {
    "58": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -2798,7 +3128,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in poor condition. Deck: Spalls with exposed rebar in wheel paths (approximately 267 SF). Deck: Map cracking and efflorescence on underside (approximately 53 SF). Wearing surface: Potholes and delaminated patches (approximately 127 SF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Bearings: Bearings frozen and tipped; masonry plate corroded (approximately 33 EA). Diaphragms: Diaphragm connections with rusted-through bolts (approximately 24 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in fair condition. Abutments: Vertical cracks with efflorescence at abutment stem (approximately 54 LF). Abutments: Spalled bridge seat; bearing area reduced (approximately 307 SF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -2816,23 +3154,28 @@
   "ratings": {
    "58": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -2869,7 +3212,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Wearing surface: Potholes and delaminated patches (approximately 360 SF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 20 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. Piers: Pier cap spalling with exposed rebar (approximately 112 SF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -2887,23 +3238,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -2940,7 +3296,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Wearing surface: Potholes and delaminated patches (approximately 344 SF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 455 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. Abutments: Spalled bridge seat; bearing area reduced (approximately 338 SF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -2958,23 +3322,28 @@
   "ratings": {
    "58": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "59": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -3028,7 +3397,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Deck: Map cracking and efflorescence on underside (approximately 258 SF). Signs: Graffiti on east parapet; object marker sign faded. (approximately 2 EA). SUPERSTRUCTURE: Overall the superstructure is in good condition. Bearings: Bearings frozen and tipped; masonry plate corroded (approximately 26 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Abutments: Vertical cracks with efflorescence at abutment stem (approximately 43 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -3046,23 +3423,28 @@
   "ratings": {
    "58": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "59": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -3099,7 +3481,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Deck: Spalls with exposed rebar in wheel paths (approximately 573 SF). SUPERSTRUCTURE: Overall the superstructure is in good condition. Beams/girders: Section loss on bottom flanges near bearings (approximately 19 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Abutments: Vertical cracks with efflorescence at abutment stem (approximately 491 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -3117,23 +3507,28 @@
   "ratings": {
    "58": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "59": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -3170,7 +3565,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Deck: Map cracking and efflorescence on underside (approximately 397 SF). SUPERSTRUCTURE: Overall the superstructure is in good condition. Beams/girders: Section loss on bottom flanges near bearings (approximately 33 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Abutments: Vertical cracks with efflorescence at abutment stem (approximately 584 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -3188,23 +3591,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -3241,7 +3649,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Deck: Spalls with exposed rebar in wheel paths (approximately 62 SF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 17 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Abutments: Vertical cracks with efflorescence at abutment stem (approximately 429 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -3259,23 +3675,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -3312,7 +3733,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Joints: Joint seal torn; debris-filled; leaking onto bearings (approximately 278 LF). SUPERSTRUCTURE: Overall the superstructure is in good condition. Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 242 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Abutments: Spalled bridge seat; bearing area reduced (approximately 436 SF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -3330,23 +3759,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -3383,7 +3817,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Railing: Railing posts loose; section collision-damaged (approximately 34 LF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 24 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Piers: Pier cap spalling with exposed rebar (approximately 98 SF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -3401,23 +3843,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -3454,7 +3901,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Joints: Joint seal torn; debris-filled; leaking onto bearings (approximately 430 LF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 581 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. Abutments: Spalled bridge seat; bearing area reduced (approximately 122 SF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -3472,23 +3927,28 @@
   "ratings": {
    "58": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "59": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -3525,7 +3985,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Deck: Map cracking and efflorescence on underside (approximately 537 SF). SUPERSTRUCTURE: Overall the superstructure is in good condition. Beams/girders: Section loss on bottom flanges near bearings (approximately 22 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Wingwalls: Wingwall rotation and open joint (approximately 344 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -3543,23 +4011,28 @@
   "ratings": {
    "58": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "59": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -3596,7 +4069,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Deck: Spalls with exposed rebar in wheel paths (approximately 233 SF). SUPERSTRUCTURE: Overall the superstructure is in good condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 28 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Abutments: Vertical cracks with efflorescence at abutment stem (approximately 394 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -3614,23 +4095,28 @@
   "ratings": {
    "58": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -3736,7 +4222,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in poor condition. Wearing surface: Potholes and delaminated patches (approximately 234 SF). Deck: Spalls with exposed rebar in wheel paths (approximately 437 SF). Railing: Railing posts loose; section collision-damaged (approximately 108 LF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Beams/girders: Section loss on bottom flanges near bearings (approximately 20 EA). Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 416 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. Wingwalls: Wingwall rotation and open joint (approximately 25 LF). CHANNEL: Overall the channel is in fair condition. Channel: Debris accumulation at upstream face (approximately 18 EA). Scour: Undermining at abutment footing (approximately 216 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -3754,23 +4248,28 @@
   "ratings": {
    "58": {
     "value": "3",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SERIOUS"
    },
    "59": {
     "value": "3",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SERIOUS"
    },
    "60": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -3894,7 +4393,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in serious condition. Wearing surface: Potholes and delaminated patches (approximately 69 SF). Deck: Map cracking and efflorescence on underside (approximately 266 SF). Railing: Railing posts loose; section collision-damaged (approximately 74 LF). SUPERSTRUCTURE: Overall the superstructure is in serious condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 23 EA). Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 528 LF). Bearings: Bearings frozen and tipped; masonry plate corroded (approximately 28 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in fair condition. Abutments: Vertical cracks with efflorescence at abutment stem (approximately 471 LF). Wingwalls: Wingwall rotation and open joint (approximately 519 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 6,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 6 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -3912,23 +4419,28 @@
   "ratings": {
    "58": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "61": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -4034,7 +4546,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in poor condition. Wearing surface: Potholes and delaminated patches (approximately 410 SF). Joints: Joint seal torn; debris-filled; leaking onto bearings (approximately 563 LF). Deck: Map cracking and efflorescence on underside (approximately 176 SF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 21 EA). Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 441 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in fair condition. Abutments: Vertical cracks with efflorescence at abutment stem (approximately 276 LF). Piers: Pier cap spalling with exposed rebar (approximately 464 SF). CHANNEL: Overall the channel is in good condition. Channel: Debris accumulation at upstream face (approximately 14 EA).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -4052,23 +4572,28 @@
   "ratings": {
    "58": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "61": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -4212,7 +4737,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in poor condition. Deck: Map cracking and efflorescence on underside (approximately 578 SF). Deck: Spalls with exposed rebar in wheel paths (approximately 559 SF). Joints: Joint seal torn; debris-filled; leaking onto bearings (approximately 63 LF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Bearings: Bearings frozen and tipped; masonry plate corroded (approximately 18 EA). Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 299 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in fair condition. Abutments: Vertical cracks with efflorescence at abutment stem (approximately 83 LF). Abutments: Spalled bridge seat; bearing area reduced (approximately 70 SF). CHANNEL: Overall the channel is in poor condition. Scour: Undermining at abutment footing (approximately 480 LF). Channel: Debris accumulation at upstream face (approximately 28 EA). Channel: Bank erosion near abutment (approximately 360 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -4230,23 +4763,28 @@
   "ratings": {
    "58": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "61": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -4380,7 +4918,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in poor condition. Deck: Spalls with exposed rebar in wheel paths (approximately 577 SF). Wearing surface: Potholes and delaminated patches (approximately 474 SF). Deck: Map cracking and efflorescence on underside (approximately 214 SF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 304 LF). Beams/girders: Section loss on bottom flanges near bearings (approximately 35 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in poor condition. Wingwalls: Wingwall rotation and open joint (approximately 576 LF). Abutments: Vertical cracks with efflorescence at abutment stem (approximately 409 LF). Abutments: Spalled bridge seat; bearing area reduced (approximately 318 SF). CHANNEL: Overall the channel is in good condition. Channel: Bank erosion near abutment (approximately 558 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -4398,23 +4944,28 @@
   "ratings": {
    "58": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "59": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -4471,7 +5022,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Deck: Spalls with exposed rebar in wheel paths (approximately 314 SF). SUPERSTRUCTURE: Overall the superstructure is in good condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 5 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. Piers: Pier cap spalling with exposed rebar (approximately 180 SF). CHANNEL: Overall the channel is in fair condition. Scour: Undermining at abutment footing (approximately 153 LF). Channel: Bank erosion near abutment (approximately 518 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -4489,23 +5048,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "2",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "CRITICAL"
    },
    "60": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "61": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -4639,7 +5203,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Wearing surface: Potholes and delaminated patches (approximately 241 SF). SUPERSTRUCTURE: Overall the superstructure is in critical condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 5 EA). Beams/girders: Section loss on bottom flanges near bearings (approximately 37 EA). Bearings: Bearings frozen and tipped; masonry plate corroded (approximately 25 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in fair condition. Wingwalls: Wingwall rotation and open joint (approximately 65 LF). Piers: Pier cap spalling with exposed rebar (approximately 485 SF). CHANNEL: Overall the channel is in poor condition. Channel: Bank erosion near abutment (approximately 370 LF). Channel: Debris accumulation at upstream face (approximately 21 EA). Scour: Undermining at abutment footing (approximately 547 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -4657,23 +5229,28 @@
   "ratings": {
    "58": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -4720,7 +5297,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Deck: Map cracking and efflorescence on underside (approximately 163 SF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 25 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Wingwalls: Wingwall rotation and open joint (approximately 74 LF). CHANNEL: Overall the channel is in satisfactory condition. Scour: Undermining at abutment footing (approximately 484 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -4738,23 +5323,28 @@
   "ratings": {
    "58": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "61": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -4821,7 +5411,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in fair condition. Wearing surface: Potholes and delaminated patches (approximately 496 SF). Deck: Spalls with exposed rebar in wheel paths (approximately 434 SF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 336 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in fair condition. Wingwalls: Wingwall rotation and open joint (approximately 298 LF). Piers: Pier cap spalling with exposed rebar (approximately 424 SF). CHANNEL: Overall the channel is in good condition. Scour: Undermining at abutment footing (approximately 301 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -4839,23 +5437,28 @@
   "ratings": {
    "58": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "59": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -4961,7 +5564,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in fair condition. Wearing surface: Potholes and delaminated patches (approximately 348 SF). Deck: Map cracking and efflorescence on underside (approximately 219 SF). SUPERSTRUCTURE: Overall the superstructure is in poor condition. Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 324 LF). Diaphragms: Diaphragm connections with rusted-through bolts (approximately 24 EA). Bearings: Bearings frozen and tipped; masonry plate corroded (approximately 24 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. Abutments: Vertical cracks with efflorescence at abutment stem (approximately 255 LF). CHANNEL: Overall the channel is in fair condition. Channel: Debris accumulation at upstream face (approximately 25 EA). Scour: Undermining at abutment footing (approximately 202 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -4979,23 +5590,28 @@
   "ratings": {
    "58": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "59": {
     "value": "2",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "CRITICAL"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "8",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "VERY GOOD"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -5071,7 +5687,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Joints: Joint seal torn; debris-filled; leaking onto bearings (approximately 478 LF). SUPERSTRUCTURE: Overall the superstructure is in critical condition. Bearings: Bearings frozen and tipped; masonry plate corroded (approximately 17 EA). Diaphragms: Diaphragm connections with rusted-through bolts (approximately 31 EA). Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 518 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. Piers: Pier cap spalling with exposed rebar (approximately 460 SF). CHANNEL: Overall the channel is in very good condition. No significant changes since the previous inspection.",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -5089,23 +5713,28 @@
   "ratings": {
    "58": {
     "value": "8",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "VERY GOOD"
    },
    "59": {
     "value": "8",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "VERY GOOD"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "8",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "VERY GOOD"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -5122,7 +5751,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in very good condition. No significant changes since the previous inspection. SUPERSTRUCTURE: Overall the superstructure is in very good condition. No significant changes since the previous inspection. SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. Piers: Pier cap spalling with exposed rebar (approximately 252 SF). CHANNEL: Overall the channel is in very good condition. No significant changes since the previous inspection.",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -5140,23 +5777,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "61": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -5223,7 +5865,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Railing: Railing posts loose; section collision-damaged (approximately 216 LF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Beams/girders: Section loss on bottom flanges near bearings (approximately 20 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in fair condition. Wingwalls: Wingwall rotation and open joint (approximately 370 LF). Abutments: Vertical cracks with efflorescence at abutment stem (approximately 562 LF). CHANNEL: Overall the channel is in fair condition. Scour: Undermining at abutment footing (approximately 311 LF). Channel: Bank erosion near abutment (approximately 172 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -5241,23 +5891,28 @@
   "ratings": {
    "58": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -5314,7 +5969,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Joints: Joint seal torn; debris-filled; leaking onto bearings (approximately 104 LF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 24 EA). Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 368 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. Piers: Pier cap spalling with exposed rebar (approximately 481 SF). CHANNEL: Overall the channel is in satisfactory condition. Channel: Bank erosion near abutment (approximately 531 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -5332,23 +5995,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -5405,7 +6073,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Deck: Map cracking and efflorescence on underside (approximately 458 SF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Beams/girders: Section loss on bottom flanges near bearings (approximately 32 EA). Diaphragms: Diaphragm connections with rusted-through bolts (approximately 7 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. Wingwalls: Wingwall rotation and open joint (approximately 485 LF). CHANNEL: Overall the channel is in satisfactory condition. Channel: Bank erosion near abutment (approximately 261 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -5423,23 +6099,28 @@
   "ratings": {
    "58": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "59": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "60": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -5486,7 +6167,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Deck: Spalls with exposed rebar in wheel paths (approximately 320 SF). SUPERSTRUCTURE: Overall the superstructure is in good condition. Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 43 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in fair condition. Abutments: Spalled bridge seat; bearing area reduced (approximately 407 SF). Piers: Pier cap spalling with exposed rebar (approximately 453 SF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -5504,23 +6193,28 @@
   "ratings": {
    "58": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "59": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -5557,7 +6251,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Joints: Joint seal torn; debris-filled; leaking onto bearings (approximately 365 LF). SUPERSTRUCTURE: Overall the superstructure is in good condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 39 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Piers: Pier cap spalling with exposed rebar (approximately 64 SF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -5575,23 +6277,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -5638,7 +6345,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Deck: Map cracking and efflorescence on underside (approximately 260 SF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 13 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in fair condition. Abutments: Spalled bridge seat; bearing area reduced (approximately 203 SF). Abutments: Vertical cracks with efflorescence at abutment stem (approximately 445 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -5656,23 +6371,28 @@
   "ratings": {
    "58": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -5709,7 +6429,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Deck: Map cracking and efflorescence on underside (approximately 199 SF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Beams/girders: Section loss on bottom flanges near bearings (approximately 28 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. Abutments: Vertical cracks with efflorescence at abutment stem (approximately 549 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -5727,23 +6455,28 @@
   "ratings": {
    "58": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "59": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "60": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -5839,7 +6572,15 @@
    }
   ],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in fair condition. Joints: Joint seal torn; debris-filled; leaking onto bearings (approximately 29 LF). Wearing surface: Potholes and delaminated patches (approximately 248 SF). SUPERSTRUCTURE: Overall the superstructure is in poor condition. Bearings: Bearings frozen and tipped; masonry plate corroded (approximately 28 EA). Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 162 LF). Beams/girders: Section loss on bottom flanges near bearings (approximately 37 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in fair condition. Piers: Pier cap spalling with exposed rebar (approximately 309 SF). Abutments: Vertical cracks with efflorescence at abutment stem (approximately 456 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -5857,23 +6598,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -5930,7 +6676,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Wearing surface: Potholes and delaminated patches (approximately 580 SF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Beams/girders: Section loss on bottom flanges near bearings (approximately 18 EA). Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 236 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in fair condition. Abutments: Spalled bridge seat; bearing area reduced (approximately 27 SF). Piers: Pier cap spalling with exposed rebar (approximately 260 SF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -5948,23 +6702,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -6011,7 +6770,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Wearing surface: Potholes and delaminated patches (approximately 263 SF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 17 EA). Beams/girders: Section loss on bottom flanges near bearings (approximately 7 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. Abutments: Spalled bridge seat; bearing area reduced (approximately 440 SF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -6029,23 +6796,28 @@
   "ratings": {
    "58": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "59": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "60": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "61": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "62": {
     "value": "3",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SERIOUS"
    }
   },
   "deficiencies": [
@@ -6089,7 +6861,15 @@
    }
   ],
   "remarks": "CHANNEL: Overall the channel is in good condition. Scour: Undermining at abutment footing (approximately 362 LF). CULVERT: Overall the culvert is in serious condition. Culvert barrel: Invert section loss and perforations (approximately 444 LF). Culvert barrel: Invert rusted through over 12 LF; voids forming in the roadway embankment above. Condition has dropped sharply since the 2023 inspection. (approximately 12 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -6107,23 +6887,28 @@
   "ratings": {
    "58": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "59": {
     "value": "8",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "VERY GOOD"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "8",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "VERY GOOD"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -6150,7 +6935,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Deck: Spalls with exposed rebar in wheel paths (approximately 339 SF). SUPERSTRUCTURE: Overall the superstructure is in very good condition. No significant changes since the previous inspection. SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Abutments: Spalled bridge seat; bearing area reduced (approximately 90 SF). CHANNEL: Overall the channel is in very good condition. No significant changes since the previous inspection.",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -6168,23 +6961,28 @@
   "ratings": {
    "58": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -6221,7 +7019,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Joints: Joint seal torn; debris-filled; leaking onto bearings (approximately 554 LF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Bearings: Bearings frozen and tipped; masonry plate corroded (approximately 19 EA). Beams/girders: Section loss on bottom flanges near bearings (approximately 31 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. No significant changes since the previous inspection. CHANNEL: Overall the channel is in fair condition. No significant changes since the previous inspection.",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -6239,23 +7045,28 @@
   "ratings": {
    "58": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -6292,7 +7103,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Wearing surface: Potholes and delaminated patches (approximately 318 SF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Bearings: Bearings frozen and tipped; masonry plate corroded (approximately 23 EA). Beams/girders: Section loss on bottom flanges near bearings (approximately 8 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. No significant changes since the previous inspection. CHANNEL: Overall the channel is in fair condition. No significant changes since the previous inspection.",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -6310,23 +7129,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -6363,7 +7187,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Deck: Map cracking and efflorescence on underside (approximately 555 SF). SUPERSTRUCTURE: Overall the superstructure is in good condition. Beams/girders: Section loss on bottom flanges near bearings (approximately 9 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Wingwalls: Wingwall rotation and open joint (approximately 32 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -6381,23 +7213,28 @@
   "ratings": {
    "58": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -6424,7 +7261,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in fair condition. No significant changes since the previous inspection. SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 19 EA). Bearings: Replace 4 elastomeric bearings; jack superstructure. (approximately 4 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in poor condition. No significant changes since the previous inspection.",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -6442,29 +7287,42 @@
   "ratings": {
    "58": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "59": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "60": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in poor condition. No significant changes since the previous inspection. SUPERSTRUCTURE: Overall the superstructure is in poor condition. No significant changes since the previous inspection. SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in poor condition. No significant changes since the previous inspection.",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -6482,23 +7340,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -6535,7 +7398,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Railing: Railing posts loose; section collision-damaged (approximately 596 LF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Beams/girders: Section loss on bottom flanges near bearings (approximately 5 EA). Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 27 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. No significant changes since the previous inspection.",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -6553,23 +7424,28 @@
   "ratings": {
    "58": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -6606,7 +7482,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in fair condition. Joints: Joint seal torn; debris-filled; leaking onto bearings (approximately 254 LF). Deck: Map cracking and efflorescence on underside (approximately 171 SF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Bearings: Bearings frozen and tipped; masonry plate corroded (approximately 14 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in fair condition. No significant changes since the previous inspection.",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -6624,23 +7508,28 @@
   "ratings": {
    "58": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -6657,7 +7546,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in poor condition. No significant changes since the previous inspection. SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 27 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in poor condition. No significant changes since the previous inspection.",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -6675,23 +7572,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -6728,7 +7630,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Joints: Joint seal torn; debris-filled; leaking onto bearings (approximately 35 LF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Beams/girders: Section loss on bottom flanges near bearings (approximately 39 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Wingwalls: Wingwall rotation and open joint (approximately 187 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -6746,23 +7656,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "3",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SERIOUS"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -6789,7 +7704,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Railing: Railing posts loose; section collision-damaged (approximately 154 LF). SUPERSTRUCTURE: Overall the superstructure is in serious condition. No significant changes since the previous inspection. SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. Abutments: Spalled bridge seat; bearing area reduced (approximately 195 SF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 6,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 6 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -6807,23 +7730,28 @@
   "ratings": {
    "58": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -6860,7 +7788,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in fair condition. Railing: Railing posts loose; section collision-damaged (approximately 188 LF). Deck: Map cracking and efflorescence on underside (approximately 375 SF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 462 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in poor condition. No significant changes since the previous inspection.",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -6878,23 +7814,28 @@
   "ratings": {
    "58": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "61": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -6931,7 +7872,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in poor condition. No significant changes since the previous inspection. SUPERSTRUCTURE: Overall the superstructure is in fair condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 39 EA). Beams/girders: Section loss on bottom flanges near bearings (approximately 23 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in poor condition. No significant changes since the previous inspection. CHANNEL: Overall the channel is in satisfactory condition. Channel: Bank erosion near abutment (approximately 558 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -6949,23 +7898,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -7002,7 +7956,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Deck: Spalls with exposed rebar in wheel paths (approximately 389 SF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 9 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Piers: Pier cap spalling with exposed rebar (approximately 169 SF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -7020,23 +7982,28 @@
   "ratings": {
    "58": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "59": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -7073,7 +8040,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Deck: Map cracking and efflorescence on underside (approximately 397 SF). SUPERSTRUCTURE: Overall the superstructure is in good condition. Beams/girders: Section loss on bottom flanges near bearings (approximately 33 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Abutments: Vertical cracks with efflorescence at abutment stem (approximately 584 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -7091,23 +8066,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -7144,7 +8124,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Deck: Spalls with exposed rebar in wheel paths (approximately 62 SF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 17 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Abutments: Vertical cracks with efflorescence at abutment stem (approximately 429 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -7162,23 +8150,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -7215,7 +8208,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Joints: Joint seal torn; debris-filled; leaking onto bearings (approximately 278 LF). SUPERSTRUCTURE: Overall the superstructure is in good condition. Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 242 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Abutments: Spalled bridge seat; bearing area reduced (approximately 436 SF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -7233,23 +8234,28 @@
   "ratings": {
    "58": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "61": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -7286,7 +8292,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in poor condition. No significant changes since the previous inspection. SUPERSTRUCTURE: Overall the superstructure is in fair condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 21 EA). Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 441 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in fair condition. Abutments: Vertical cracks with efflorescence at abutment stem (approximately 276 LF). CHANNEL: Overall the channel is in good condition. No significant changes since the previous inspection.",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -7304,23 +8318,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -7357,7 +8376,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. No significant changes since the previous inspection. SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Bearings: Bearings frozen and tipped; masonry plate corroded (approximately 18 EA). Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 299 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. Abutments: Vertical cracks with efflorescence at abutment stem (approximately 83 LF). CHANNEL: Overall the channel is in poor condition. No significant changes since the previous inspection.",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -7375,23 +8402,28 @@
   "ratings": {
    "58": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "4",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "POOR"
    },
    "61": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -7428,7 +8460,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in poor condition. No significant changes since the previous inspection. SUPERSTRUCTURE: Overall the superstructure is in fair condition. Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 304 LF). Beams/girders: Section loss on bottom flanges near bearings (approximately 35 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in poor condition. No significant changes since the previous inspection. CHANNEL: Overall the channel is in good condition. Channel: Bank erosion near abutment (approximately 558 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 12,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 12 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -7446,23 +8486,28 @@
   "ratings": {
    "58": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "59": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -7499,7 +8544,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Deck: Spalls with exposed rebar in wheel paths (approximately 314 SF). SUPERSTRUCTURE: Overall the superstructure is in good condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 5 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. Piers: Pier cap spalling with exposed rebar (approximately 180 SF). CHANNEL: Overall the channel is in satisfactory condition. No significant changes since the previous inspection.",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -7517,23 +8570,28 @@
   "ratings": {
    "58": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -7570,7 +8628,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Deck: Map cracking and efflorescence on underside (approximately 163 SF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 25 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Wingwalls: Wingwall rotation and open joint (approximately 74 LF). CHANNEL: Overall the channel is in satisfactory condition. No significant changes since the previous inspection.",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -7588,23 +8654,28 @@
   "ratings": {
    "58": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "61": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -7641,7 +8712,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in fair condition. Wearing surface: Potholes and delaminated patches (approximately 496 SF). Deck: Spalls with exposed rebar in wheel paths (approximately 434 SF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 336 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in fair condition. No significant changes since the previous inspection. CHANNEL: Overall the channel is in good condition. No significant changes since the previous inspection.",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -7659,23 +8738,28 @@
   "ratings": {
    "58": {
     "value": "8",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "VERY GOOD"
    },
    "59": {
     "value": "8",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "VERY GOOD"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "8",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "VERY GOOD"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -7692,7 +8776,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in very good condition. No significant changes since the previous inspection. SUPERSTRUCTURE: Overall the superstructure is in very good condition. No significant changes since the previous inspection. SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Piers: Pier cap spalling with exposed rebar (approximately 252 SF). CHANNEL: Overall the channel is in very good condition. No significant changes since the previous inspection.",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -7710,23 +8802,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "61": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -7763,7 +8860,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Railing: Railing posts loose; section collision-damaged (approximately 216 LF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Beams/girders: Section loss on bottom flanges near bearings (approximately 20 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in fair condition. Wingwalls: Wingwall rotation and open joint (approximately 370 LF). CHANNEL: Overall the channel is in fair condition. No significant changes since the previous inspection.",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -7781,23 +8886,28 @@
   "ratings": {
    "58": {
     "value": "8",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "VERY GOOD"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -7834,7 +8944,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in very good condition. Joints: Joint seal torn; debris-filled; leaking onto bearings (approximately 104 LF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 24 EA). Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 368 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. No significant changes since the previous inspection. CHANNEL: Overall the channel is in satisfactory condition. No significant changes since the previous inspection.",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -7852,23 +8970,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "60": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -7905,7 +9028,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Deck: Map cracking and efflorescence on underside (approximately 260 SF). SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Diaphragms: Diaphragm connections with rusted-through bolts (approximately 13 EA). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in fair condition. Abutments: Spalled bridge seat; bearing area reduced (approximately 203 SF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -7923,23 +9054,28 @@
   "ratings": {
    "58": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "59": {
     "value": "5",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "FAIR"
    },
    "60": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    },
    "61": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -7976,7 +9112,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Wearing surface: Potholes and delaminated patches (approximately 580 SF). SUPERSTRUCTURE: Overall the superstructure is in fair condition. Beams/girders: Section loss on bottom flanges near bearings (approximately 18 EA). Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 236 LF). SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory condition. No significant changes since the previous inspection.",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -7994,23 +9138,28 @@
   "ratings": {
    "58": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "59": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "60": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    },
    "61": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "62": {
     "value": "6",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "SATISFACTORY"
    }
   },
   "deficiencies": [
@@ -8037,7 +9186,15 @@
   ],
   "recommendations": [],
   "remarks": "CHANNEL: Overall the channel is in good condition. Scour: Undermining at abutment footing (approximately 362 LF). CULVERT: Overall the culvert is in satisfactory condition. Culvert barrel: Invert section loss and perforations (approximately 444 LF).",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {
@@ -8055,23 +9212,28 @@
   "ratings": {
    "58": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "59": {
     "value": "8",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "VERY GOOD"
    },
    "60": {
     "value": "7",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "GOOD"
    },
    "61": {
     "value": "8",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "VERY GOOD"
    },
    "62": {
     "value": "N",
-    "page": 1
+    "page": 1,
+    "label_as_printed": "NOT APPLICABLE"
    }
   },
   "deficiencies": [
@@ -8098,7 +9260,15 @@
   ],
   "recommendations": [],
   "remarks": "DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Deck: Spalls with exposed rebar in wheel paths (approximately 339 SF). SUPERSTRUCTURE: Overall the superstructure is in very good condition. No significant changes since the previous inspection. SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good condition. Abutments: Spalled bridge seat; bearing area reduced (approximately 90 SF). CHANNEL: Overall the channel is in very good condition. No significant changes since the previous inspection.",
+  "urgency_legend": {
+   "immediate": "Immediate (I) - act now, notify District Bridge Engineer",
+   "page": 1
+  },
   "inspection_freq_months": 24,
+  "inspection_freq_statement": {
+   "text": "Continue inspections at the current frequency of 24 months.",
+   "page": 2
+  },
   "remarks_page": 2
  },
  {

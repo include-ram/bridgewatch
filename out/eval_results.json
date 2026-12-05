@@ -1,0 +1,1276 @@
+{
+ "dev_zeroshot": {
+  "B-16-095_4VC_Boston_routine_2022-03-24.pdf": {
+   "gold": 3,
+   "pred": 3,
+   "matched": 3,
+   "severity_ok": 3,
+   "urgency_ok": 3,
+   "qty_ok": 3,
+   "quotes_verified": 3,
+   "secs": 7.4
+  },
+  "C-20-004_0F1_Conway_routine_2025-02-07.pdf": {
+   "gold": 9,
+   "pred": 9,
+   "matched": 9,
+   "severity_ok": 9,
+   "urgency_ok": 9,
+   "qty_ok": 9,
+   "quotes_verified": 9,
+   "secs": 8.9
+  },
+  "B-16-558_A8U_Boston_routine_2023-09-25.pdf": {
+   "gold": 3,
+   "pred": 3,
+   "matched": 3,
+   "severity_ok": 3,
+   "urgency_ok": 3,
+   "qty_ok": 3,
+   "quotes_verified": 3,
+   "secs": 6.7
+  },
+  "B-16-457_4EE_Boston_routine_2022-05-13.pdf": {
+   "gold": 7,
+   "pred": 7,
+   "matched": 7,
+   "severity_ok": 7,
+   "urgency_ok": 7,
+   "qty_ok": 7,
+   "quotes_verified": 7,
+   "secs": 10.7
+  },
+  "B-16-181_4EN_Boston_routine_2024-07-16.pdf": {
+   "gold": 7,
+   "pred": 7,
+   "matched": 7,
+   "severity_ok": 7,
+   "urgency_ok": 7,
+   "qty_ok": 7,
+   "quotes_verified": 7,
+   "secs": 8.0
+  },
+  "B-16-117_3HF_Boston_routine_2023-10-15.pdf": {
+   "gold": 5,
+   "pred": 5,
+   "matched": 5,
+   "severity_ok": 5,
+   "urgency_ok": 5,
+   "qty_ok": 5,
+   "quotes_verified": 5,
+   "secs": 6.3
+  },
+  "B-16-043_4TF_Boston_routine_2021-11-12.pdf": {
+   "gold": 8,
+   "pred": 8,
+   "matched": 8,
+   "severity_ok": 8,
+   "urgency_ok": 8,
+   "qty_ok": 8,
+   "quotes_verified": 8,
+   "secs": 10.3
+  },
+  "P-10-060_079_Pittsfield_routine_2025-01-18.pdf": {
+   "gold": 1,
+   "pred": 1,
+   "matched": 1,
+   "severity_ok": 1,
+   "urgency_ok": 1,
+   "qty_ok": 1,
+   "quotes_verified": 1,
+   "secs": 6.0
+  },
+  "B-16-078_4RN_Boston_routine_2021-10-25.pdf": {
+   "gold": 5,
+   "pred": 5,
+   "matched": 5,
+   "severity_ok": 5,
+   "urgency_ok": 5,
+   "qty_ok": 5,
+   "quotes_verified": 5,
+   "secs": 7.2
+  },
+  "W-22-007_AUH_West_Stockbridge_routine_2024-06-15.pdf": {
+   "gold": 2,
+   "pred": 2,
+   "matched": 2,
+   "severity_ok": 2,
+   "urgency_ok": 2,
+   "qty_ok": 2,
+   "quotes_verified": 2,
+   "secs": 5.2
+  },
+  "S-17-039_4E6_Somerville_routine_2024-05-11.pdf": {
+   "gold": 5,
+   "pred": 5,
+   "matched": 5,
+   "severity_ok": 5,
+   "urgency_ok": 5,
+   "qty_ok": 5,
+   "quotes_verified": 5,
+   "secs": 6.7
+  },
+  "S-17-012_AE7_Somerville_routine_2023-10-17.pdf": {
+   "gold": 4,
+   "pred": 4,
+   "matched": 4,
+   "severity_ok": 4,
+   "urgency_ok": 4,
+   "qty_ok": 4,
+   "quotes_verified": 4,
+   "secs": 5.7
+  }
+ },
+ "dev_fewshot": {
+  "B-16-095_4VC_Boston_routine_2022-03-24.pdf": {
+   "gold": 3,
+   "pred": 3,
+   "matched": 3,
+   "severity_ok": 3,
+   "urgency_ok": 3,
+   "qty_ok": 3,
+   "quotes_verified": 3,
+   "secs": 5.4
+  },
+  "C-20-004_0F1_Conway_routine_2025-02-07.pdf": {
+   "gold": 9,
+   "pred": 9,
+   "matched": 9,
+   "severity_ok": 9,
+   "urgency_ok": 9,
+   "qty_ok": 9,
+   "quotes_verified": 9,
+   "secs": 8.8
+  },
+  "B-16-558_A8U_Boston_routine_2023-09-25.pdf": {
+   "gold": 3,
+   "pred": 3,
+   "matched": 3,
+   "severity_ok": 3,
+   "urgency_ok": 3,
+   "qty_ok": 3,
+   "quotes_verified": 3,
+   "secs": 4.9
+  },
+  "B-16-457_4EE_Boston_routine_2022-05-13.pdf": {
+   "gold": 7,
+   "pred": 7,
+   "matched": 7,
+   "severity_ok": 7,
+   "urgency_ok": 7,
+   "qty_ok": 7,
+   "quotes_verified": 7,
+   "secs": 7.5
+  },
+  "B-16-181_4EN_Boston_routine_2024-07-16.pdf": {
+   "gold": 7,
+   "pred": 7,
+   "matched": 7,
+   "severity_ok": 7,
+   "urgency_ok": 7,
+   "qty_ok": 7,
+   "quotes_verified": 7,
+   "secs": 7.7
+  },
+  "B-16-117_3HF_Boston_routine_2023-10-15.pdf": {
+   "gold": 5,
+   "pred": 5,
+   "matched": 5,
+   "severity_ok": 5,
+   "urgency_ok": 5,
+   "qty_ok": 5,
+   "quotes_verified": 5,
+   "secs": 6.4
+  },
+  "B-16-043_4TF_Boston_routine_2021-11-12.pdf": {
+   "gold": 8,
+   "pred": 8,
+   "matched": 8,
+   "severity_ok": 8,
+   "urgency_ok": 8,
+   "qty_ok": 8,
+   "quotes_verified": 8,
+   "secs": 8.2
+  },
+  "P-10-060_079_Pittsfield_routine_2025-01-18.pdf": {
+   "gold": 1,
+   "pred": 1,
+   "matched": 1,
+   "severity_ok": 1,
+   "urgency_ok": 1,
+   "qty_ok": 1,
+   "quotes_verified": 1,
+   "secs": 4.1
+  },
+  "B-16-078_4RN_Boston_routine_2021-10-25.pdf": {
+   "gold": 5,
+   "pred": 5,
+   "matched": 5,
+   "severity_ok": 5,
+   "urgency_ok": 5,
+   "qty_ok": 5,
+   "quotes_verified": 5,
+   "secs": 7.0
+  },
+  "W-22-007_AUH_West_Stockbridge_routine_2024-06-15.pdf": {
+   "gold": 2,
+   "pred": 2,
+   "matched": 2,
+   "severity_ok": 2,
+   "urgency_ok": 2,
+   "qty_ok": 2,
+   "quotes_verified": 2,
+   "secs": 5.5
+  },
+  "S-17-039_4E6_Somerville_routine_2024-05-11.pdf": {
+   "gold": 5,
+   "pred": 5,
+   "matched": 5,
+   "severity_ok": 5,
+   "urgency_ok": 5,
+   "qty_ok": 5,
+   "quotes_verified": 5,
+   "secs": 7.2
+  },
+  "S-17-012_AE7_Somerville_routine_2023-10-17.pdf": {
+   "gold": 4,
+   "pred": 4,
+   "matched": 4,
+   "severity_ok": 4,
+   "urgency_ok": 4,
+   "qty_ok": 4,
+   "quotes_verified": 4,
+   "secs": 6.0
+  }
+ },
+ "test_zeroshot": {
+  "B-16-052_4FE_Boston_routine_2024-08-03.pdf": {
+   "gold": 9,
+   "pred": 9,
+   "matched": 9,
+   "invented_severity": 0,
+   "unmatched_pred": [],
+   "missed_gold": [],
+   "severity_ok": 9,
+   "urgency_ok": 9,
+   "qty_ok": 9,
+   "quotes_verified": 9,
+   "secs": 9.7
+  },
+  "B-16-068_3GW_Boston_routine_2021-11-01.pdf": {
+   "gold": 6,
+   "pred": 6,
+   "matched": 6,
+   "invented_severity": 0,
+   "unmatched_pred": [],
+   "missed_gold": [],
+   "severity_ok": 6,
+   "urgency_ok": 6,
+   "qty_ok": 6,
+   "quotes_verified": 6,
+   "secs": 7.1
+  },
+  "B-16-097_4VE_Boston_routine_2022-09-18.pdf": {
+   "gold": 3,
+   "pred": 3,
+   "matched": 3,
+   "invented_severity": 0,
+   "unmatched_pred": [],
+   "missed_gold": [],
+   "severity_ok": 3,
+   "urgency_ok": 3,
+   "qty_ok": 3,
+   "quotes_verified": 3,
+   "secs": 5.7
+  },
+  "B-16-129_4VM_Boston_routine_2020-04-18.pdf": {
+   "gold": 5,
+   "pred": 5,
+   "matched": 5,
+   "invented_severity": 0,
+   "unmatched_pred": [],
+   "missed_gold": [],
+   "severity_ok": 5,
+   "urgency_ok": 5,
+   "qty_ok": 5,
+   "quotes_verified": 5,
+   "secs": 6.4
+  },
+  "B-16-177_2KY_Boston_routine_2024-11-23.pdf": {
+   "gold": 3,
+   "pred": 3,
+   "matched": 3,
+   "invented_severity": 0,
+   "unmatched_pred": [],
+   "missed_gold": [],
+   "severity_ok": 3,
+   "urgency_ok": 3,
+   "qty_ok": 3,
+   "quotes_verified": 3,
+   "secs": 5.3
+  },
+  "B-16-385_4VW_Boston_routine_2022-09-20.pdf": {
+   "gold": 3,
+   "pred": 3,
+   "matched": 3,
+   "invented_severity": 0,
+   "unmatched_pred": [],
+   "missed_gold": [],
+   "severity_ok": 3,
+   "urgency_ok": 3,
+   "qty_ok": 3,
+   "quotes_verified": 3,
+   "secs": 5.3
+  },
+  "B-16-659_8MD_Boston_routine_2022-01-17.pdf": {
+   "gold": 3,
+   "pred": 3,
+   "matched": 3,
+   "invented_severity": 0,
+   "unmatched_pred": [],
+   "missed_gold": [],
+   "severity_ok": 3,
+   "urgency_ok": 3,
+   "qty_ok": 3,
+   "quotes_verified": 3,
+   "secs": 6.1
+  },
+  "B-28-004_0KH_Buckland_routine_2024-08-15.pdf": {
+   "gold": 8,
+   "pred": 8,
+   "matched": 8,
+   "invented_severity": 0,
+   "unmatched_pred": [],
+   "missed_gold": [],
+   "severity_ok": 8,
+   "urgency_ok": 8,
+   "qty_ok": 8,
+   "quotes_verified": 8,
+   "secs": 8.4
+  },
+  "C-01-039_4DN_Cambridge_routine_2024-06-03.pdf": {
+   "gold": 8,
+   "pred": 8,
+   "matched": 8,
+   "invented_severity": 0,
+   "unmatched_pred": [],
+   "missed_gold": [],
+   "severity_ok": 8,
+   "urgency_ok": 8,
+   "qty_ok": 8,
+   "quotes_verified": 8,
+   "secs": 7.9
+  },
+  "S-17-019_3GC_Somerville_routine_2024-05-09.pdf": {
+   "gold": 3,
+   "pred": 3,
+   "matched": 3,
+   "invented_severity": 0,
+   "unmatched_pred": [],
+   "missed_gold": [],
+   "severity_ok": 3,
+   "urgency_ok": 3,
+   "qty_ok": 3,
+   "quotes_verified": 3,
+   "secs": 5.3
+  },
+  "S-17-036_3BK_Somerville_routine_2024-05-20.pdf": {
+   "gold": 7,
+   "pred": 7,
+   "matched": 7,
+   "invented_severity": 0,
+   "unmatched_pred": [],
+   "missed_gold": [],
+   "severity_ok": 7,
+   "urgency_ok": 7,
+   "qty_ok": 7,
+   "quotes_verified": 7,
+   "secs": 7.0
+  },
+  "W-09-009_BU0_Washington_routine_2023-11-13.pdf": {
+   "gold": 3,
+   "pred": 3,
+   "matched": 3,
+   "invented_severity": 0,
+   "unmatched_pred": [],
+   "missed_gold": [],
+   "severity_ok": 3,
+   "urgency_ok": 3,
+   "qty_ok": 3,
+   "quotes_verified": 3,
+   "secs": 5.9
+  }
+ },
+ "test_narrative": {
+  "B-16-052_4FE_Boston_routine_2024-08-03.pdf": {
+   "gold": 9,
+   "pred": 9,
+   "matched": 9,
+   "invented_severity": 0,
+   "unmatched_pred": [],
+   "missed_gold": [],
+   "severity_ok": 0,
+   "urgency_ok": 0,
+   "qty_ok": 9,
+   "quotes_verified": 9,
+   "secs": 10.6
+  },
+  "B-16-068_3GW_Boston_routine_2021-11-01.pdf": {
+   "gold": 6,
+   "pred": 6,
+   "matched": 6,
+   "invented_severity": 0,
+   "unmatched_pred": [],
+   "missed_gold": [],
+   "severity_ok": 0,
+   "urgency_ok": 0,
+   "qty_ok": 6,
+   "quotes_verified": 6,
+   "secs": 142.6
+  },
+  "B-16-097_4VE_Boston_routine_2022-09-18.pdf": {
+   "gold": 3,
+   "pred": 3,
+   "matched": 3,
+   "invented_severity": 0,
+   "unmatched_pred": [],
+   "missed_gold": [],
+   "severity_ok": 0,
+   "urgency_ok": 0,
+   "qty_ok": 3,
+   "quotes_verified": 3,
+   "secs": 5.3
+  },
+  "B-16-129_4VM_Boston_routine_2020-04-18.pdf": {
+   "gold": 5,
+   "pred": 6,
+   "matched": 5,
+   "invented_severity": 0,
+   "unmatched_pred": [
+    "Railing posts loose"
+   ],
+   "missed_gold": [],
+   "severity_ok": 0,
+   "urgency_ok": 0,
+   "qty_ok": 5,
+   "quotes_verified": 6,
+   "secs": 6.8
+  },
+  "B-16-177_2KY_Boston_routine_2024-11-23.pdf": {
+   "gold": 3,
+   "pred": 3,
+   "matched": 3,
+   "invented_severity": 0,
+   "unmatched_pred": [],
+   "missed_gold": [],
+   "severity_ok": 0,
+   "urgency_ok": 0,
+   "qty_ok": 3,
+   "quotes_verified": 3,
+   "secs": 4.9
+  },
+  "B-16-385_4VW_Boston_routine_2022-09-20.pdf": {
+   "gold": 3,
+   "pred": 3,
+   "matched": 3,
+   "invented_severity": 0,
+   "unmatched_pred": [],
+   "missed_gold": [],
+   "severity_ok": 0,
+   "urgency_ok": 0,
+   "qty_ok": 3,
+   "quotes_verified": 3,
+   "secs": 6.9
+  },
+  "B-16-659_8MD_Boston_routine_2022-01-17.pdf": {
+   "gold": 3,
+   "pred": 3,
+   "matched": 3,
+   "invented_severity": 0,
+   "unmatched_pred": [],
+   "missed_gold": [],
+   "severity_ok": 0,
+   "urgency_ok": 0,
+   "qty_ok": 3,
+   "quotes_verified": 3,
+   "secs": 6.5
+  },
+  "B-28-004_0KH_Buckland_routine_2024-08-15.pdf": {
+   "gold": 8,
+   "pred": 8,
+   "matched": 8,
+   "invented_severity": 0,
+   "unmatched_pred": [],
+   "missed_gold": [],
+   "severity_ok": 0,
+   "urgency_ok": 0,
+   "qty_ok": 8,
+   "quotes_verified": 8,
+   "secs": 8.5
+  },
+  "C-01-039_4DN_Cambridge_routine_2024-06-03.pdf": {
+   "gold": 8,
+   "pred": 8,
+   "matched": 8,
+   "invented_severity": 0,
+   "unmatched_pred": [],
+   "missed_gold": [],
+   "severity_ok": 0,
+   "urgency_ok": 0,
+   "qty_ok": 8,
+   "quotes_verified": 8,
+   "secs": 8.2
+  },
+  "S-17-019_3GC_Somerville_routine_2024-05-09.pdf": {
+   "gold": 3,
+   "pred": 3,
+   "matched": 3,
+   "invented_severity": 0,
+   "unmatched_pred": [],
+   "missed_gold": [],
+   "severity_ok": 0,
+   "urgency_ok": 0,
+   "qty_ok": 3,
+   "quotes_verified": 3,
+   "secs": 5.0
+  },
+  "S-17-036_3BK_Somerville_routine_2024-05-20.pdf": {
+   "gold": 7,
+   "pred": 7,
+   "matched": 7,
+   "invented_severity": 0,
+   "unmatched_pred": [],
+   "missed_gold": [],
+   "severity_ok": 0,
+   "urgency_ok": 0,
+   "qty_ok": 7,
+   "quotes_verified": 7,
+   "secs": 7.6
+  },
+  "W-09-009_BU0_Washington_routine_2023-11-13.pdf": {
+   "gold": 3,
+   "pred": 3,
+   "matched": 3,
+   "invented_severity": 0,
+   "unmatched_pred": [],
+   "missed_gold": [],
+   "severity_ok": 0,
+   "urgency_ok": 0,
+   "qty_ok": 3,
+   "quotes_verified": 3,
+   "secs": 5.8
+  }
+ },
+ "rdev_baseline": {
+  "C-10-003_03H_Cheshire_routine_2024-07-01.pdf|58": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "C-10-003_03H_Cheshire_routine_2024-07-01.pdf|59": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "C-10-003_03H_Cheshire_routine_2024-07-01.pdf|60": {
+   "recorded": 5,
+   "implied": 3
+  },
+  "C-10-003_03H_Cheshire_routine_2024-07-01.pdf|61": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "B-16-117_3HF_Boston_special_2023-12-03.pdf|58": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "B-16-117_3HF_Boston_special_2023-12-03.pdf|59": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "B-16-117_3HF_Boston_special_2023-12-03.pdf|60": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "N-08-005_06B_New_Marlborough_routine_2024-06-13.pdf|58": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "N-08-005_06B_New_Marlborough_routine_2024-06-13.pdf|59": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "N-08-005_06B_New_Marlborough_routine_2024-06-13.pdf|60": {
+   "recorded": 6,
+   "implied": 4
+  },
+  "N-08-005_06B_New_Marlborough_routine_2024-06-13.pdf|61": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "N-14-007_01G_North_Adams_routine_2023-09-09.pdf|58": {
+   "recorded": 7,
+   "implied": 7
+  },
+  "N-14-007_01G_North_Adams_routine_2023-09-09.pdf|59": {
+   "recorded": 2,
+   "implied": 2
+  },
+  "N-14-007_01G_North_Adams_routine_2023-09-09.pdf|60": {
+   "recorded": 6,
+   "implied": 4
+  },
+  "N-14-007_01G_North_Adams_routine_2023-09-09.pdf|61": {
+   "recorded": 8,
+   "implied": 8
+  },
+  "S-17-039_4E6_Somerville_routine_2024-05-11.pdf|58": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "S-17-039_4E6_Somerville_routine_2024-05-11.pdf|59": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "S-17-039_4E6_Somerville_routine_2024-05-11.pdf|60": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "B-16-044_4TE_Boston_routine_2021-11-06.pdf|58": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "B-16-044_4TE_Boston_routine_2021-11-06.pdf|59": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-044_4TE_Boston_routine_2021-11-06.pdf|60": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "B-16-126_3FH_Boston_routine_2024-12-04.pdf|58": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "B-16-126_3FH_Boston_routine_2024-12-04.pdf|59": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-126_3FH_Boston_routine_2024-12-04.pdf|60": {
+   "recorded": 6,
+   "implied": 5
+  },
+  "B-16-590_57V_Boston_routine_2023-02-06.pdf|58": {
+   "recorded": 7,
+   "implied": 5
+  },
+  "B-16-590_57V_Boston_routine_2023-02-06.pdf|59": {
+   "recorded": 7,
+   "implied": 6
+  },
+  "B-16-590_57V_Boston_routine_2023-02-06.pdf|60": {
+   "recorded": 7,
+   "implied": 6
+  },
+  "H-05-010_010_Hancock_routine_2024-02-13.pdf|58": {
+   "recorded": 7,
+   "implied": 6
+  },
+  "H-05-010_010_Hancock_routine_2024-02-13.pdf|59": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "H-05-010_010_Hancock_routine_2024-02-13.pdf|60": {
+   "recorded": 7,
+   "implied": 4
+  },
+  "H-05-010_010_Hancock_routine_2024-02-13.pdf|61": {
+   "recorded": 6,
+   "implied": 4
+  },
+  "W-22-007_AUH_West_Stockbridge_routine_2024-06-15.pdf|58": {
+   "recorded": 7,
+   "implied": 5
+  },
+  "W-22-007_AUH_West_Stockbridge_routine_2024-06-15.pdf|59": {
+   "recorded": 8,
+   "implied": 7
+  },
+  "W-22-007_AUH_West_Stockbridge_routine_2024-06-15.pdf|60": {
+   "recorded": 7,
+   "implied": 6
+  },
+  "W-22-007_AUH_West_Stockbridge_routine_2024-06-15.pdf|61": {
+   "recorded": 8,
+   "implied": 8
+  },
+  "B-16-095_4VC_Boston_routine_2022-03-24.pdf|58": {
+   "recorded": 6,
+   "implied": 5
+  },
+  "B-16-095_4VC_Boston_routine_2022-03-24.pdf|59": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-095_4VC_Boston_routine_2022-03-24.pdf|60": {
+   "recorded": 7,
+   "implied": 6
+  },
+  "B-16-181_4EN_Boston_routine_2024-07-16.pdf|58": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "B-16-181_4EN_Boston_routine_2024-07-16.pdf|59": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "B-16-181_4EN_Boston_routine_2024-07-16.pdf|60": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "B-16-016_37R_Boston_routine_2024-02-21.pdf|58": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-016_37R_Boston_routine_2024-02-21.pdf|59": {
+   "recorded": 7,
+   "implied": 5
+  },
+  "B-16-016_37R_Boston_routine_2024-02-21.pdf|60": {
+   "recorded": 7,
+   "implied": 6
+  },
+  "P-10-060_079_Pittsfield_routine_2025-01-18.pdf|58": {
+   "recorded": 8,
+   "implied": 8
+  },
+  "P-10-060_079_Pittsfield_routine_2025-01-18.pdf|59": {
+   "recorded": 8,
+   "implied": 8
+  },
+  "P-10-060_079_Pittsfield_routine_2025-01-18.pdf|60": {
+   "recorded": 6,
+   "implied": 5
+  },
+  "P-10-060_079_Pittsfield_routine_2025-01-18.pdf|61": {
+   "recorded": 8,
+   "implied": 8
+  },
+  "B-16-649_91G_Boston_routine_2024-12-14.pdf|58": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-649_91G_Boston_routine_2024-12-14.pdf|59": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-649_91G_Boston_routine_2024-12-14.pdf|60": {
+   "recorded": 7,
+   "implied": 4
+  }
+ },
+ "rdev_calibrated": {
+  "C-10-003_03H_Cheshire_routine_2024-07-01.pdf|58": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "C-10-003_03H_Cheshire_routine_2024-07-01.pdf|59": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "C-10-003_03H_Cheshire_routine_2024-07-01.pdf|60": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "C-10-003_03H_Cheshire_routine_2024-07-01.pdf|61": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "B-16-117_3HF_Boston_special_2023-12-03.pdf|58": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "B-16-117_3HF_Boston_special_2023-12-03.pdf|59": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "B-16-117_3HF_Boston_special_2023-12-03.pdf|60": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "N-08-005_06B_New_Marlborough_routine_2024-06-13.pdf|58": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "N-08-005_06B_New_Marlborough_routine_2024-06-13.pdf|59": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "N-08-005_06B_New_Marlborough_routine_2024-06-13.pdf|60": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "N-08-005_06B_New_Marlborough_routine_2024-06-13.pdf|61": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "N-14-007_01G_North_Adams_routine_2023-09-09.pdf|58": {
+   "recorded": 7,
+   "implied": 7
+  },
+  "N-14-007_01G_North_Adams_routine_2023-09-09.pdf|59": {
+   "recorded": 2,
+   "implied": 2
+  },
+  "N-14-007_01G_North_Adams_routine_2023-09-09.pdf|60": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "N-14-007_01G_North_Adams_routine_2023-09-09.pdf|61": {
+   "recorded": 8,
+   "implied": 8
+  },
+  "S-17-039_4E6_Somerville_routine_2024-05-11.pdf|58": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "S-17-039_4E6_Somerville_routine_2024-05-11.pdf|59": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "S-17-039_4E6_Somerville_routine_2024-05-11.pdf|60": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "B-16-044_4TE_Boston_routine_2021-11-06.pdf|58": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "B-16-044_4TE_Boston_routine_2021-11-06.pdf|59": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-044_4TE_Boston_routine_2021-11-06.pdf|60": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "B-16-126_3FH_Boston_routine_2024-12-04.pdf|58": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "B-16-126_3FH_Boston_routine_2024-12-04.pdf|59": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-126_3FH_Boston_routine_2024-12-04.pdf|60": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-590_57V_Boston_routine_2023-02-06.pdf|58": {
+   "recorded": 7,
+   "implied": 6
+  },
+  "B-16-590_57V_Boston_routine_2023-02-06.pdf|59": {
+   "recorded": 7,
+   "implied": 7
+  },
+  "B-16-590_57V_Boston_routine_2023-02-06.pdf|60": {
+   "recorded": 7,
+   "implied": 7
+  },
+  "H-05-010_010_Hancock_routine_2024-02-13.pdf|58": {
+   "recorded": 7,
+   "implied": 7
+  },
+  "H-05-010_010_Hancock_routine_2024-02-13.pdf|59": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "H-05-010_010_Hancock_routine_2024-02-13.pdf|60": {
+   "recorded": 7,
+   "implied": 6
+  },
+  "H-05-010_010_Hancock_routine_2024-02-13.pdf|61": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "W-22-007_AUH_West_Stockbridge_routine_2024-06-15.pdf|58": {
+   "recorded": 7,
+   "implied": 7
+  },
+  "W-22-007_AUH_West_Stockbridge_routine_2024-06-15.pdf|59": {
+   "recorded": 8,
+   "implied": 8
+  },
+  "W-22-007_AUH_West_Stockbridge_routine_2024-06-15.pdf|60": {
+   "recorded": 7,
+   "implied": 7
+  },
+  "W-22-007_AUH_West_Stockbridge_routine_2024-06-15.pdf|61": {
+   "recorded": 8,
+   "implied": 8
+  },
+  "B-16-095_4VC_Boston_routine_2022-03-24.pdf|58": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-095_4VC_Boston_routine_2022-03-24.pdf|59": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-095_4VC_Boston_routine_2022-03-24.pdf|60": {
+   "recorded": 7,
+   "implied": 7
+  },
+  "B-16-181_4EN_Boston_routine_2024-07-16.pdf|58": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "B-16-181_4EN_Boston_routine_2024-07-16.pdf|59": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "B-16-181_4EN_Boston_routine_2024-07-16.pdf|60": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "B-16-016_37R_Boston_routine_2024-02-21.pdf|58": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-016_37R_Boston_routine_2024-02-21.pdf|59": {
+   "recorded": 7,
+   "implied": 7
+  },
+  "B-16-016_37R_Boston_routine_2024-02-21.pdf|60": {
+   "recorded": 7,
+   "implied": 7
+  },
+  "P-10-060_079_Pittsfield_routine_2025-01-18.pdf|58": {
+   "recorded": 8,
+   "implied": 8
+  },
+  "P-10-060_079_Pittsfield_routine_2025-01-18.pdf|59": {
+   "recorded": 8,
+   "implied": 8
+  },
+  "P-10-060_079_Pittsfield_routine_2025-01-18.pdf|60": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "P-10-060_079_Pittsfield_routine_2025-01-18.pdf|61": {
+   "recorded": 8,
+   "implied": 8
+  },
+  "B-16-649_91G_Boston_routine_2024-12-14.pdf|58": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-649_91G_Boston_routine_2024-12-14.pdf|59": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-649_91G_Boston_routine_2024-12-14.pdf|60": {
+   "recorded": 7,
+   "implied": 7
+  }
+ },
+ "rtest_baseline": {
+  "B-16-052_4FE_Boston_routine_2024-08-03.pdf|58": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "B-16-052_4FE_Boston_routine_2024-08-03.pdf|59": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "B-16-052_4FE_Boston_routine_2024-08-03.pdf|60": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "B-16-068_3GW_Boston_routine_2021-11-01.pdf|58": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "B-16-068_3GW_Boston_routine_2021-11-01.pdf|59": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "B-16-068_3GW_Boston_routine_2021-11-01.pdf|60": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "B-16-097_4VE_Boston_routine_2022-09-18.pdf|58": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-097_4VE_Boston_routine_2022-09-18.pdf|59": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-097_4VE_Boston_routine_2022-09-18.pdf|60": {
+   "recorded": 7,
+   "implied": 6
+  },
+  "B-16-129_4VM_Boston_routine_2020-04-18.pdf|58": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-129_4VM_Boston_routine_2020-04-18.pdf|59": {
+   "recorded": 3,
+   "implied": 3
+  },
+  "B-16-129_4VM_Boston_routine_2020-04-18.pdf|60": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-177_2KY_Boston_routine_2024-11-23.pdf|59": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-177_2KY_Boston_routine_2024-11-23.pdf|60": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-177_2KY_Boston_routine_2024-11-23.pdf|61": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-385_4VW_Boston_routine_2022-09-20.pdf|58": {
+   "recorded": 6,
+   "implied": 4
+  },
+  "B-16-385_4VW_Boston_routine_2022-09-20.pdf|59": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-385_4VW_Boston_routine_2022-09-20.pdf|60": {
+   "recorded": 7,
+   "implied": 5
+  },
+  "B-16-659_8MD_Boston_routine_2022-01-17.pdf|58": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-659_8MD_Boston_routine_2022-01-17.pdf|59": {
+   "recorded": 6,
+   "implied": 5
+  },
+  "B-16-659_8MD_Boston_routine_2022-01-17.pdf|60": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-28-004_0KH_Buckland_routine_2024-08-15.pdf|58": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "B-28-004_0KH_Buckland_routine_2024-08-15.pdf|59": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "B-28-004_0KH_Buckland_routine_2024-08-15.pdf|60": {
+   "recorded": 6,
+   "implied": 5
+  },
+  "B-28-004_0KH_Buckland_routine_2024-08-15.pdf|61": {
+   "recorded": 5,
+   "implied": 4
+  },
+  "C-01-039_4DN_Cambridge_routine_2024-06-03.pdf|58": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "C-01-039_4DN_Cambridge_routine_2024-06-03.pdf|59": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "C-01-039_4DN_Cambridge_routine_2024-06-03.pdf|60": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "C-01-039_4DN_Cambridge_routine_2024-06-03.pdf|61": {
+   "recorded": 7,
+   "implied": 7
+  },
+  "S-17-019_3GC_Somerville_routine_2024-05-09.pdf|58": {
+   "recorded": 7,
+   "implied": 6
+  },
+  "S-17-019_3GC_Somerville_routine_2024-05-09.pdf|59": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "S-17-019_3GC_Somerville_routine_2024-05-09.pdf|60": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "S-17-036_3BK_Somerville_routine_2024-05-20.pdf|58": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "S-17-036_3BK_Somerville_routine_2024-05-20.pdf|59": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "S-17-036_3BK_Somerville_routine_2024-05-20.pdf|60": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "W-09-009_BU0_Washington_routine_2023-11-13.pdf|61": {
+   "recorded": 7,
+   "implied": 4
+  },
+  "W-09-009_BU0_Washington_routine_2023-11-13.pdf|62": {
+   "recorded": 3,
+   "implied": 3
+  }
+ },
+ "rtest_calibrated": {
+  "B-16-052_4FE_Boston_routine_2024-08-03.pdf|58": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "B-16-052_4FE_Boston_routine_2024-08-03.pdf|59": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "B-16-052_4FE_Boston_routine_2024-08-03.pdf|60": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "B-16-068_3GW_Boston_routine_2021-11-01.pdf|58": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "B-16-068_3GW_Boston_routine_2021-11-01.pdf|59": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "B-16-068_3GW_Boston_routine_2021-11-01.pdf|60": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "B-16-097_4VE_Boston_routine_2022-09-18.pdf|58": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-097_4VE_Boston_routine_2022-09-18.pdf|59": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-097_4VE_Boston_routine_2022-09-18.pdf|60": {
+   "recorded": 7,
+   "implied": 7
+  },
+  "B-16-129_4VM_Boston_routine_2020-04-18.pdf|58": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-129_4VM_Boston_routine_2020-04-18.pdf|59": {
+   "recorded": 3,
+   "implied": 3
+  },
+  "B-16-129_4VM_Boston_routine_2020-04-18.pdf|60": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-177_2KY_Boston_routine_2024-11-23.pdf|59": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-177_2KY_Boston_routine_2024-11-23.pdf|60": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-177_2KY_Boston_routine_2024-11-23.pdf|61": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-385_4VW_Boston_routine_2022-09-20.pdf|58": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-385_4VW_Boston_routine_2022-09-20.pdf|59": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-385_4VW_Boston_routine_2022-09-20.pdf|60": {
+   "recorded": 7,
+   "implied": 7
+  },
+  "B-16-659_8MD_Boston_routine_2022-01-17.pdf|58": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-659_8MD_Boston_routine_2022-01-17.pdf|59": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-16-659_8MD_Boston_routine_2022-01-17.pdf|60": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-28-004_0KH_Buckland_routine_2024-08-15.pdf|58": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "B-28-004_0KH_Buckland_routine_2024-08-15.pdf|59": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "B-28-004_0KH_Buckland_routine_2024-08-15.pdf|60": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "B-28-004_0KH_Buckland_routine_2024-08-15.pdf|61": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "C-01-039_4DN_Cambridge_routine_2024-06-03.pdf|58": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "C-01-039_4DN_Cambridge_routine_2024-06-03.pdf|59": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "C-01-039_4DN_Cambridge_routine_2024-06-03.pdf|60": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "C-01-039_4DN_Cambridge_routine_2024-06-03.pdf|61": {
+   "recorded": 7,
+   "implied": 7
+  },
+  "S-17-019_3GC_Somerville_routine_2024-05-09.pdf|58": {
+   "recorded": 7,
+   "implied": 7
+  },
+  "S-17-019_3GC_Somerville_routine_2024-05-09.pdf|59": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "S-17-019_3GC_Somerville_routine_2024-05-09.pdf|60": {
+   "recorded": 6,
+   "implied": 6
+  },
+  "S-17-036_3BK_Somerville_routine_2024-05-20.pdf|58": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "S-17-036_3BK_Somerville_routine_2024-05-20.pdf|59": {
+   "recorded": 4,
+   "implied": 4
+  },
+  "S-17-036_3BK_Somerville_routine_2024-05-20.pdf|60": {
+   "recorded": 5,
+   "implied": 5
+  },
+  "W-09-009_BU0_Washington_routine_2023-11-13.pdf|61": {
+   "recorded": 7,
+   "implied": 6
+  },
+  "W-09-009_BU0_Washington_routine_2023-11-13.pdf|62": {
+   "recorded": 3,
+   "implied": 3
+  }
+ }
+}

@@ -13,3 +13,4 @@ out/drafts/
 out/reviews.json
 out/reviews.tmp
 out/corrections.sqlite
+out/*.log
