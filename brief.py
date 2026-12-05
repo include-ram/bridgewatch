@@ -21,6 +21,7 @@ import fitz
 
 import evidence as EV
 import report_index as RI
+import review_store as RS
 import tools as T
 from checks import nbi_month_text
 from config import OUT
@@ -130,6 +131,7 @@ def gather(sn: str) -> dict:
     return {"sn": sn, "row": row, "flags": flags, "reports": reports, "report_status": ev["status"],
             "recs": recs,
             "history": T.get_bridge_history(sn), "work_orders": T.get_work_orders(sn, limit=15),
+            "review": RS.get_review(sn), "dataset_as_of": RS.dataset_as_of(), "app_data_as_of": RS.app_data_as_of(),
             "public": public, "decisions": {k: v for k, v in decisions.items() if k in {f["id"] for f in flags}},
             "audit": audit}
 
@@ -158,6 +160,10 @@ def summary_html(g, generated, engineer):
     h = [f"<h1>Bridge Brief — {esc(bd)} {esc(sn[6:9])} · {esc(r.get('TOWN'))}</h1>",
          f"<p class='small'>Generated {generated}" + (f" for {esc(engineer)}" if engineer else "")
          + " · BridgeWatch · Hackathon exercise on public and simulated data</p>",
+         f"<p class='small'>Data as of: provided dataset files last modified {esc(g['dataset_as_of'])} "
+         "(static files; no live external data connection) · app review data last saved "
+         f"{esc(g['app_data_as_of'])}. Source ratings and findings are shown exactly as in their original "
+         "records; this app does not edit source data.</p>",
          f"<p class='note'><b>{DISCLAIMER}</b> Report values and NBI values are separate sources and are "
          "shown side by side without explanation of differences.</p>",
          "<p class='small'>Source labels: " + " · ".join(f"{tag(k)} {v}" for k, v in LABEL_DEF.items()) + "</p>"]
@@ -273,6 +279,11 @@ def summary_html(g, generated, engineer):
 
     # 7. decisions
     h.append("<h2>7. Engineer notes and logged decisions</h2>")
+    rv = g["review"]
+    h.append("<p><b>Bridge review</b> (engineer input, saved in the app)</p><table>"
+             + "".join(f"<tr><th>{lbl}</th><td>{esc(rv.get(k))}</td></tr>" for k, lbl in RS.REVIEW_FIELDS.items())
+             + f"<tr><th>Last saved</th><td>{esc(rv.get('updated_at'))}"
+             + (f" by {esc(rv.get('updated_by'))}" if rv.get("updated_by") else "") + "</td></tr></table>")
     if g["decisions"] or g["audit"]:
         h.append("<table><tr><th>When</th><th>Finding</th><th>Decision</th><th>By</th><th>Note</th></tr>"
                  + "".join(f"<tr><td>{esc(a['timestamp'])}</td><td>{esc(a['finding_id'])}</td>"

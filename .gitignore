@@ -10,3 +10,5 @@ out/bridgewatch.sqlite.bak
 out/report_index.json
 out/brief_*.pdf
 out/drafts/
+out/reviews.json
+out/reviews.tmp

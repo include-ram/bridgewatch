@@ -14,6 +14,7 @@ import streamlit as st
 
 import ai
 import llm
+import review_store as RS
 from config import AS_OF, DATA, OUT, REPORT_DIRS
 
 st.set_page_config(page_title="BridgeWatch", page_icon="🌉", layout="wide")
@@ -54,34 +55,23 @@ def record_draft(finding, text, who):
     d = OUT / "drafts"
     d.mkdir(exist_ok=True)
     (d / f"{finding['id']}_followup.md").write_text(text, encoding="utf-8")
-    new = not AUDIT.exists()
-    with AUDIT.open("a", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
-        if new:
-            w.writerow(["timestamp", "finding_id", "bridge", "kind", "title", "decision",
-                        "engineer", "note", "evidence", "ai_model"])
-        w.writerow([datetime.now().isoformat(timespec="seconds"), finding["id"],
-                    f"{finding['bdept']} {finding['bin']}", "DRAFT", "Follow-up memo", "Draft reviewed",
-                    who, f"saved drafts/{finding['id']}_followup.md ({len(text)} chars)",
-                    " | ".join(e.get("note") or f"{e['file']} p.{e['page']}" for e in finding["evidence"] if "file" in e),
-                    llm.MODEL if llm.available() else "none (template)"])
+    RS.append_audit({"timestamp": RS.now(), "finding_id": finding["id"],
+                     "bridge": f"{finding['bdept']} {finding['bin']}", "kind": "DRAFT",
+                     "title": "Follow-up memo", "decision": "Draft reviewed", "engineer": who,
+                     "note": f"saved drafts/{finding['id']}_followup.md ({len(text)} chars)",
+                     "evidence": " | ".join(f"{e['file']} p.{e['page']}" for e in finding["evidence"] if "file" in e),
+                     "ai_model": llm.MODEL if llm.available() else "none (template)"})
 
 
 def record(fid, decision, who, note, finding):
     d = load_decisions()
-    d[fid] = {"decision": decision, "by": who, "note": note,
-              "at": datetime.now().isoformat(timespec="seconds")}
+    d[fid] = {"decision": decision, "by": who, "note": note, "at": RS.now()}
     DECISIONS.write_text(json.dumps(d, indent=1))
-    new = not AUDIT.exists()
-    with AUDIT.open("a", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        if new:
-            w.writerow(["timestamp", "finding_id", "bridge", "kind", "title", "decision",
-                        "engineer", "note", "evidence", "ai_model"])
-        w.writerow([d[fid]["at"], fid, f"{finding['bdept']} {finding['bin']}", finding["kind"],
-                    finding["title"], decision, who, note,
-                    " | ".join(e.get("note") or f"{e['file']} p.{e['page']}" for e in finding["evidence"]),
-                    llm.MODEL if llm.available() else "none (rules only)"])
+    RS.append_audit({"timestamp": d[fid]["at"], "finding_id": fid,
+                     "bridge": f"{finding['bdept']} {finding['bin']}", "kind": finding["kind"],
+                     "title": finding["title"], "decision": decision, "engineer": who, "note": note,
+                     "evidence": " | ".join(e.get("note") or f"{e['file']} p.{e['page']}" for e in finding["evidence"]),
+                     "ai_model": llm.MODEL if llm.available() else "none (rules only)"})
 
 
 def find_pdf(name):
@@ -436,31 +426,67 @@ with tab_bridge:
         st.markdown("### Evidence")
         show_evidence(st.session_state.get("ev_sel"))
 
-    # ---- Bridge Brief: generate -> preview -> download (preview pages are drawn from the same bytes)
+    # ---- Engineer review (bridge level): every change is written to disk + audit log immediately
     st.divider()
+    st.markdown("### 📝 Engineer review — this bridge")
+    rv = RS.get_review(sn)                                   # always read from disk, not the session
+    bridge_ref = f"{sn[0]}-{sn[1:3]}-{sn[3:6]} {sn[6:9]}"
+
+    def _save(field, key):
+        val = st.session_state[key]
+        val = val.isoformat() if hasattr(val, "isoformat") else val
+        try:
+            RS.save_review_field(sn, bridge_ref, field, val, engineer)
+            st.session_state["rv_err"] = None
+        except Exception as e:  # noqa: BLE001
+            st.session_state["rv_err"] = f"{RS.REVIEW_FIELDS[field]} was NOT saved: {e}"
+
+    r1, r2, r3 = st.columns([2, 2, 1])
+    dec = rv.get("decision") or RS.DECISIONS[0]
+    r1.selectbox("Decision", RS.DECISIONS, index=RS.DECISIONS.index(dec) if dec in RS.DECISIONS else 0,
+                 key=f"rv_decision_{sn}", on_change=_save, args=("decision", f"rv_decision_{sn}"))
+    r2.text_input("Follow-up owner", value=rv.get("followup_owner", ""), key=f"rv_owner_{sn}",
+                  on_change=_save, args=("followup_owner", f"rv_owner_{sn}"))
+    from datetime import date as _date
+    due = _date.fromisoformat(rv["due_date"]) if rv.get("due_date") else None
+    r3.date_input("Due date", value=due, key=f"rv_due_{sn}", on_change=_save, args=("due_date", f"rv_due_{sn}"))
+    st.text_area("Notes", value=rv.get("notes", ""), key=f"rv_notes_{sn}", height=80,
+                 on_change=_save, args=("notes", f"rv_notes_{sn}"))
+    if st.session_state.get("rv_err"):
+        st.error(st.session_state["rv_err"])
+    rv = RS.get_review(sn)
+    if rv.get("updated_at"):
+        st.caption(f"✅ Saved to `reviews.json` and the audit log — last saved {rv['updated_at']} by "
+                   f"{rv.get('updated_by') or 'unknown'} (read back from disk).")
+    else:
+        st.caption("No review saved for this bridge yet. Changes are saved as soon as you leave a field.")
+
+    # ---- Bridge Brief: rebuilt automatically for the selected bridge whenever saved data changes.
+    # Preview and download are the same cached bytes, keyed on (bridge, data version).
     st.markdown("### 📄 Bridge Brief")
-    st.caption("A shareable PDF for this bridge: summary page plus cited report pages. It organizes source "
-               "data for engineer review; it does not make a safety determination or assign a rating.")
-    if st.button("Generate Bridge Brief", key="brief_gen"):
+
+    @st.cache_data(show_spinner=False, max_entries=16)
+    def _brief(bridge_sn, version, who):
+        # NB: no leading underscores - st.cache_data does not hash "_"-prefixed arguments,
+        # which would serve one bridge's brief for another.
         import brief as BR
-        with st.spinner("Building the brief from the source data…"):
-            ts = datetime.now().strftime("%Y-%m-%d %H:%M")
-            st.session_state["brief"] = {"sn": sn, "generated": ts,
-                                         "pdf": BR.build_brief(sn, engineer=engineer, generated=ts)}
-    bstate = st.session_state.get("brief")
-    if bstate and bstate["sn"] != sn:
-        st.info(f"The last brief was for {lab.get(bstate['sn'], bstate['sn'])}. "
-                "Click Generate to build one for the selected bridge.")
-    elif bstate:
-        import brief as BR
-        pdf = bstate["pdf"]
-        st.download_button("⬇️ Download Bridge Brief (PDF)", pdf, mime="application/pdf",
-                           file_name=f"BridgeBrief_{lab[sn][:12].replace(' ', '_')}_{bstate['generated'][:10]}.pdf",
-                           key="brief_dl")
-        pages = BR.preview_pngs(pdf)
-        st.caption(f"Preview of the same PDF · {len(pages)} pages · generated {bstate['generated']}")
-        for i, png in enumerate(pages, 1):
-            st.image(png, caption=f"Page {i}/{len(pages)}", width="stretch")
+        ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        pdf = BR.build_brief(bridge_sn, engineer=who, generated=ts)
+        return pdf, ts, BR.preview_pngs(pdf)
+
+    if st.button("↻ Rebuild from latest data", key="brief_gen"):
+        _brief.clear()
+    with st.spinner("Updating the brief…"):
+        pdf, gen_ts, pages = _brief(sn, RS.data_version(), engineer)
+    st.session_state["brief_current"] = {"sn": sn, "generated": gen_ts, "pdf": pdf}   # what is on screen
+    st.caption(f"Preview for **{lab[sn]}** · generated {gen_ts} · {len(pages)} pages · data as of: dataset files "
+               f"last modified {RS.dataset_as_of()} (static; no live external connection), app review data "
+               f"last saved {RS.app_data_as_of()}. It organizes source data for engineer review; it does not make "
+               "a safety determination or assign a rating.")
+    st.download_button("⬇️ Download this Bridge Brief (PDF)", pdf, mime="application/pdf",
+                       file_name=f"BridgeBrief_{bridge_ref.replace(' ', '_')}_{gen_ts[:10]}.pdf", key=f"brief_dl_{sn}")
+    for i, png in enumerate(pages, 1):
+        st.image(png, caption=f"Page {i}/{len(pages)} — {bridge_ref}", width="stretch")
 
 # ------------------------------------------------------------------ map
 with tab_map:

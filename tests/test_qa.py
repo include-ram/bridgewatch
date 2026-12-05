@@ -521,15 +521,45 @@ def test_brief_does_not_modify_source_pdfs():
     assert before == {f: hashlib.sha256(R.path_of(f).read_bytes()).hexdigest() for f in files}
 
 
-def test_ui_brief_generate_preview_download(app):
+def _txt(pdf):
+    return " ".join(p.get_text() for p in fitz.open("pdf", pdf)).replace("ﬁ", "fi")
+
+
+def test_ui_brief_live_for_selected_bridge(app):
     _open_bridge(app, "A130010KBDOTNBI")
-    base = len(app.get("image"))
-    app.button(key="brief_gen").click().run()
+    cur = app.session_state["brief_current"]
+    assert cur["sn"] == "A130010KBDOTNBI" and "A-13-001" in _txt(cur["pdf"])
+    n = len(fitz.open("pdf", cur["pdf"]))
+    assert sum(1 for im in app.get("image") if "A-13-001 0KB" in (im.proto.imgs[0].caption if im.proto.imgs else "")) == n
+    assert any("generated" in c.value and "static; no live external connection" in c.value for c in app.caption)
+    _open_bridge(app, "A130230FLMUNNBI")                       # selection change -> new brief, no stale pages
+    cur2 = app.session_state["brief_current"]
+    assert cur2["sn"] == "A130230FLMUNNBI" and "A-13-023" in _txt(cur2["pdf"]) and "A-13-001 0KB" not in _txt(cur2["pdf"])
+    caps = [im.proto.imgs[0].caption for im in app.get("image") if im.proto.imgs]
+    assert not any("A-13-001 0KB" in c for c in caps)
+
+
+def test_ui_review_edit_saves_to_disk_and_refreshes_brief(app, out_dir):
+    import review_store as RS
+    _open_bridge(app, "A130010KBDOTNBI")
+    before = app.session_state["brief_current"]
+    note = "QA live-update note 7731"
+    app.text_area(key="rv_notes_A130010KBDOTNBI").set_value(note).run()
+    app.text_input(key="rv_owner_A130010KBDOTNBI").set_value("D1 bridge crew lead").run()
     assert not app.exception
-    st_brief = app.session_state["brief"]
-    assert st_brief["sn"] == "A130010KBDOTNBI"
-    n = len(fitz.open("pdf", st_brief["pdf"]))
-    assert len(app.get("image")) == base + n            # preview = every page of the same bytes
-    assert any("Preview of the same PDF" in c.value and f"{n} pages" in c.value for c in app.caption)
-    _open_bridge(app, "A130230FLMUNNBI")                 # switching bridge never shows a stale brief
-    assert any("The last brief was for" in i.value for i in app.info)
+    disk = json.loads((out_dir / "reviews.json").read_text(encoding="utf-8"))["A130010KBDOTNBI"]
+    assert disk["notes"] == note and disk["followup_owner"] == "D1 bridge crew lead"
+    log = list(csv.DictReader(open(out_dir / "audit_log.csv", encoding="utf-8")))
+    assert any(r["kind"] == "REVIEW" and r["title"] == "Notes" and note in r["note"] for r in log)
+    after = app.session_state["brief_current"]
+    assert after["pdf"] != before["pdf"] and note in _txt(after["pdf"]) and "D1 bridge crew lead" in _txt(after["pdf"])
+    assert any("Saved to `reviews.json`" in c.value and "read back from disk" in c.value for c in app.caption)
+    # source data untouched by review edits
+    assert RS.REVIEWS.parent == out_dir
+
+
+def test_review_save_reports_failure_if_not_persisted(monkeypatch):
+    import review_store as RS
+    monkeypatch.setattr(RS, "get_review", lambda sn: {})       # simulate a write that didn't stick
+    with pytest.raises(IOError):
+        RS.save_review_field("A130010KBDOTNBI", "A-13-001 0KB", "notes", "x", "QA")
