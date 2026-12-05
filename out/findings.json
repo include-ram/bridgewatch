@@ -1,0 +1,3129 @@
+[
+ {
+  "id": "F012",
+  "kind": "UNADDRESSED",
+  "tier": 1,
+  "title": "ASAP beams/girders finding not acted on (930 days overdue)",
+  "detail": "Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised. (1 EA)",
+  "structure_number": "B160614RMDOTNBI",
+  "bdept": "B-16-061",
+  "bin": "4RM",
+  "town": "Boston",
+  "report": "B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+  "report_date": "2024-03-20",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "12 work orders since 2024-03-20; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Clean deck drains and scuppers': 3, 'Patch potholes on bridge deck': 2, 'Remove graffiti': 2, 'Seal deck cracks': 2}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions B-16-061"
+   }
+  ],
+  "action": {
+   "type": "Emergency work order",
+   "element": "Beams/girders",
+   "severity": "Critical",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "107.97",
+    "description": "STRUCTURAL STEEL REPAIRS",
+    "unit": "LB",
+    "low_bid_unit": 50.0,
+    "avg_bid_unit": 59.5,
+    "engineer_est_unit": 60.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": {
+    "item_no": "106.88",
+    "description": "JACKING AND SHORING",
+    "unit": "EA",
+    "low_bid_unit": 7750.0,
+    "avg_bid_unit": 28411.5,
+    "engineer_est_unit": 19000.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1
+   },
+   "critical_deficiency_log": true
+  },
+  "adt": 66035,
+  "detour_km": 5,
+  "consequence": 5.67,
+  "status": "pending",
+  "severity": "Critical",
+  "urgency": "ASAP",
+  "days_overdue": 930,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F024",
+  "kind": "POSTING",
+  "tier": 1,
+  "title": "Load posting required but bridge is not posted",
+  "detail": "Re-rating with measured section loss indicates posting required: H 20 tons, 3S2 33 tons. Recommend posting signs be inst",
+  "structure_number": "B160813HPDOT634",
+  "bdept": "B-16-081",
+  "bin": "3HP",
+  "town": "Boston",
+  "report": "B-16-081_3HP_Boston_routine_2024-12-05.pdf",
+  "report_date": "2024-12-05",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-081_3HP_Boston_routine_2024-12-05.pdf",
+    "page": 2
+   },
+   {
+    "dataset": "DERIVED_bridges.csv",
+    "note": "OPEN_CLOSED_POSTED_041=A (A = open, no restriction)"
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "0 sign work orders since report"
+   }
+  ],
+  "action": {
+   "type": "Install load posting signs + update Item 41",
+   "element": "Load rating",
+   "crew": {
+    "crew": "D6-BRG1",
+    "earliest_start": "2027-01-15",
+    "note": "In-house crew, 100 h/week available.",
+    "winter_restriction": "No deck concrete or joint work Dec 1 - Mar 31"
+   },
+   "cost": {
+    "item_no": "847.1",
+    "description": "SIGN SUP (NOT GUIDE)+RTE MKR W/1 BRKWAY POST ASSEMBLY - STEEL",
+    "unit": "EA",
+    "low_bid_unit": 300.0,
+    "avg_bid_unit": 297.5,
+    "engineer_est_unit": 300.0,
+    "source_pdf": "revere_R-05-015_2026-10-21.pdf",
+    "n_contracts": 3
+   },
+   "critical_deficiency_log": true
+  },
+  "adt": 30400,
+  "detour_km": 2,
+  "consequence": 4.84,
+  "status": "pending"
+ },
+ {
+  "id": "F001",
+  "kind": "UNADDRESSED",
+  "tier": 1,
+  "title": "Immediate scour finding not acted on (113 days overdue)",
+  "detail": "Following the July 29, 2026 flood, undermining up to 2 ft deep beneath the west abutment footing; riprap displaced downstream. (18 LF)",
+  "structure_number": "A130010KBDOTNBI",
+  "bdept": "A-13-001",
+  "bin": "0KB",
+  "town": "Ashfield",
+  "report": "A-13-001_0KB_Ashfield_special_2026-08-07.pdf",
+  "report_date": "2026-08-07",
+  "itype": "special",
+  "evidence": [
+   {
+    "file": "A-13-001_0KB_Ashfield_special_2026-08-07.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "1 work orders since 2026-08-07; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Sweep deck and remove debris at joints': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions A-13-001"
+   }
+  ],
+  "action": {
+   "type": "Emergency work order",
+   "element": "Scour",
+   "severity": "Critical",
+   "urgency": "Immediate",
+   "crew": {
+    "crew": "D1-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "983.12",
+    "description": "BRIDGE RIPRAP",
+    "unit": "TON",
+    "low_bid_unit": 85.0,
+    "avg_bid_unit": 98.5,
+    "engineer_est_unit": 100.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": {
+    "item_no": "106.88",
+    "description": "JACKING AND SHORING",
+    "unit": "EA",
+    "low_bid_unit": 7750.0,
+    "avg_bid_unit": 28411.5,
+    "engineer_est_unit": 19000.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1
+   },
+   "critical_deficiency_log": true
+  },
+  "adt": 3376,
+  "detour_km": 10,
+  "consequence": 4.59,
+  "status": "pending",
+  "severity": "Critical",
+  "urgency": "Immediate",
+  "days_overdue": 113,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F002",
+  "kind": "NBI_MISMATCH",
+  "tier": 1,
+  "title": "Substructure rated 4 in report vs 6 in NBI 2025 - inventory is stale",
+  "detail": "Inspectors agree within +/-1; a 2-point gap needs review. Report 2026-08-07; NBI last inspection 2024-09-01.",
+  "structure_number": "A130010KBDOTNBI",
+  "bdept": "A-13-001",
+  "bin": "0KB",
+  "town": "Ashfield",
+  "report": "A-13-001_0KB_Ashfield_special_2026-08-07.pdf",
+  "report_date": "2026-08-07",
+  "itype": "special",
+  "evidence": [
+   {
+    "file": "A-13-001_0KB_Ashfield_special_2026-08-07.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "DERIVED_bridges.csv",
+    "note": "SUBSTRUCTURE_COND_060=6, DATE_OF_INSPECT_090=924"
+   }
+  ],
+  "action": {
+   "type": "Update NBI / BIMS record",
+   "element": "Substructure"
+  },
+  "adt": 3376,
+  "detour_km": 10,
+  "consequence": 4.59,
+  "status": "pending"
+ },
+ {
+  "id": "F003",
+  "kind": "NBI_MISMATCH",
+  "tier": 1,
+  "title": "Channel rated 3 in report vs 6 in NBI 2025 - inventory is stale",
+  "detail": "Inspectors agree within +/-1; a 3-point gap needs review. Report 2026-08-07; NBI last inspection 2024-09-01.",
+  "structure_number": "A130010KBDOTNBI",
+  "bdept": "A-13-001",
+  "bin": "0KB",
+  "town": "Ashfield",
+  "report": "A-13-001_0KB_Ashfield_special_2026-08-07.pdf",
+  "report_date": "2026-08-07",
+  "itype": "special",
+  "evidence": [
+   {
+    "file": "A-13-001_0KB_Ashfield_special_2026-08-07.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "DERIVED_bridges.csv",
+    "note": "CHANNEL_COND_061=6, DATE_OF_INSPECT_090=924"
+   }
+  ],
+  "action": {
+   "type": "Update NBI / BIMS record",
+   "element": "Channel"
+  },
+  "adt": 3376,
+  "detour_km": 10,
+  "consequence": 4.59,
+  "status": "pending"
+ },
+ {
+  "id": "F026",
+  "kind": "NBI_MISMATCH",
+  "tier": 1,
+  "title": "Substructure rated 4 in report vs 6 in NBI 2025 - inventory is stale",
+  "detail": "Inspectors agree within +/-1; a 2-point gap needs review. Report 2023-12-03; NBI last inspection 2023-10-01.",
+  "structure_number": "B161173HFDOT634",
+  "bdept": "B-16-117",
+  "bin": "3HF",
+  "town": "Boston",
+  "report": "B-16-117_3HF_Boston_special_2023-12-03.pdf",
+  "report_date": "2023-12-03",
+  "itype": "special",
+  "evidence": [
+   {
+    "file": "B-16-117_3HF_Boston_special_2023-12-03.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "DERIVED_bridges.csv",
+    "note": "SUBSTRUCTURE_COND_060=6, DATE_OF_INSPECT_090=1023"
+   }
+  ],
+  "action": {
+   "type": "Update NBI / BIMS record",
+   "element": "Substructure"
+  },
+  "adt": 3100,
+  "detour_km": 2,
+  "consequence": 3.77,
+  "status": "pending"
+ },
+ {
+  "id": "F059",
+  "kind": "RAPID_DECLINE",
+  "tier": 1,
+  "title": "Substructure: special inspection rates 4, routine rated 6 weeks earlier",
+  "detail": "B-16-117_3HF_Boston_routine_2023-10-15.pdf (2023-10-15) vs B-16-117_3HF_Boston_special_2023-12-03.pdf (2023-12-03).",
+  "structure_number": "B161173HFDOT634",
+  "bdept": "B-16-117",
+  "bin": "3HF",
+  "town": "Boston",
+  "report": "B-16-117_3HF_Boston_special_2023-12-03.pdf",
+  "report_date": "2023-12-03",
+  "itype": "special",
+  "evidence": [
+   {
+    "file": "B-16-117_3HF_Boston_routine_2023-10-15.pdf",
+    "page": 1
+   },
+   {
+    "file": "B-16-117_3HF_Boston_special_2023-12-03.pdf",
+    "page": 1
+   }
+  ],
+  "action": {
+   "type": "Reconcile ratings / QA review of routine inspection",
+   "element": "Substructure"
+  },
+  "adt": 3100,
+  "detour_km": 2,
+  "consequence": 3.77,
+  "status": "pending"
+ },
+ {
+  "id": "F044",
+  "kind": "UNADDRESSED",
+  "tier": 1,
+  "title": "Immediate diaphragms finding not acted on (659 days overdue)",
+  "detail": "Diaphragm connections with rusted-through bolts (5 EA)",
+  "structure_number": "C200040F1MUNNBI",
+  "bdept": "C-20-004",
+  "bin": "0F1",
+  "town": "Conway",
+  "report": "C-20-004_0F1_Conway_routine_2025-02-07.pdf",
+  "report_date": "2025-02-07",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "C-20-004_0F1_Conway_routine_2025-02-07.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "6 work orders since 2025-02-07; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Clean deck drains and scuppers': 2, 'Remove debris at piers / upstream face': 1, 'Clear vegetation from abutments and wingwalls': 1, 'Remove graffiti': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions C-20-004"
+   }
+  ],
+  "action": {
+   "type": "Emergency work order",
+   "element": "Diaphragms",
+   "severity": "Critical",
+   "urgency": "Immediate",
+   "crew": {
+    "crew": "D1-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "107.97",
+    "description": "STRUCTURAL STEEL REPAIRS",
+    "unit": "LB",
+    "low_bid_unit": 50.0,
+    "avg_bid_unit": 59.5,
+    "engineer_est_unit": 60.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": {
+    "item_no": "106.88",
+    "description": "JACKING AND SHORING",
+    "unit": "EA",
+    "low_bid_unit": 7750.0,
+    "avg_bid_unit": 28411.5,
+    "engineer_est_unit": 19000.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1
+   },
+   "critical_deficiency_log": true
+  },
+  "adt": 776,
+  "detour_km": 8,
+  "consequence": 3.63,
+  "status": "pending",
+  "severity": "Critical",
+  "urgency": "Immediate",
+  "days_overdue": 659,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F045",
+  "kind": "UNADDRESSED",
+  "tier": 1,
+  "title": "Immediate beams/girders finding not acted on (659 days overdue)",
+  "detail": "Section loss on bottom flanges near bearings (37 EA)",
+  "structure_number": "C200040F1MUNNBI",
+  "bdept": "C-20-004",
+  "bin": "0F1",
+  "town": "Conway",
+  "report": "C-20-004_0F1_Conway_routine_2025-02-07.pdf",
+  "report_date": "2025-02-07",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "C-20-004_0F1_Conway_routine_2025-02-07.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "6 work orders since 2025-02-07; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Clean deck drains and scuppers': 2, 'Remove debris at piers / upstream face': 1, 'Clear vegetation from abutments and wingwalls': 1, 'Remove graffiti': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions C-20-004"
+   }
+  ],
+  "action": {
+   "type": "Emergency work order",
+   "element": "Beams/girders",
+   "severity": "Critical",
+   "urgency": "Immediate",
+   "crew": {
+    "crew": "D1-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "107.97",
+    "description": "STRUCTURAL STEEL REPAIRS",
+    "unit": "LB",
+    "low_bid_unit": 50.0,
+    "avg_bid_unit": 59.5,
+    "engineer_est_unit": 60.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": {
+    "item_no": "106.88",
+    "description": "JACKING AND SHORING",
+    "unit": "EA",
+    "low_bid_unit": 7750.0,
+    "avg_bid_unit": 28411.5,
+    "engineer_est_unit": 19000.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1
+   },
+   "critical_deficiency_log": true
+  },
+  "adt": 776,
+  "detour_km": 8,
+  "consequence": 3.63,
+  "status": "pending",
+  "severity": "Critical",
+  "urgency": "Immediate",
+  "days_overdue": 659,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F046",
+  "kind": "UNADDRESSED",
+  "tier": 1,
+  "title": "Immediate bearings finding not acted on (659 days overdue)",
+  "detail": "Bearings frozen and tipped; masonry plate corroded (25 EA)",
+  "structure_number": "C200040F1MUNNBI",
+  "bdept": "C-20-004",
+  "bin": "0F1",
+  "town": "Conway",
+  "report": "C-20-004_0F1_Conway_routine_2025-02-07.pdf",
+  "report_date": "2025-02-07",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "C-20-004_0F1_Conway_routine_2025-02-07.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "6 work orders since 2025-02-07; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Clean deck drains and scuppers': 2, 'Remove debris at piers / upstream face': 1, 'Clear vegetation from abutments and wingwalls': 1, 'Remove graffiti': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions C-20-004"
+   }
+  ],
+  "action": {
+   "type": "Emergency work order",
+   "element": "Bearings",
+   "severity": "Critical",
+   "urgency": "Immediate",
+   "crew": {
+    "crew": "D1-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "913.21",
+    "description": "ANCHOR BOLT CORRECTIVE ACTION AT BEARINGS NOT SCHEDULED FOR REPLACEMENT",
+    "unit": "EA",
+    "low_bid_unit": 2500.0,
+    "avg_bid_unit": 4284.5,
+    "engineer_est_unit": 1000.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1,
+    "total": {
+     "low": 62500,
+     "avg": 107112
+    }
+   },
+   "emergency_cost": {
+    "item_no": "106.88",
+    "description": "JACKING AND SHORING",
+    "unit": "EA",
+    "low_bid_unit": 7750.0,
+    "avg_bid_unit": 28411.5,
+    "engineer_est_unit": 19000.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1
+   },
+   "critical_deficiency_log": true
+  },
+  "adt": 776,
+  "detour_km": 8,
+  "consequence": 3.63,
+  "status": "pending",
+  "severity": "Critical",
+  "urgency": "Immediate",
+  "days_overdue": 659,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F040",
+  "kind": "RAPID_DECLINE",
+  "tier": 1,
+  "title": "Deck dropped 6 -> 4 in one cycle",
+  "detail": "Prior report 2022-06-15 rated 6; current 2024-07-01 rates 4.",
+  "structure_number": "C1000303HMUNNBI",
+  "bdept": "C-10-003",
+  "bin": "03H",
+  "town": "Cheshire",
+  "report": "C-10-003_03H_Cheshire_routine_2024-07-01.pdf",
+  "report_date": "2024-07-01",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "C-10-003_03H_Cheshire_routine_2024-07-01.pdf",
+    "page": 1
+   },
+   {
+    "file": "C-10-003_03H_Cheshire_routine_2022-06-15.pdf",
+    "page": 1
+   }
+  ],
+  "action": {
+   "type": "Special inspection / load rating review",
+   "element": "Deck"
+  },
+  "adt": 517,
+  "detour_km": 3,
+  "consequence": 3.03,
+  "status": "pending"
+ },
+ {
+  "id": "F054",
+  "kind": "UNADDRESSED",
+  "tier": 1,
+  "title": "ASAP culvert barrel finding not acted on (1058 days overdue)",
+  "detail": "Invert rusted through over 12 LF; voids forming in the roadway embankment above. Condition has dropped sharply since the 2023 inspection. (12 LF)",
+  "structure_number": "W09009BU0MUNNBI",
+  "bdept": "W-09-009",
+  "bin": "BU0",
+  "town": "Washington",
+  "report": "W-09-009_BU0_Washington_routine_2023-11-13.pdf",
+  "report_date": "2023-11-13",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "W-09-009_BU0_Washington_routine_2023-11-13.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "6 work orders since 2023-11-13; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Clean deck drains and scuppers': 2, 'Clear vegetation from abutments and wingwalls': 1, 'Repair guardrail / bridge railing after collision': 1, 'Install / replace signs (clearance, posting, object markers)': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions W-09-009"
+   }
+  ],
+  "action": {
+   "type": "Emergency work order",
+   "element": "Culvert barrel",
+   "severity": "Critical",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D1-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": null,
+   "emergency_cost": {
+    "item_no": "106.88",
+    "description": "JACKING AND SHORING",
+    "unit": "EA",
+    "low_bid_unit": 7750.0,
+    "avg_bid_unit": 28411.5,
+    "engineer_est_unit": 19000.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1
+   },
+   "critical_deficiency_log": true
+  },
+  "adt": 258,
+  "detour_km": 6,
+  "consequence": 2.92,
+  "status": "pending",
+  "severity": "Critical",
+  "urgency": "ASAP",
+  "days_overdue": 1058,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F056",
+  "kind": "NBI_MISMATCH",
+  "tier": 1,
+  "title": "Culvert rated 3 in report vs 7 in NBI 2025 - inventory is stale",
+  "detail": "Inspectors agree within +/-1; a 4-point gap needs review. Report 2023-11-13; NBI last inspection 2023-11-01.",
+  "structure_number": "W09009BU0MUNNBI",
+  "bdept": "W-09-009",
+  "bin": "BU0",
+  "town": "Washington",
+  "report": "W-09-009_BU0_Washington_routine_2023-11-13.pdf",
+  "report_date": "2023-11-13",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "W-09-009_BU0_Washington_routine_2023-11-13.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "DERIVED_bridges.csv",
+    "note": "CULVERT_COND_062=7, DATE_OF_INSPECT_090=1123"
+   }
+  ],
+  "action": {
+   "type": "Update NBI / BIMS record",
+   "element": "Culvert"
+  },
+  "adt": 258,
+  "detour_km": 6,
+  "consequence": 2.92,
+  "status": "pending"
+ },
+ {
+  "id": "F057",
+  "kind": "RAPID_DECLINE",
+  "tier": 1,
+  "title": "Culvert dropped 6 -> 3 in one cycle",
+  "detail": "Prior report 2021-11-27 rated 6; current 2023-11-13 rates 3.",
+  "structure_number": "W09009BU0MUNNBI",
+  "bdept": "W-09-009",
+  "bin": "BU0",
+  "town": "Washington",
+  "report": "W-09-009_BU0_Washington_routine_2023-11-13.pdf",
+  "report_date": "2023-11-13",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "W-09-009_BU0_Washington_routine_2023-11-13.pdf",
+    "page": 1
+   },
+   {
+    "file": "W-09-009_BU0_Washington_routine_2021-11-27.pdf",
+    "page": 1
+   }
+  ],
+  "action": {
+   "type": "Special inspection / load rating review",
+   "element": "Culvert"
+  },
+  "adt": 258,
+  "detour_km": 6,
+  "consequence": 2.92,
+  "status": "pending"
+ },
+ {
+  "id": "F013",
+  "kind": "QA_URGENCY",
+  "tier": 2,
+  "title": "Under-prioritized: Critical rated 'ASAP'",
+  "detail": "Beams/girders: Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.. Legend implies 'Immediate'.",
+  "structure_number": "B160614RMDOTNBI",
+  "bdept": "B-16-061",
+  "bin": "4RM",
+  "town": "Boston",
+  "report": "B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+  "report_date": "2024-03-20",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+    "page": 1
+   }
+  ],
+  "action": {
+   "type": "Return report to inspector for correction",
+   "element": "Beams/girders"
+  },
+  "adt": 66035,
+  "detour_km": 5,
+  "consequence": 5.67,
+  "status": "pending",
+  "severity": "Critical",
+  "urgency": "ASAP"
+ },
+ {
+  "id": "F034",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP railing finding not acted on (606 days overdue)",
+  "detail": "Railing posts loose; section collision-damaged (74 LF)",
+  "structure_number": "C010314DRDOTNBI",
+  "bdept": "C-01-031",
+  "bin": "4DR",
+  "town": "Cambridge",
+  "report": "C-01-031_4DR_Cambridge_routine_2025-02-07.pdf",
+  "report_date": "2025-02-07",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "C-01-031_4DR_Cambridge_routine_2025-02-07.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "12 work orders since 2025-02-07; none of type ['Emergency shoring / temporary repair', 'Repair guardrail / bridge railing after collision']. Work done instead: {'Clean deck drains and scuppers': 6, 'Patch potholes on bridge deck': 2, 'Reseal deck joint': 1, 'Sweep deck and remove debris at joints': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions C-01-031"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Railing",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-BRG1",
+    "earliest_start": "2027-01-15",
+    "note": "In-house crew, 100 h/week available.",
+    "winter_restriction": "No deck concrete or joint work Dec 1 - Mar 31"
+   },
+   "cost": {
+    "item_no": "620.13",
+    "description": "GUARDRAIL, TL-3 (SINGLE FACED)",
+    "unit": "FT",
+    "low_bid_unit": 37.5,
+    "avg_bid_unit": 40.25,
+    "engineer_est_unit": 43.0,
+    "source_pdf": "revere_R-05-015_2026-10-21.pdf",
+    "n_contracts": 1,
+    "total": {
+     "low": 2775,
+     "avg": 2978
+    }
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 25732,
+  "detour_km": 5,
+  "consequence": 5.19,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 606,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F035",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP diaphragms finding not acted on (606 days overdue)",
+  "detail": "Diaphragm connections with rusted-through bolts (23 EA)",
+  "structure_number": "C010314DRDOTNBI",
+  "bdept": "C-01-031",
+  "bin": "4DR",
+  "town": "Cambridge",
+  "report": "C-01-031_4DR_Cambridge_routine_2025-02-07.pdf",
+  "report_date": "2025-02-07",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "C-01-031_4DR_Cambridge_routine_2025-02-07.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "12 work orders since 2025-02-07; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Clean deck drains and scuppers': 6, 'Patch potholes on bridge deck': 2, 'Reseal deck joint': 1, 'Sweep deck and remove debris at joints': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions C-01-031"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Diaphragms",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "107.97",
+    "description": "STRUCTURAL STEEL REPAIRS",
+    "unit": "LB",
+    "low_bid_unit": 50.0,
+    "avg_bid_unit": 59.5,
+    "engineer_est_unit": 60.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 25732,
+  "detour_km": 5,
+  "consequence": 5.19,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 606,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F036",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP beams/girders finding not acted on (606 days overdue)",
+  "detail": "Paint system failed; active corrosion at fascia beams (528 LF)",
+  "structure_number": "C010314DRDOTNBI",
+  "bdept": "C-01-031",
+  "bin": "4DR",
+  "town": "Cambridge",
+  "report": "C-01-031_4DR_Cambridge_routine_2025-02-07.pdf",
+  "report_date": "2025-02-07",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "C-01-031_4DR_Cambridge_routine_2025-02-07.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "12 work orders since 2025-02-07; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Clean deck drains and scuppers': 6, 'Patch potholes on bridge deck': 2, 'Reseal deck joint': 1, 'Sweep deck and remove debris at joints': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions C-01-031"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Beams/girders",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "107.97",
+    "description": "STRUCTURAL STEEL REPAIRS",
+    "unit": "LB",
+    "low_bid_unit": 50.0,
+    "avg_bid_unit": 59.5,
+    "engineer_est_unit": 60.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 25732,
+  "detour_km": 5,
+  "consequence": 5.19,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 606,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F037",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP bearings finding not acted on (606 days overdue)",
+  "detail": "Bearings frozen and tipped; masonry plate corroded (28 EA)",
+  "structure_number": "C010314DRDOTNBI",
+  "bdept": "C-01-031",
+  "bin": "4DR",
+  "town": "Cambridge",
+  "report": "C-01-031_4DR_Cambridge_routine_2025-02-07.pdf",
+  "report_date": "2025-02-07",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "C-01-031_4DR_Cambridge_routine_2025-02-07.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "12 work orders since 2025-02-07; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Clean deck drains and scuppers': 6, 'Patch potholes on bridge deck': 2, 'Reseal deck joint': 1, 'Sweep deck and remove debris at joints': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions C-01-031"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Bearings",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "913.21",
+    "description": "ANCHOR BOLT CORRECTIVE ACTION AT BEARINGS NOT SCHEDULED FOR REPLACEMENT",
+    "unit": "EA",
+    "low_bid_unit": 2500.0,
+    "avg_bid_unit": 4284.5,
+    "engineer_est_unit": 1000.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1,
+    "total": {
+     "low": 70000,
+     "avg": 119966
+    }
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 25732,
+  "detour_km": 5,
+  "consequence": 5.19,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 606,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F020",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP wingwalls finding not acted on (670 days overdue)",
+  "detail": "Wingwall rotation and open joint (390 LF)",
+  "structure_number": "B160813HPDOT634",
+  "bdept": "B-16-081",
+  "bin": "3HP",
+  "town": "Boston",
+  "report": "B-16-081_3HP_Boston_routine_2024-12-05.pdf",
+  "report_date": "2024-12-05",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-081_3HP_Boston_routine_2024-12-05.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "8 work orders since 2024-12-05; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Patch potholes on bridge deck': 3, 'Clean deck drains and scuppers': 2, 'Clear vegetation from abutments and wingwalls': 1, 'Seal deck cracks': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions B-16-081"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Wingwalls",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": null,
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 30400,
+  "detour_km": 2,
+  "consequence": 4.84,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 670,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F021",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP abutments finding not acted on (670 days overdue)",
+  "detail": "Spalled bridge seat; bearing area reduced (546 SF)",
+  "structure_number": "B160813HPDOT634",
+  "bdept": "B-16-081",
+  "bin": "3HP",
+  "town": "Boston",
+  "report": "B-16-081_3HP_Boston_routine_2024-12-05.pdf",
+  "report_date": "2024-12-05",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-081_3HP_Boston_routine_2024-12-05.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "8 work orders since 2024-12-05; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Patch potholes on bridge deck': 3, 'Clean deck drains and scuppers': 2, 'Clear vegetation from abutments and wingwalls': 1, 'Seal deck cracks': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions B-16-081"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Abutments",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "953.12",
+    "description": "TEMPORARY STABILIZATION OF MASONRY ABUTMENTS",
+    "unit": "LS",
+    "low_bid_unit": 250000.0,
+    "avg_bid_unit": 262500.0,
+    "engineer_est_unit": 325000.0,
+    "source_pdf": "deerfield_D-06-001_2026-07-15.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 30400,
+  "detour_km": 2,
+  "consequence": 4.84,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 670,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F022",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP abutments finding not acted on (670 days overdue)",
+  "detail": "Vertical cracks with efflorescence at abutment stem (225 LF)",
+  "structure_number": "B160813HPDOT634",
+  "bdept": "B-16-081",
+  "bin": "3HP",
+  "town": "Boston",
+  "report": "B-16-081_3HP_Boston_routine_2024-12-05.pdf",
+  "report_date": "2024-12-05",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-081_3HP_Boston_routine_2024-12-05.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "8 work orders since 2024-12-05; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Patch potholes on bridge deck': 3, 'Clean deck drains and scuppers': 2, 'Clear vegetation from abutments and wingwalls': 1, 'Seal deck cracks': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions B-16-081"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Abutments",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "953.12",
+    "description": "TEMPORARY STABILIZATION OF MASONRY ABUTMENTS",
+    "unit": "LS",
+    "low_bid_unit": 250000.0,
+    "avg_bid_unit": 262500.0,
+    "engineer_est_unit": 325000.0,
+    "source_pdf": "deerfield_D-06-001_2026-07-15.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 30400,
+  "detour_km": 2,
+  "consequence": 4.84,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 670,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F023",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP load rating finding not acted on (670 days overdue)",
+  "detail": "Re-rating with measured section loss indicates posting required: H 20 tons, 3S2 33 tons. Recommend posting signs be installed. (1 EA)",
+  "structure_number": "B160813HPDOT634",
+  "bdept": "B-16-081",
+  "bin": "3HP",
+  "town": "Boston",
+  "report": "B-16-081_3HP_Boston_routine_2024-12-05.pdf",
+  "report_date": "2024-12-05",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-081_3HP_Boston_routine_2024-12-05.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "8 work orders since 2024-12-05; none of type ['Emergency shoring / temporary repair', 'Install / replace signs (clearance, posting, object markers)']. Work done instead: {'Patch potholes on bridge deck': 3, 'Clean deck drains and scuppers': 2, 'Clear vegetation from abutments and wingwalls': 1, 'Seal deck cracks': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions B-16-081"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Load rating",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "847.1",
+    "description": "SIGN SUP (NOT GUIDE)+RTE MKR W/1 BRKWAY POST ASSEMBLY - STEEL",
+    "unit": "EA",
+    "low_bid_unit": 300.0,
+    "avg_bid_unit": 297.5,
+    "engineer_est_unit": 300.0,
+    "source_pdf": "revere_R-05-015_2026-10-21.pdf",
+    "n_contracts": 3,
+    "total": {
+     "low": 300,
+     "avg": 298
+    }
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 30400,
+  "detour_km": 2,
+  "consequence": 4.84,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 670,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F051",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP bearings finding not acted on (869 days overdue)",
+  "detail": "Bearings frozen and tipped; masonry plate corroded (28 EA)",
+  "structure_number": "S170363BKDOTNBI",
+  "bdept": "S-17-036",
+  "bin": "3BK",
+  "town": "Somerville",
+  "report": "S-17-036_3BK_Somerville_routine_2024-05-20.pdf",
+  "report_date": "2024-05-20",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "S-17-036_3BK_Somerville_routine_2024-05-20.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "12 work orders since 2024-05-20; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Patch potholes on bridge deck': 3, 'Install / replace signs (clearance, posting, object markers)': 2, 'Clean deck drains and scuppers': 2, 'Sweep deck and remove debris at joints': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions S-17-036"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Bearings",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "913.21",
+    "description": "ANCHOR BOLT CORRECTIVE ACTION AT BEARINGS NOT SCHEDULED FOR REPLACEMENT",
+    "unit": "EA",
+    "low_bid_unit": 2500.0,
+    "avg_bid_unit": 4284.5,
+    "engineer_est_unit": 1000.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1,
+    "total": {
+     "low": 70000,
+     "avg": 119966
+    }
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 19267,
+  "detour_km": 3,
+  "consequence": 4.77,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 869,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F052",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP beams/girders finding not acted on (869 days overdue)",
+  "detail": "Paint system failed; active corrosion at fascia beams (162 LF)",
+  "structure_number": "S170363BKDOTNBI",
+  "bdept": "S-17-036",
+  "bin": "3BK",
+  "town": "Somerville",
+  "report": "S-17-036_3BK_Somerville_routine_2024-05-20.pdf",
+  "report_date": "2024-05-20",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "S-17-036_3BK_Somerville_routine_2024-05-20.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "12 work orders since 2024-05-20; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Patch potholes on bridge deck': 3, 'Install / replace signs (clearance, posting, object markers)': 2, 'Clean deck drains and scuppers': 2, 'Sweep deck and remove debris at joints': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions S-17-036"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Beams/girders",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "107.97",
+    "description": "STRUCTURAL STEEL REPAIRS",
+    "unit": "LB",
+    "low_bid_unit": 50.0,
+    "avg_bid_unit": 59.5,
+    "engineer_est_unit": 60.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 19267,
+  "detour_km": 3,
+  "consequence": 4.77,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 869,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F053",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP beams/girders finding not acted on (869 days overdue)",
+  "detail": "Section loss on bottom flanges near bearings (37 EA)",
+  "structure_number": "S170363BKDOTNBI",
+  "bdept": "S-17-036",
+  "bin": "3BK",
+  "town": "Somerville",
+  "report": "S-17-036_3BK_Somerville_routine_2024-05-20.pdf",
+  "report_date": "2024-05-20",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "S-17-036_3BK_Somerville_routine_2024-05-20.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "12 work orders since 2024-05-20; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Patch potholes on bridge deck': 3, 'Install / replace signs (clearance, posting, object markers)': 2, 'Clean deck drains and scuppers': 2, 'Sweep deck and remove debris at joints': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions S-17-036"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Beams/girders",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "107.97",
+    "description": "STRUCTURAL STEEL REPAIRS",
+    "unit": "LB",
+    "low_bid_unit": 50.0,
+    "avg_bid_unit": 59.5,
+    "engineer_est_unit": 60.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 19267,
+  "detour_km": 3,
+  "consequence": 4.77,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 869,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F008",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP abutments finding not acted on (1795 days overdue)",
+  "detail": "Spalled bridge seat; bearing area reduced (366 SF)",
+  "structure_number": "B160444TEDOTNBI",
+  "bdept": "B-16-044",
+  "bin": "4TE",
+  "town": "Boston",
+  "report": "B-16-044_4TE_Boston_routine_2021-11-06.pdf",
+  "report_date": "2021-11-06",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-044_4TE_Boston_routine_2021-11-06.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "28 work orders since 2021-11-06; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Clean deck drains and scuppers': 6, 'Patch potholes on bridge deck': 5, 'Sweep deck and remove debris at joints': 5, 'Repair guardrail / bridge railing after collision': 5}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions B-16-044"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Abutments",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "953.12",
+    "description": "TEMPORARY STABILIZATION OF MASONRY ABUTMENTS",
+    "unit": "LS",
+    "low_bid_unit": 250000.0,
+    "avg_bid_unit": 262500.0,
+    "engineer_est_unit": 325000.0,
+    "source_pdf": "deerfield_D-06-001_2026-07-15.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 25800,
+  "detour_km": 2,
+  "consequence": 4.76,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 1795,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F009",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP wingwalls finding not acted on (1795 days overdue)",
+  "detail": "Wingwall rotation and open joint (455 LF)",
+  "structure_number": "B160444TEDOTNBI",
+  "bdept": "B-16-044",
+  "bin": "4TE",
+  "town": "Boston",
+  "report": "B-16-044_4TE_Boston_routine_2021-11-06.pdf",
+  "report_date": "2021-11-06",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-044_4TE_Boston_routine_2021-11-06.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "28 work orders since 2021-11-06; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Clean deck drains and scuppers': 6, 'Patch potholes on bridge deck': 5, 'Sweep deck and remove debris at joints': 5, 'Repair guardrail / bridge railing after collision': 5}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions B-16-044"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Wingwalls",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": null,
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 25800,
+  "detour_km": 2,
+  "consequence": 4.76,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 1795,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F010",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP abutments finding not acted on (1795 days overdue)",
+  "detail": "Vertical cracks with efflorescence at abutment stem (352 LF)",
+  "structure_number": "B160444TEDOTNBI",
+  "bdept": "B-16-044",
+  "bin": "4TE",
+  "town": "Boston",
+  "report": "B-16-044_4TE_Boston_routine_2021-11-06.pdf",
+  "report_date": "2021-11-06",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-044_4TE_Boston_routine_2021-11-06.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "28 work orders since 2021-11-06; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Clean deck drains and scuppers': 6, 'Patch potholes on bridge deck': 5, 'Sweep deck and remove debris at joints': 5, 'Repair guardrail / bridge railing after collision': 5}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions B-16-044"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Abutments",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "953.12",
+    "description": "TEMPORARY STABILIZATION OF MASONRY ABUTMENTS",
+    "unit": "LS",
+    "low_bid_unit": 250000.0,
+    "avg_bid_unit": 262500.0,
+    "engineer_est_unit": 325000.0,
+    "source_pdf": "deerfield_D-06-001_2026-07-15.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 25800,
+  "detour_km": 2,
+  "consequence": 4.76,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 1795,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F011",
+  "kind": "QA_URGENCY",
+  "tier": 2,
+  "title": "Under-prioritized: Severe rated 'Prioritize'",
+  "detail": "Deck: Partial-depth deck repair required over 240 SF of delaminated concrete; full-depth repair at 35 SY near joints.. Legend implies 'ASAP'.",
+  "structure_number": "B160444TEDOTNBI",
+  "bdept": "B-16-044",
+  "bin": "4TE",
+  "town": "Boston",
+  "report": "B-16-044_4TE_Boston_routine_2021-11-06.pdf",
+  "report_date": "2021-11-06",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-044_4TE_Boston_routine_2021-11-06.pdf",
+    "page": 1
+   }
+  ],
+  "action": {
+   "type": "Return report to inspector for correction",
+   "element": "Deck"
+  },
+  "adt": 25800,
+  "detour_km": 2,
+  "consequence": 4.76,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "Prioritize"
+ },
+ {
+  "id": "F004",
+  "kind": "FREQUENCY",
+  "tier": 2,
+  "title": "Poor rating (3) but report keeps a 24-month inspection cycle",
+  "detail": "Report recommends 'continue at current frequency' despite a poor component; NBIS generally requires shorter intervals for poor bridges - engineer to confirm.",
+  "structure_number": "A130010KBDOTNBI",
+  "bdept": "A-13-001",
+  "bin": "0KB",
+  "town": "Ashfield",
+  "report": "A-13-001_0KB_Ashfield_special_2026-08-07.pdf",
+  "report_date": "2026-08-07",
+  "itype": "special",
+  "evidence": [
+   {
+    "file": "A-13-001_0KB_Ashfield_special_2026-08-07.pdf",
+    "page": 1
+   }
+  ],
+  "action": {
+   "type": "Reduce inspection interval to 12 months"
+  },
+  "adt": 3376,
+  "detour_km": 10,
+  "consequence": 4.59,
+  "status": "pending"
+ },
+ {
+  "id": "F028",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP diaphragms finding not acted on (2362 days overdue)",
+  "detail": "Diaphragm connections with rusted-through bolts (11 EA)",
+  "structure_number": "B161294VMMBTNBI",
+  "bdept": "B-16-129",
+  "bin": "4VM",
+  "town": "Boston",
+  "report": "B-16-129_4VM_Boston_routine_2020-04-18.pdf",
+  "report_date": "2020-04-18",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-129_4VM_Boston_routine_2020-04-18.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "24 work orders since 2020-04-18; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Clean deck drains and scuppers': 8, 'Sweep deck and remove debris at joints': 3, 'Reseal deck joint': 3, 'Install / replace signs (clearance, posting, object markers)': 3}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions B-16-129"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Diaphragms",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "107.97",
+    "description": "STRUCTURAL STEEL REPAIRS",
+    "unit": "LB",
+    "low_bid_unit": 50.0,
+    "avg_bid_unit": 59.5,
+    "engineer_est_unit": 60.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 11800,
+  "detour_km": 2,
+  "consequence": 4.39,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 2362,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F029",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP beams/girders finding not acted on (2362 days overdue)",
+  "detail": "Section loss on bottom flanges near bearings (11 EA)",
+  "structure_number": "B161294VMMBTNBI",
+  "bdept": "B-16-129",
+  "bin": "4VM",
+  "town": "Boston",
+  "report": "B-16-129_4VM_Boston_routine_2020-04-18.pdf",
+  "report_date": "2020-04-18",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-129_4VM_Boston_routine_2020-04-18.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "24 work orders since 2020-04-18; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Clean deck drains and scuppers': 8, 'Sweep deck and remove debris at joints': 3, 'Reseal deck joint': 3, 'Install / replace signs (clearance, posting, object markers)': 3}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions B-16-129"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Beams/girders",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "107.97",
+    "description": "STRUCTURAL STEEL REPAIRS",
+    "unit": "LB",
+    "low_bid_unit": 50.0,
+    "avg_bid_unit": 59.5,
+    "engineer_est_unit": 60.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 11800,
+  "detour_km": 2,
+  "consequence": 4.39,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 2362,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F030",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP beams/girders finding not acted on (2362 days overdue)",
+  "detail": "Paint system failed; active corrosion at fascia beams (86 LF)",
+  "structure_number": "B161294VMMBTNBI",
+  "bdept": "B-16-129",
+  "bin": "4VM",
+  "town": "Boston",
+  "report": "B-16-129_4VM_Boston_routine_2020-04-18.pdf",
+  "report_date": "2020-04-18",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-129_4VM_Boston_routine_2020-04-18.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "24 work orders since 2020-04-18; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Clean deck drains and scuppers': 8, 'Sweep deck and remove debris at joints': 3, 'Reseal deck joint': 3, 'Install / replace signs (clearance, posting, object markers)': 3}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions B-16-129"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Beams/girders",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "107.97",
+    "description": "STRUCTURAL STEEL REPAIRS",
+    "unit": "LB",
+    "low_bid_unit": 50.0,
+    "avg_bid_unit": 59.5,
+    "engineer_est_unit": 60.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 11800,
+  "detour_km": 2,
+  "consequence": 4.39,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 2362,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F005",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP wingwalls finding not acted on (1789 days overdue)",
+  "detail": "Wingwall rotation and open joint (254 LF)",
+  "structure_number": "B160434TFDOTNBI",
+  "bdept": "B-16-043",
+  "bin": "4TF",
+  "town": "Boston",
+  "report": "B-16-043_4TF_Boston_routine_2021-11-12.pdf",
+  "report_date": "2021-11-12",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-043_4TF_Boston_routine_2021-11-12.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "27 work orders since 2021-11-12; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Sweep deck and remove debris at joints': 9, 'Clean deck drains and scuppers': 4, 'Patch potholes on bridge deck': 3, 'Reseal deck joint': 3}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions B-16-043"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Wingwalls",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": null,
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 11000,
+  "detour_km": 2,
+  "consequence": 4.36,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 1789,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F006",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP piers finding not acted on (1789 days overdue)",
+  "detail": "Pier cap spalling with exposed rebar (195 SF)",
+  "structure_number": "B160434TFDOTNBI",
+  "bdept": "B-16-043",
+  "bin": "4TF",
+  "town": "Boston",
+  "report": "B-16-043_4TF_Boston_routine_2021-11-12.pdf",
+  "report_date": "2021-11-12",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-043_4TF_Boston_routine_2021-11-12.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "27 work orders since 2021-11-12; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Sweep deck and remove debris at joints': 9, 'Clean deck drains and scuppers': 4, 'Patch potholes on bridge deck': 3, 'Reseal deck joint': 3}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions B-16-043"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Piers",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": null,
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 11000,
+  "detour_km": 2,
+  "consequence": 4.36,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 1789,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F007",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP abutments finding not acted on (1789 days overdue)",
+  "detail": "Spalled bridge seat; bearing area reduced (350 SF)",
+  "structure_number": "B160434TFDOTNBI",
+  "bdept": "B-16-043",
+  "bin": "4TF",
+  "town": "Boston",
+  "report": "B-16-043_4TF_Boston_routine_2021-11-12.pdf",
+  "report_date": "2021-11-12",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-043_4TF_Boston_routine_2021-11-12.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "27 work orders since 2021-11-12; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Sweep deck and remove debris at joints': 9, 'Clean deck drains and scuppers': 4, 'Patch potholes on bridge deck': 3, 'Reseal deck joint': 3}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions B-16-043"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Abutments",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "953.12",
+    "description": "TEMPORARY STABILIZATION OF MASONRY ABUTMENTS",
+    "unit": "LS",
+    "low_bid_unit": 250000.0,
+    "avg_bid_unit": 262500.0,
+    "engineer_est_unit": 325000.0,
+    "source_pdf": "deerfield_D-06-001_2026-07-15.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 11000,
+  "detour_km": 2,
+  "consequence": 4.36,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 1789,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F017",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP piers finding not acted on (1778 days overdue)",
+  "detail": "Pier cap spalling with exposed rebar (75 SF)",
+  "structure_number": "B160804RQDOTNBI",
+  "bdept": "B-16-080",
+  "bin": "4RQ",
+  "town": "Boston",
+  "report": "B-16-080_4RQ_Boston_routine_2021-11-23.pdf",
+  "report_date": "2021-11-23",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-080_4RQ_Boston_routine_2021-11-23.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "16 work orders since 2021-11-23; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Sweep deck and remove debris at joints': 5, 'Patch potholes on bridge deck': 3, 'Seal deck cracks': 3, 'Clean deck drains and scuppers': 2}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions B-16-080"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Piers",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": null,
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 10100,
+  "detour_km": 2,
+  "consequence": 4.32,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 1778,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F018",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP abutments finding not acted on (1778 days overdue)",
+  "detail": "Spalled bridge seat; bearing area reduced (160 SF)",
+  "structure_number": "B160804RQDOTNBI",
+  "bdept": "B-16-080",
+  "bin": "4RQ",
+  "town": "Boston",
+  "report": "B-16-080_4RQ_Boston_routine_2021-11-23.pdf",
+  "report_date": "2021-11-23",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-080_4RQ_Boston_routine_2021-11-23.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "16 work orders since 2021-11-23; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Sweep deck and remove debris at joints': 5, 'Patch potholes on bridge deck': 3, 'Seal deck cracks': 3, 'Clean deck drains and scuppers': 2}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions B-16-080"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Abutments",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "953.12",
+    "description": "TEMPORARY STABILIZATION OF MASONRY ABUTMENTS",
+    "unit": "LS",
+    "low_bid_unit": 250000.0,
+    "avg_bid_unit": 262500.0,
+    "engineer_est_unit": 325000.0,
+    "source_pdf": "deerfield_D-06-001_2026-07-15.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 10100,
+  "detour_km": 2,
+  "consequence": 4.32,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 1778,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F019",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP abutments finding not acted on (1778 days overdue)",
+  "detail": "Vertical cracks with efflorescence at abutment stem (473 LF)",
+  "structure_number": "B160804RQDOTNBI",
+  "bdept": "B-16-080",
+  "bin": "4RQ",
+  "town": "Boston",
+  "report": "B-16-080_4RQ_Boston_routine_2021-11-23.pdf",
+  "report_date": "2021-11-23",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-080_4RQ_Boston_routine_2021-11-23.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "16 work orders since 2021-11-23; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Sweep deck and remove debris at joints': 5, 'Patch potholes on bridge deck': 3, 'Seal deck cracks': 3, 'Clean deck drains and scuppers': 2}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions B-16-080"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Abutments",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "953.12",
+    "description": "TEMPORARY STABILIZATION OF MASONRY ABUTMENTS",
+    "unit": "LS",
+    "low_bid_unit": 250000.0,
+    "avg_bid_unit": 262500.0,
+    "engineer_est_unit": 325000.0,
+    "source_pdf": "deerfield_D-06-001_2026-07-15.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 10100,
+  "detour_km": 2,
+  "consequence": 4.32,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 1778,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F014",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP abutments finding not acted on (1807 days overdue)",
+  "detail": "Spalled bridge seat; bearing area reduced (216 SF)",
+  "structure_number": "B160784RNDOTNBI",
+  "bdept": "B-16-078",
+  "bin": "4RN",
+  "town": "Boston",
+  "report": "B-16-078_4RN_Boston_routine_2021-10-25.pdf",
+  "report_date": "2021-10-25",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-078_4RN_Boston_routine_2021-10-25.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "21 work orders since 2021-10-25; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Sweep deck and remove debris at joints': 5, 'Clean deck drains and scuppers': 4, 'Repair guardrail / bridge railing after collision': 4, 'Reseal deck joint': 3}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions B-16-078"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Abutments",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "953.12",
+    "description": "TEMPORARY STABILIZATION OF MASONRY ABUTMENTS",
+    "unit": "LS",
+    "low_bid_unit": 250000.0,
+    "avg_bid_unit": 262500.0,
+    "engineer_est_unit": 325000.0,
+    "source_pdf": "deerfield_D-06-001_2026-07-15.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 7500,
+  "detour_km": 2,
+  "consequence": 4.18,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 1807,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F015",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP piers finding not acted on (1807 days overdue)",
+  "detail": "Pier cap spalling with exposed rebar (131 SF)",
+  "structure_number": "B160784RNDOTNBI",
+  "bdept": "B-16-078",
+  "bin": "4RN",
+  "town": "Boston",
+  "report": "B-16-078_4RN_Boston_routine_2021-10-25.pdf",
+  "report_date": "2021-10-25",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-078_4RN_Boston_routine_2021-10-25.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "21 work orders since 2021-10-25; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Sweep deck and remove debris at joints': 5, 'Clean deck drains and scuppers': 4, 'Repair guardrail / bridge railing after collision': 4, 'Reseal deck joint': 3}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions B-16-078"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Piers",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": null,
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 7500,
+  "detour_km": 2,
+  "consequence": 4.18,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 1807,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F016",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP abutments finding not acted on (1807 days overdue)",
+  "detail": "Vertical cracks with efflorescence at abutment stem (169 LF)",
+  "structure_number": "B160784RNDOTNBI",
+  "bdept": "B-16-078",
+  "bin": "4RN",
+  "town": "Boston",
+  "report": "B-16-078_4RN_Boston_routine_2021-10-25.pdf",
+  "report_date": "2021-10-25",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-078_4RN_Boston_routine_2021-10-25.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "21 work orders since 2021-10-25; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Sweep deck and remove debris at joints': 5, 'Clean deck drains and scuppers': 4, 'Repair guardrail / bridge railing after collision': 4, 'Reseal deck joint': 3}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions B-16-078"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Abutments",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "953.12",
+    "description": "TEMPORARY STABILIZATION OF MASONRY ABUTMENTS",
+    "unit": "LS",
+    "low_bid_unit": 250000.0,
+    "avg_bid_unit": 262500.0,
+    "engineer_est_unit": 325000.0,
+    "source_pdf": "deerfield_D-06-001_2026-07-15.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 7500,
+  "detour_km": 2,
+  "consequence": 4.18,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 1807,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F032",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP wearing surface finding not acted on (782 days overdue)",
+  "detail": "Potholes and delaminated patches (234 SF)",
+  "structure_number": "B280040KHDOTNBI",
+  "bdept": "B-28-004",
+  "bin": "0KH",
+  "town": "Buckland",
+  "report": "B-28-004_0KH_Buckland_routine_2024-08-15.pdf",
+  "report_date": "2024-08-15",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-28-004_0KH_Buckland_routine_2024-08-15.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "8 work orders since 2024-08-15; none of type ['Emergency shoring / temporary repair', 'Patch potholes on bridge deck']. Work done instead: {'Clean deck drains and scuppers': 3, 'Repair guardrail / bridge railing after collision': 2, 'Sweep deck and remove debris at joints': 2, 'Clean and lubricate bearings': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions B-28-004"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Wearing surface",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D1-BRG1",
+    "earliest_start": "2027-04-01",
+    "note": "In-house crew, 80 h/week available. Winter restriction: no deck concrete/joint work until Apr 1.",
+    "winter_restriction": "No deck concrete or joint work Dec 1 - Mar 31"
+   },
+   "cost": null,
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 2451,
+  "detour_km": 5,
+  "consequence": 3.99,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 782,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F033",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP deck finding not acted on (782 days overdue)",
+  "detail": "Spalls with exposed rebar in wheel paths (437 SF)",
+  "structure_number": "B280040KHDOTNBI",
+  "bdept": "B-28-004",
+  "bin": "0KH",
+  "town": "Buckland",
+  "report": "B-28-004_0KH_Buckland_routine_2024-08-15.pdf",
+  "report_date": "2024-08-15",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-28-004_0KH_Buckland_routine_2024-08-15.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "8 work orders since 2024-08-15; none of type ['Emergency shoring / temporary repair', 'Patch potholes on bridge deck', 'Seal deck cracks']. Work done instead: {'Clean deck drains and scuppers': 3, 'Repair guardrail / bridge railing after collision': 2, 'Sweep deck and remove debris at joints': 2, 'Clean and lubricate bearings': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions B-28-004"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Deck",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D1-BRG1",
+    "earliest_start": "2027-04-01",
+    "note": "In-house crew, 80 h/week available. Winter restriction: no deck concrete/joint work until Apr 1.",
+    "winter_restriction": "No deck concrete or joint work Dec 1 - Mar 31"
+   },
+   "cost": null,
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 2451,
+  "detour_km": 5,
+  "consequence": 3.99,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 782,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F025",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP piers finding not acted on (1038 days overdue)",
+  "detail": "Pier 1 cap: large spall with exposed and section-lost rebar; bearing seat cracked. Not consistent with routine report rating. (45 SF)",
+  "structure_number": "B161173HFDOT634",
+  "bdept": "B-16-117",
+  "bin": "3HF",
+  "town": "Boston",
+  "report": "B-16-117_3HF_Boston_special_2023-12-03.pdf",
+  "report_date": "2023-12-03",
+  "itype": "special",
+  "evidence": [
+   {
+    "file": "B-16-117_3HF_Boston_special_2023-12-03.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "15 work orders since 2023-12-03; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Remove graffiti': 3, 'Clean deck drains and scuppers': 3, 'Sweep deck and remove debris at joints': 3, 'Patch potholes on bridge deck': 2}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions B-16-117"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Piers",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D6-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": null,
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 3100,
+  "detour_km": 2,
+  "consequence": 3.77,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 1038,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F027",
+  "kind": "FREQUENCY",
+  "tier": 2,
+  "title": "Poor rating (4) but report keeps a 24-month inspection cycle",
+  "detail": "Report recommends 'continue at current frequency' despite a poor component; NBIS generally requires shorter intervals for poor bridges - engineer to confirm.",
+  "structure_number": "B161173HFDOT634",
+  "bdept": "B-16-117",
+  "bin": "3HF",
+  "town": "Boston",
+  "report": "B-16-117_3HF_Boston_special_2023-12-03.pdf",
+  "report_date": "2023-12-03",
+  "itype": "special",
+  "evidence": [
+   {
+    "file": "B-16-117_3HF_Boston_special_2023-12-03.pdf",
+    "page": 1
+   }
+  ],
+  "action": {
+   "type": "Reduce inspection interval to 12 months"
+  },
+  "adt": 3100,
+  "detour_km": 2,
+  "consequence": 3.77,
+  "status": "pending"
+ },
+ {
+  "id": "F047",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP scour finding not acted on (606 days overdue)",
+  "detail": "Undermining at abutment footing (547 LF)",
+  "structure_number": "C200040F1MUNNBI",
+  "bdept": "C-20-004",
+  "bin": "0F1",
+  "town": "Conway",
+  "report": "C-20-004_0F1_Conway_routine_2025-02-07.pdf",
+  "report_date": "2025-02-07",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "C-20-004_0F1_Conway_routine_2025-02-07.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "6 work orders since 2025-02-07; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Clean deck drains and scuppers': 2, 'Remove debris at piers / upstream face': 1, 'Clear vegetation from abutments and wingwalls': 1, 'Remove graffiti': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions C-20-004"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Scour",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D1-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "983.12",
+    "description": "BRIDGE RIPRAP",
+    "unit": "TON",
+    "low_bid_unit": 85.0,
+    "avg_bid_unit": 98.5,
+    "engineer_est_unit": 100.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 776,
+  "detour_km": 8,
+  "consequence": 3.63,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 606,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F041",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP wingwalls finding not acted on (1146 days overdue)",
+  "detail": "Wingwall rotation and open joint (576 LF)",
+  "structure_number": "C15003042MUNNBI",
+  "bdept": "C-15-003",
+  "bin": "042",
+  "town": "Clarksburg",
+  "report": "C-15-003_042_Clarksburg_routine_2023-08-17.pdf",
+  "report_date": "2023-08-17",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "C-15-003_042_Clarksburg_routine_2023-08-17.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "11 work orders since 2023-08-17; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Patch potholes on bridge deck': 2, 'Remove graffiti': 2, 'Spot-paint corroded steel': 2, 'Sweep deck and remove debris at joints': 2}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions C-15-003"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Wingwalls",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D1-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": null,
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 714,
+  "detour_km": 5,
+  "consequence": 3.36,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 1146,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F042",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP abutments finding not acted on (1146 days overdue)",
+  "detail": "Vertical cracks with efflorescence at abutment stem (409 LF)",
+  "structure_number": "C15003042MUNNBI",
+  "bdept": "C-15-003",
+  "bin": "042",
+  "town": "Clarksburg",
+  "report": "C-15-003_042_Clarksburg_routine_2023-08-17.pdf",
+  "report_date": "2023-08-17",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "C-15-003_042_Clarksburg_routine_2023-08-17.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "11 work orders since 2023-08-17; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Patch potholes on bridge deck': 2, 'Remove graffiti': 2, 'Spot-paint corroded steel': 2, 'Sweep deck and remove debris at joints': 2}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions C-15-003"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Abutments",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D1-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "953.12",
+    "description": "TEMPORARY STABILIZATION OF MASONRY ABUTMENTS",
+    "unit": "LS",
+    "low_bid_unit": 250000.0,
+    "avg_bid_unit": 262500.0,
+    "engineer_est_unit": 325000.0,
+    "source_pdf": "deerfield_D-06-001_2026-07-15.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 714,
+  "detour_km": 5,
+  "consequence": 3.36,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 1146,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F043",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP abutments finding not acted on (1146 days overdue)",
+  "detail": "Spalled bridge seat; bearing area reduced (318 SF)",
+  "structure_number": "C15003042MUNNBI",
+  "bdept": "C-15-003",
+  "bin": "042",
+  "town": "Clarksburg",
+  "report": "C-15-003_042_Clarksburg_routine_2023-08-17.pdf",
+  "report_date": "2023-08-17",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "C-15-003_042_Clarksburg_routine_2023-08-17.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "11 work orders since 2023-08-17; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Patch potholes on bridge deck': 2, 'Remove graffiti': 2, 'Spot-paint corroded steel': 2, 'Sweep deck and remove debris at joints': 2}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions C-15-003"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Abutments",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D1-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "953.12",
+    "description": "TEMPORARY STABILIZATION OF MASONRY ABUTMENTS",
+    "unit": "LS",
+    "low_bid_unit": 250000.0,
+    "avg_bid_unit": 262500.0,
+    "engineer_est_unit": 325000.0,
+    "source_pdf": "deerfield_D-06-001_2026-07-15.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 714,
+  "detour_km": 5,
+  "consequence": 3.36,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 1146,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F038",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP joints finding not acted on (827 days overdue)",
+  "detail": "Joint seal torn; debris-filled; leaking onto bearings (63 LF)",
+  "structure_number": "C1000303HMUNNBI",
+  "bdept": "C-10-003",
+  "bin": "03H",
+  "town": "Cheshire",
+  "report": "C-10-003_03H_Cheshire_routine_2024-07-01.pdf",
+  "report_date": "2024-07-01",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "C-10-003_03H_Cheshire_routine_2024-07-01.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "12 work orders since 2024-07-01; none of type ['Emergency shoring / temporary repair', 'Reseal deck joint']. Work done instead: {'Sweep deck and remove debris at joints': 4, 'Seal deck cracks': 3, 'Clean deck drains and scuppers': 2, 'Remove graffiti': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions C-10-003"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Joints",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D1-BRG1",
+    "earliest_start": "2027-04-01",
+    "note": "In-house crew, 80 h/week available. Winter restriction: no deck concrete/joint work until Apr 1.",
+    "winter_restriction": "No deck concrete or joint work Dec 1 - Mar 31"
+   },
+   "cost": {
+    "item_no": "482.31",
+    "description": "SAWING AND SEALING JOINTS IN ASPHALT PAVEMENT AT BRIDGES",
+    "unit": "FT",
+    "low_bid_unit": 45.0,
+    "avg_bid_unit": 52.5,
+    "engineer_est_unit": 50.0,
+    "source_pdf": "revere_R-05-015_2026-10-21.pdf",
+    "n_contracts": 1,
+    "total": {
+     "low": 2835,
+     "avg": 3308
+    }
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 517,
+  "detour_km": 3,
+  "consequence": 3.03,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 827,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F039",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP scour finding not acted on (827 days overdue)",
+  "detail": "Undermining at abutment footing (480 LF)",
+  "structure_number": "C1000303HMUNNBI",
+  "bdept": "C-10-003",
+  "bin": "03H",
+  "town": "Cheshire",
+  "report": "C-10-003_03H_Cheshire_routine_2024-07-01.pdf",
+  "report_date": "2024-07-01",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "C-10-003_03H_Cheshire_routine_2024-07-01.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "12 work orders since 2024-07-01; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Sweep deck and remove debris at joints': 4, 'Seal deck cracks': 3, 'Clean deck drains and scuppers': 2, 'Remove graffiti': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions C-10-003"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Scour",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D1-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "983.12",
+    "description": "BRIDGE RIPRAP",
+    "unit": "TON",
+    "low_bid_unit": 85.0,
+    "avg_bid_unit": 98.5,
+    "engineer_est_unit": 100.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 517,
+  "detour_km": 3,
+  "consequence": 3.03,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 827,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F055",
+  "kind": "QA_URGENCY",
+  "tier": 2,
+  "title": "Under-prioritized: Critical rated 'ASAP'",
+  "detail": "Culvert barrel: Invert rusted through over 12 LF; voids forming in the roadway embankment above. Condition has dropped sharply since the 2023 inspection.. Legend implies 'Immediate'.",
+  "structure_number": "W09009BU0MUNNBI",
+  "bdept": "W-09-009",
+  "bin": "BU0",
+  "town": "Washington",
+  "report": "W-09-009_BU0_Washington_routine_2023-11-13.pdf",
+  "report_date": "2023-11-13",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "W-09-009_BU0_Washington_routine_2023-11-13.pdf",
+    "page": 1
+   }
+  ],
+  "action": {
+   "type": "Return report to inspector for correction",
+   "element": "Culvert barrel"
+  },
+  "adt": 258,
+  "detour_km": 6,
+  "consequence": 2.92,
+  "status": "pending",
+  "severity": "Critical",
+  "urgency": "ASAP"
+ },
+ {
+  "id": "F058",
+  "kind": "FREQUENCY",
+  "tier": 2,
+  "title": "Poor rating (3) but report keeps a 24-month inspection cycle",
+  "detail": "Report recommends 'continue at current frequency' despite a poor component; NBIS generally requires shorter intervals for poor bridges - engineer to confirm.",
+  "structure_number": "W09009BU0MUNNBI",
+  "bdept": "W-09-009",
+  "bin": "BU0",
+  "town": "Washington",
+  "report": "W-09-009_BU0_Washington_routine_2023-11-13.pdf",
+  "report_date": "2023-11-13",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "W-09-009_BU0_Washington_routine_2023-11-13.pdf",
+    "page": 1
+   }
+  ],
+  "action": {
+   "type": "Reduce inspection interval to 12 months"
+  },
+  "adt": 258,
+  "detour_km": 6,
+  "consequence": 2.92,
+  "status": "pending"
+ },
+ {
+  "id": "F048",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP beams/girders finding not acted on (845 days overdue)",
+  "detail": "Paint system failed; active corrosion at fascia beams (324 LF)",
+  "structure_number": "N0800506BMUNNBI",
+  "bdept": "N-08-005",
+  "bin": "06B",
+  "town": "New_Marlborough",
+  "report": "N-08-005_06B_New_Marlborough_routine_2024-06-13.pdf",
+  "report_date": "2024-06-13",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "N-08-005_06B_New_Marlborough_routine_2024-06-13.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "8 work orders since 2024-06-13; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Clean deck drains and scuppers': 4, 'Sweep deck and remove debris at joints': 1, 'Patch potholes on bridge deck': 1, 'Clean and lubricate bearings': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions N-08-005"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Beams/girders",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D1-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "107.97",
+    "description": "STRUCTURAL STEEL REPAIRS",
+    "unit": "LB",
+    "low_bid_unit": 50.0,
+    "avg_bid_unit": 59.5,
+    "engineer_est_unit": 60.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 129,
+  "detour_km": 3,
+  "consequence": 2.39,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 845,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F049",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP diaphragms finding not acted on (845 days overdue)",
+  "detail": "Diaphragm connections with rusted-through bolts (24 EA)",
+  "structure_number": "N0800506BMUNNBI",
+  "bdept": "N-08-005",
+  "bin": "06B",
+  "town": "New_Marlborough",
+  "report": "N-08-005_06B_New_Marlborough_routine_2024-06-13.pdf",
+  "report_date": "2024-06-13",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "N-08-005_06B_New_Marlborough_routine_2024-06-13.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "8 work orders since 2024-06-13; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Clean deck drains and scuppers': 4, 'Sweep deck and remove debris at joints': 1, 'Patch potholes on bridge deck': 1, 'Clean and lubricate bearings': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions N-08-005"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Diaphragms",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D1-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "107.97",
+    "description": "STRUCTURAL STEEL REPAIRS",
+    "unit": "LB",
+    "low_bid_unit": 50.0,
+    "avg_bid_unit": 59.5,
+    "engineer_est_unit": 60.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1,
+    "total": null
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 129,
+  "detour_km": 3,
+  "consequence": 2.39,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 845,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F050",
+  "kind": "UNADDRESSED",
+  "tier": 2,
+  "title": "ASAP bearings finding not acted on (845 days overdue)",
+  "detail": "Bearings frozen and tipped; masonry plate corroded (24 EA)",
+  "structure_number": "N0800506BMUNNBI",
+  "bdept": "N-08-005",
+  "bin": "06B",
+  "town": "New_Marlborough",
+  "report": "N-08-005_06B_New_Marlborough_routine_2024-06-13.pdf",
+  "report_date": "2024-06-13",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "N-08-005_06B_New_Marlborough_routine_2024-06-13.pdf",
+    "page": 1
+   },
+   {
+    "dataset": "SIMULATED_work_orders.csv",
+    "note": "8 work orders since 2024-06-13; none of type ['Emergency shoring / temporary repair']. Work done instead: {'Clean deck drains and scuppers': 4, 'Sweep deck and remove debris at joints': 1, 'Patch potholes on bridge deck': 1, 'Clean and lubricate bearings': 1}"
+   },
+   {
+    "dataset": "DERIVED_projects.csv",
+    "note": "No design-build project mentions N-08-005"
+   }
+  ],
+  "action": {
+   "type": "Work order",
+   "element": "Bearings",
+   "severity": "Severe",
+   "urgency": "ASAP",
+   "crew": {
+    "crew": "D1-CONTRACTOR",
+    "earliest_start": "2027-02-28",
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
+    "winter_restriction": "Concrete placement only with cold-weather protection"
+   },
+   "cost": {
+    "item_no": "913.21",
+    "description": "ANCHOR BOLT CORRECTIVE ACTION AT BEARINGS NOT SCHEDULED FOR REPLACEMENT",
+    "unit": "EA",
+    "low_bid_unit": 2500.0,
+    "avg_bid_unit": 4284.5,
+    "engineer_est_unit": 1000.0,
+    "source_pdf": "bernardston_B-10-001_2026-10-21.pdf",
+    "n_contracts": 1,
+    "total": {
+     "low": 60000,
+     "avg": 102828
+    }
+   },
+   "emergency_cost": null,
+   "critical_deficiency_log": false
+  },
+  "adt": 129,
+  "detour_km": 3,
+  "consequence": 2.39,
+  "status": "pending",
+  "severity": "Severe",
+  "urgency": "ASAP",
+  "days_overdue": 845,
+  "origin": "deficiency table"
+ },
+ {
+  "id": "F031",
+  "kind": "QA_URGENCY",
+  "tier": 4,
+  "title": "Over-prioritized: Minor rated 'Immediate'",
+  "detail": "Signs: Graffiti on east parapet; object marker sign faded.. Legend implies 'Schedule'.",
+  "structure_number": "B1658658KMPANBI",
+  "bdept": "B-16-586",
+  "bin": "58K",
+  "town": "Boston",
+  "report": "B-16-586_58K_Boston_routine_2023-03-13.pdf",
+  "report_date": "2023-03-13",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-586_58K_Boston_routine_2023-03-13.pdf",
+    "page": 1
+   }
+  ],
+  "action": {
+   "type": "Return report to inspector for correction",
+   "element": "Signs"
+  },
+  "adt": 0,
+  "detour_km": 0,
+  "consequence": 1.04,
+  "status": "pending",
+  "severity": "Minor",
+  "urgency": "Immediate"
+ }
+]

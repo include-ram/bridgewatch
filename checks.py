@@ -1,0 +1,318 @@
+"""Deterministic checks: turn extracted reports into auditable findings.
+
+Every finding carries evidence: file + page, the dataset row it was compared
+against, and the rule that fired. Grok never decides a flag; it only explains
+and drafts (grok.py). An engineer approves or rejects every action (app.py).
+
+Run:  python checks.py   ->  out/findings.json, out/bridges_summary.json
+"""
+import json
+import math
+import re
+import sys
+from datetime import date, timedelta
+
+import pandas as pd
+
+from config import (AS_OF, COMPONENTS, DATA, EXPECTED_URGENCY, NBI_COLS, OUT,
+                    RATING_TOLERANCE, SEVERITY_RANK, URGENCY_DAYS, URGENCY_RANK)
+
+# ---------------------------------------------------------------- reference data
+def load():
+    b = pd.read_csv(DATA / "DERIVED_bridges.csv", low_memory=False, dtype=str)
+    wo = pd.read_csv(DATA / "SIMULATED_work_orders.csv", dtype=str)
+    wo["DATE_OPENED"] = pd.to_datetime(wo.DATE_OPENED).dt.date
+    crews = pd.read_csv(DATA / "SIMULATED_crews_calendar.csv", dtype=str)
+    uc = pd.read_csv(DATA / "DERIVED_unit_costs.csv", dtype={"item_no": str})
+    proj = pd.read_csv(DATA / "DERIVED_projects.csv", dtype=str)
+    hist = pd.read_csv(DATA / "DERIVED_rating_history.csv", low_memory=False, dtype=str)
+    return b, wo, crews, uc, proj, hist
+
+
+# Work-order types that count as acting on a deficiency. Structural defects are
+# only "addressed" by emergency shoring / a contract project, not by sweeping.
+STRUCTURAL = {"Beams/girders", "Diaphragms", "Bearings", "Piers", "Abutments",
+              "Wingwalls", "Scour", "Culvert barrel", "Load rating"}
+ADDRESSED_BY = {
+    "Joints": {"Reseal deck joint"},
+    "Wearing surface": {"Patch potholes on bridge deck"},
+    "Deck": {"Patch potholes on bridge deck", "Seal deck cracks", "Emergency shoring / temporary repair"},
+    "Railing": {"Repair guardrail / bridge railing after collision"},
+    "Signs": {"Install / replace signs (clearance, posting, object markers)", "Remove graffiti"},
+    "Channel": {"Remove debris at piers / upstream face", "Emergency shoring / temporary repair"},
+    "Load rating": {"Install / replace signs (clearance, posting, object markers)"},
+}
+EMERGENCY = {"Emergency shoring / temporary repair"}
+
+# Reference MassDOT pay items (DERIVED_unit_costs.csv, 2026 bids) per element.
+COST_ITEMS = {
+    "Joints": ["482.31"], "Wearing surface": ["451.0", "451"], "Railing": ["620.13"],
+    "Bearings": ["913.21"], "Beams/girders": ["107.97"], "Diaphragms": ["107.97"],
+    "Scour": ["983.120", "983.12"], "Channel": ["983.120", "983.12"],
+    "Abutments": ["953.12"], "Load rating": ["847.10", "847.1"],
+}
+EMERGENCY_ITEMS = ["950.11", "106.88"]
+UNIT_ALIAS = {"LF": "FT", "EA": "EA", "SF": "SF", "SY": "SY"}
+
+
+def cost_ref(uc, items):
+    rows = uc[uc.item_no.isin(items)]
+    if rows.empty:
+        return None
+    r = rows.iloc[0]
+    return {
+        "item_no": r.item_no, "description": r.item_description, "unit": r.unit,
+        "low_bid_unit": float(rows.low_bid_unit.median()),
+        "avg_bid_unit": float(rows.avg_other_bids_unit.median()),
+        "engineer_est_unit": float(rows.office_estimate_unit.median()),
+        "source_pdf": r.source_pdf, "n_contracts": int(rows.source_pdf.nunique()),
+    }
+
+
+def estimate(uc, element, qty):
+    ref = cost_ref(uc, COST_ITEMS.get(element, []))
+    if not ref:
+        return None
+    m = re.match(r"([\d,.]+)\s*([A-Z]+)", qty or "")
+    total = None
+    if m and UNIT_ALIAS.get(m.group(2)) == ref["unit"]:
+        n = float(m.group(1).replace(",", ""))
+        total = {"low": round(n * ref["low_bid_unit"]), "avg": round(n * ref["avg_bid_unit"])}
+    return {**ref, "total": total}
+
+
+# ---------------------------------------------------------------- helpers
+def _int(v):
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def nbi_date(mmyy):
+    if not mmyy or not str(mmyy).isdigit():
+        return None
+    s = str(mmyy).zfill(4)
+    yy = int(s[2:])
+    return date(2000 + yy if yy < 50 else 1900 + yy, int(s[:2]), 1)
+
+
+def pick_crew(crews, district, element):
+    """Structural work needs the contractor; in-house crews can't do deck
+    concrete/joints Dec 1 - Mar 31."""
+    # crews exist for District 1 (Western MA) and 6 (Greater Boston); District 4
+    # bridges in Cambridge/Somerville fall back to District 6 crews.
+    d = 1 if int(district) == 1 else 6
+    pool = crews[crews.DISTRICT.str.contains(f"District {d} ")]
+    winter = AS_OF.month in (12, 1, 2, 3)
+    if element in STRUCTURAL:
+        c = pool[pool.CREW.str.contains("CONTRACTOR")].iloc[0]
+        note = "Contract crew required (in-house crews cannot do structural steel, bearings, scour)."
+    else:
+        inh = pool[~pool.CREW.str.contains("CONTRACTOR")].copy()
+        inh["h"] = inh.HOURS_PER_WEEK_AVAILABLE.astype(float)
+        c = inh.sort_values("h", ascending=False).iloc[0]
+        note = f"In-house crew, {c.HOURS_PER_WEEK_AVAILABLE} h/week available."
+    earliest = max(AS_OF, date.fromisoformat(c.BOOKED_THROUGH))
+    if winter and element in {"Joints", "Deck", "Wearing surface"} and "CONTRACTOR" not in c.CREW:
+        earliest = max(earliest, date(AS_OF.year + (AS_OF.month == 12), 4, 1))
+        note += " Winter restriction: no deck concrete/joint work until Apr 1."
+    return {"crew": c.CREW, "earliest_start": earliest.isoformat(), "note": note,
+            "winter_restriction": c.WINTER_RESTRICTION}
+
+
+def consequence(br):
+    """Traffic x detour: who is hurt if this bridge has to close."""
+    adt = _int(br.get("ADT_029")) or 0
+    det = _int(br.get("DETOUR_KILOS_019")) or 1
+    return round(math.log10(adt + 10) * math.log10(det + 10), 2)
+
+
+# ---------------------------------------------------------------- main
+def run():
+    b, wo, crews, uc, proj, hist = load()
+    reports = json.loads((OUT / "reports.json").read_text(encoding="utf-8"))
+    nbi = b.set_index("STRUCTURE_NUMBER_008")
+    cur = [r for r in reports if r["source"] == "current" and r.get("has_text")]
+    prior = {(r["bdept"], r["bin"]): r for r in reports if r["source"] == "prior"}
+    findings, fid = [], 0
+
+    def add(rep, br, kind, tier, title, detail, evidence, action=None, **extra):
+        nonlocal fid
+        fid += 1
+        findings.append({
+            "id": f"F{fid:03d}", "kind": kind, "tier": tier, "title": title, "detail": detail,
+            "structure_number": rep["structure_number"], "bdept": rep["bdept"], "bin": rep["bin"],
+            "town": rep["town"], "report": rep["file"], "report_date": rep["date"],
+            "itype": rep["itype"], "evidence": evidence, "action": action,
+            "adt": _int(br.get("ADT_029")), "detour_km": _int(br.get("DETOUR_KILOS_019")),
+            "consequence": consequence(br), "status": "pending", **extra,
+        })
+
+    # fallback join: BR. DEPT. NO. + BIN = first 9 chars of Item 8
+    prefix = {s[:9]: s for s in nbi.index}
+    for rep in reports:
+        if rep.get("has_text") is False or rep.get("structure_number") in nbi.index:
+            continue
+        key = rep.get("bdept", "").replace("-", "") + rep.get("bin", "")
+        rep["structure_number"] = prefix.get(key, rep.get("structure_number"))
+
+    for rep in cur:
+        sn = rep["structure_number"]
+        if sn not in nbi.index:
+            print("not in NBI:", rep["file"], sn, file=sys.stderr)
+            continue
+        br = nbi.loc[sn].to_dict()
+        rdate = date.fromisoformat(rep["date"])
+        bwo = wo[(wo.STRUCTURE_NUMBER_008 == sn) & (wo.DATE_OPENED >= rdate)]
+        district = br.get("HIGHWAY_DISTRICT_002") or "6"
+        cite = lambda page: {"file": rep["file"], "page": page}
+
+        # 1) Unaddressed urgent findings: table rows + narrative recommendations
+        urgent = [dict(d, origin="deficiency table") for d in rep["deficiencies"]
+                  if d["urgency"] in ("Immediate", "ASAP")]
+        for rec in rep["recommendations"]:
+            if rec["urgency"] in ("Immediate", "ASAP") and len(rec["text"]) > 60:
+                el = rec["element"].strip().capitalize()
+                el = {"Beams/girders": "Beams/girders", "Culvert barrel": "Culvert barrel",
+                      "Load rating": "Load rating"}.get(el, el.title() if "/" not in el else el)
+                urgent.append({"element": el, "description": rec["text"], "qty": "",
+                               "severity": "Critical" if rec["urgency"] == "Immediate" else "Severe",
+                               "urgency": rec["urgency"], "page": rec["page"],
+                               "origin": "recommendation narrative"})
+        seen = set()
+        for d in urgent:
+            key = (d["element"], d["description"][:40])
+            if key in seen:
+                continue
+            seen.add(key)
+            due = rdate + timedelta(days=URGENCY_DAYS[d["urgency"]])
+            if due > AS_OF:
+                continue  # not overdue yet
+            ok_types = (ADDRESSED_BY.get(d["element"], set()) | EMERGENCY)
+            if d["element"] in STRUCTURAL:
+                ok_types = EMERGENCY | ADDRESSED_BY.get(d["element"], set())
+            match = bwo[bwo.WORK_TYPE.isin(ok_types)]
+            in_project = proj[proj.description.fillna("").str.contains(rep["bdept"], regex=False)]
+            if not match.empty or not in_project.empty:
+                continue
+            other = bwo.WORK_TYPE.value_counts().head(4).to_dict()
+            days_over = (AS_OF - due).days
+            tier = 1 if d["urgency"] == "Immediate" or d["severity"] == "Critical" else 2
+            add(rep, br, "UNADDRESSED", tier,
+                f"{d['urgency']} {d['element'].lower()} finding not acted on ({days_over} days overdue)",
+                f"{d['description']}" + (f" ({d['qty']})" if d.get("qty") else ""),
+                [cite(d["page"]),
+                 {"dataset": "SIMULATED_work_orders.csv",
+                  "note": f"{len(bwo)} work orders since {rep['date']}; none of type "
+                          f"{sorted(ok_types)}. Work done instead: {other or 'none'}"},
+                 {"dataset": "DERIVED_projects.csv", "note": f"No design-build project mentions {rep['bdept']}"}],
+                action={"type": "Emergency work order" if tier == 1 else "Work order",
+                        "element": d["element"], "severity": d["severity"], "urgency": d["urgency"],
+                        "crew": pick_crew(crews, district, d["element"]),
+                        "cost": estimate(uc, d["element"], d.get("qty")),
+                        "emergency_cost": cost_ref(uc, EMERGENCY_ITEMS) if tier == 1 else None,
+                        "critical_deficiency_log": d["severity"] == "Critical" or d["urgency"] == "Immediate"},
+                severity=d["severity"], urgency=d["urgency"], days_overdue=days_over,
+                origin=d["origin"])
+
+        # 2) Severity/urgency inconsistent with the report's own legend
+        for d in rep["deficiencies"]:
+            exp = EXPECTED_URGENCY[d["severity"]]
+            if exp != d["urgency"]:
+                under = URGENCY_RANK[d["urgency"]] > URGENCY_RANK[exp]
+                add(rep, br, "QA_URGENCY", 2 if under else 4,
+                    f"{'Under' if under else 'Over'}-prioritized: {d['severity']} rated '{d['urgency']}'",
+                    f"{d['element']}: {d['description']}. Legend implies '{exp}'.",
+                    [cite(d["page"])],
+                    action={"type": "Return report to inspector for correction", "element": d["element"]},
+                    severity=d["severity"], urgency=d["urgency"])
+
+        # 3) Report vs inventory: rating gap beyond inspector tolerance
+        ninsp = nbi_date(br.get("DATE_OF_INSPECT_090"))
+        for item, r in rep["ratings"].items():
+            rv, nv = _int(r["value"]), _int(br.get(NBI_COLS[item]))
+            if rv is None or nv is None or abs(rv - nv) <= RATING_TOLERANCE:
+                continue
+            newer = ninsp is None or rdate >= ninsp
+            add(rep, br, "NBI_MISMATCH", 1 if (newer and rv <= 4) else 3,
+                f"{COMPONENTS[item]} rated {rv} in report vs {nv} in NBI 2025"
+                + (" - inventory is stale" if newer else ""),
+                f"Inspectors agree within +/-{RATING_TOLERANCE}; a {abs(rv - nv)}-point gap needs review. "
+                f"Report {rep['date']}; NBI last inspection {ninsp or 'unknown'}.",
+                [cite(r["page"]), {"dataset": "DERIVED_bridges.csv",
+                                   "note": f"{NBI_COLS[item]}={nv}, DATE_OF_INSPECT_090={br.get('DATE_OF_INSPECT_090')}"}],
+                action={"type": "Update NBI / BIMS record" if newer else "Reconcile ratings",
+                        "element": COMPONENTS[item]})
+
+        # 4) Big drop since the prior-cycle report
+        pr = prior.get((rep["bdept"], rep["bin"]))
+        if pr:
+            for item, r in rep["ratings"].items():
+                rv, pv = _int(r["value"]), _int(pr["ratings"].get(item, {}).get("value"))
+                if rv is not None and pv is not None and pv - rv >= 2:
+                    add(rep, br, "RAPID_DECLINE", 1 if rv <= 4 else 2,
+                        f"{COMPONENTS[item]} dropped {pv} -> {rv} in one cycle",
+                        f"Prior report {pr['date']} rated {pv}; current {rep['date']} rates {rv}.",
+                        [cite(r["page"]), {"file": pr["file"], "page": pr["ratings"][item]["page"]}],
+                        action={"type": "Special inspection / load rating review", "element": COMPONENTS[item]})
+
+        # 5) Poor bridge kept on a 24-month cycle
+        mn = min([_int(v["value"]) for v in rep["ratings"].values() if _int(v["value"]) is not None] or [9])
+        freq = rep.get("inspection_freq_months")
+        if mn <= 4 and freq and freq > 12:
+            add(rep, br, "FREQUENCY", 2,
+                f"Poor rating ({mn}) but report keeps a {freq}-month inspection cycle",
+                "Report recommends 'continue at current frequency' despite a poor component; "
+                "NBIS generally requires shorter intervals for poor bridges - engineer to confirm.",
+                [cite(rep["ratings"][min(rep["ratings"], key=lambda k: _int(rep['ratings'][k]['value']) or 9)]["page"])],
+                action={"type": "Reduce inspection interval to 12 months"})
+
+        # 6) Load posting recommended but bridge not posted in NBI
+        for rec in rep["recommendations"]:
+            if "posting" in rec["text"].lower():
+                posted = br.get("OPEN_CLOSED_POSTED_041") in ("P", "R", "K")
+                signs = bwo[bwo.WORK_TYPE.str.contains("posting")]
+                if not posted:
+                    add(rep, br, "POSTING", 1,
+                        "Load posting required but bridge is not posted",
+                        rec["text"],
+                        [cite(rec["page"]), {"dataset": "DERIVED_bridges.csv",
+                                             "note": f"OPEN_CLOSED_POSTED_041={br.get('OPEN_CLOSED_POSTED_041')} (A = open, no restriction)"},
+                         {"dataset": "SIMULATED_work_orders.csv",
+                          "note": f"{len(signs)} sign work orders since report"}],
+                        action={"type": "Install load posting signs + update Item 41",
+                                "element": "Load rating", "crew": pick_crew(crews, district, "Signs"),
+                                "cost": cost_ref(uc, ["847.10", "847.1"]), "critical_deficiency_log": True})
+
+    # same bridge: special inspection contradicting a recent routine one
+    by_bridge = {}
+    for rep in cur:
+        by_bridge.setdefault((rep["bdept"], rep["bin"]), []).append(rep)
+    for reps in by_bridge.values():
+        if len(reps) < 2:
+            continue
+        reps = sorted(reps, key=lambda r: r["date"])
+        a, z = reps[-2], reps[-1]
+        br = nbi.loc[z["structure_number"]].to_dict()
+        for item, r in z["ratings"].items():
+            av, zv = _int(a["ratings"].get(item, {}).get("value")), _int(r["value"])
+            if av is not None and zv is not None and av - zv >= 2:
+                add(z, br, "RAPID_DECLINE", 1 if zv <= 4 else 2,
+                    f"{COMPONENTS[item]}: {z['itype']} inspection rates {zv}, {a['itype']} rated {av} weeks earlier",
+                    f"{a['file']} ({a['date']}) vs {z['file']} ({z['date']}).",
+                    [{"file": a["file"], "page": a["ratings"][item]["page"]}, {"file": z["file"], "page": r["page"]}],
+                    action={"type": "Reconcile ratings / QA review of routine inspection", "element": COMPONENTS[item]})
+
+    findings.sort(key=lambda f: (f["tier"], -f["consequence"], -(f.get("days_overdue") or 0)))
+    (OUT / "findings.json").write_text(json.dumps(findings, indent=1, default=str), encoding="utf-8")
+    return findings
+
+
+if __name__ == "__main__":
+    fs = run()
+    import collections
+    print(collections.Counter((f["tier"], f["kind"]) for f in fs), file=sys.stderr)
+    for f in fs:
+        if f["tier"] == 1:
+            print(f"T{f['tier']} {f['bdept']} {f['town']:10s} {f['kind']:13s} {f['title']}", file=sys.stderr)
