@@ -13,7 +13,7 @@ import pandas as pd
 from config import AS_OF, DATA, OUT
 
 LABEL = {"bridges": "DERIVED (NBI 2025)", "history": "DERIVED (NBI 1992-2025)",
-         "work_orders": "SIMULATED", "crews": "SIMULATED", "sim_report": "SIMULATED report",
+         "work_orders": "SIMULATED work-order records (synthetic, not real jobs)", "crews": "SIMULATED crew calendar", "sim_report": "SIMULATED report",
          "public_report": "PUBLIC report"}
 
 
@@ -137,6 +137,9 @@ def get_report_evidence(bridge_id: str = None, report: str = None, page: int = N
         ratings = R.read_ratings(r["file"]) if r["has_text"] else {}
         row = {k: r[k] for k in ("file", "label", "report_type", "date", "pages", "structure_number")}
         row["ratings"] = list(ratings.values())
+        st41 = R.read_status(r["file"]) if r["has_text"] and r["label"] == "PUBLIC" else None
+        if st41:
+            row["status_as_printed"] = st41
         if not r["has_text"]:
             row["ratings_status"] = "scanned image, no text layer - not read"
         elif not ratings:
@@ -236,16 +239,29 @@ def task_type_for(text: str) -> str | None:
     return None
 
 
-def check_crew_fit(task_type: str, region: str = None) -> list[dict]:
-    """Deterministic crew fit. Returns one row per crew with the fields that decided it."""
+def winter_blocked(on: "date", restriction: str, task_type: str) -> bool:
+    """'No deck concrete or joint work Dec 1 - Mar 31' blocks deck/joint tasks on dates in that window."""
+    return (task_type in WINTER_TASKS and "No deck concrete or joint work" in str(restriction)
+            and (on.month == 12 or on.month <= 3))
+
+
+def check_crew_fit(task_type: str, region: str = None, on_date: str = None) -> list[dict]:
+    """Deterministic crew fit for a requested date (default: today in the app, AS_OF).
+    Returns one row per crew with the fields that decided it. BOOKED_THROUGH is reported
+    as 'booked through', never as an availability slot."""
+    from datetime import date as _date
     crews = pd.read_csv(DATA / "SIMULATED_crews_calendar.csv", dtype=str)
     if task_type not in TASK_KEYWORDS:
         return [{"result": "Needs staff to choose task type", "why": f"unknown task type '{task_type}'",
                  "valid_task_types": list(TASK_KEYWORDS), "label": LABEL["crews"]}]
+    try:
+        on = _date.fromisoformat(on_date) if on_date else AS_OF
+    except ValueError:
+        return [{"result": "Needs staff input", "why": f"bad date '{on_date}' (use YYYY-MM-DD)",
+                 "label": LABEL["crews"]}]
     if region:
         d = "District 1" if region.lower().startswith("west") else "District 6"
         crews = crews[crews.DISTRICT.str.startswith(d)]
-    winter = AS_OF.month in (12, 1, 2, 3)
     rows = []
     for c in crews.itertuples():
         cannot = str(c.CANNOT_DO) if isinstance(c.CANNOT_DO, str) else ""
@@ -258,13 +274,25 @@ def check_crew_fit(task_type: str, region: str = None) -> list[dict]:
             rows.append({"crew": c.CREW, "result": "Not listed",
                          "why": f"CAN_DO does not mention '{CANDO_WORDS[task_type]}'", "label": LABEL["crews"]})
             continue
-        why = f"CAN_DO includes '{CANDO_WORDS[task_type]}'; BOOKED_THROUGH {c.BOOKED_THROUGH} (earliest availability in the data)"
-        if winter and task_type in WINTER_TASKS and "No deck concrete or joint work" in str(c.WINTER_RESTRICTION):
-            why += f"; winter restriction applies: {c.WINTER_RESTRICTION}"
-        rows.append({"crew": c.CREW, "result": "Possible fit", "why": why, "label": LABEL["crews"]})
+        why = (f"CAN_DO includes '{CANDO_WORDS[task_type]}'; BOOKED_THROUGH {c.BOOKED_THROUGH} "
+               "(booked through that date - not a confirmed availability slot)")
+        if winter_blocked(on, c.WINTER_RESTRICTION, task_type):
+            rows.append({"crew": c.CREW, "requested_date": on.isoformat(),
+                         "result": f"Blocked on {on.isoformat()} by winter restriction",
+                         "why": f"WINTER_RESTRICTION: '{c.WINTER_RESTRICTION}'; " + why, "label": LABEL["crews"]})
+            continue
+        rows.append({"crew": c.CREW, "requested_date": on.isoformat(), "result": "Possible fit",
+                     "why": why, "label": LABEL["crews"]})
+    blocked = [r for r in rows if r["result"].startswith("Blocked")]
     if not any(r["result"] == "Possible fit" for r in rows):
-        rows.insert(0, {"result": "Possible contractor review", "why": "no crew lists this task",
-                        "label": LABEL["crews"]})
+        if blocked:
+            rows.insert(0, {"result": f"Blocked on {on.isoformat()}: winter restriction",
+                            "why": f"{len(blocked)} crew(s) list this task but the winter restriction blocks it "
+                                   f"on {on.isoformat()}; staff to choose a date outside Dec 1 - Mar 31 or a "
+                                   "contract crew", "label": LABEL["crews"]})
+        else:
+            rows.insert(0, {"result": "Possible contractor review", "why": "no crew lists this task",
+                            "label": LABEL["crews"]})
     return rows
 
 
@@ -304,9 +332,11 @@ TOOL_SPECS = [
      "parameters": {"type": "object", "properties": {"bridge_id": {"type": "string"},
                     "since": {"type": "string", "description": "YYYY-MM-DD"}}, "required": ["bridge_id"]}}},
     {"type": "function", "function": {"name": "check_crew_fit",
-     "description": "Rule-based crew fit for a task type; shows the fields that decided it.",
+     "description": "Rule-based crew fit for a task type on a date (SIMULATED crew calendar); shows the "
+                    "fields that decided it. BOOKED_THROUGH is 'booked through', not an availability slot.",
      "parameters": {"type": "object", "properties": {
          "task_type": {"type": "string", "enum": list(TASK_KEYWORDS)},
-         "region": {"type": "string", "enum": ["Greater Boston", "Western Mass"]}},
+         "region": {"type": "string", "enum": ["Greater Boston", "Western Mass"]},
+         "on_date": {"type": "string", "description": "requested work date YYYY-MM-DD (default today)"}},
          "required": ["task_type"]}}},
 ]

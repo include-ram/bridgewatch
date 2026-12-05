@@ -136,6 +136,7 @@ def _ratings_template(doc) -> dict:
     return found
 
 
+@lru_cache(maxsize=256)  # PDFs are read-only; parse once per process
 def read_ratings(file: str) -> dict:
     """Items 58-62 as printed in the report. {} if the report has no readable rating table."""
     p = path_of(file)
@@ -146,6 +147,28 @@ def read_ratings(file: str) -> dict:
     if not found:
         found = _ratings_form(doc)
     return found
+
+
+STATUS_RE = re.compile(r"\b([ABDEKPR]):(OPEN|POSTED|CLOSED|SHORED|TEMPORARY)\b")
+
+
+@lru_cache(maxsize=256)
+def read_status(file: str) -> dict | None:
+    """Item 41 (structure open/posted/closed) exactly as printed, e.g. 'A:OPEN', with page.
+    This is an administrative status field - NOT an engineering safety determination."""
+    p = path_of(file)
+    if not p:
+        return None
+    for pno, pg in enumerate(fitz.open(p), start=1):
+        t = pg.get_text()
+        if "41-STATUS" not in t and "41 - STATUS" not in t:
+            continue
+        m = STATUS_RE.search(t)
+        if m:
+            return {"item": "41", "field": "Structure open, posted or closed (Item 41)",
+                    "value_as_printed": m.group(0), "page": pno,
+                    "note": "Administrative status field as printed; not a safety determination"}
+    return None
 
 
 def page_text(file: str, page: int, max_chars: int = 3500) -> dict:

@@ -111,7 +111,8 @@ The {f['itype']} inspection report dated {f['report_date']} ({f['report']}) iden
   {f['detail']}
 
 As of {AS_OF:%B %d, %Y} ({days} days after the report), no matching work order was found in the
-work-order records for this structure. MassDOT Bridge Inspection Handbook 4.7.3 calls for follow-up
+work-order records available to this tool for this structure. (In this hackathon build those records
+are SIMULATED, so this is not proof that no work was done.) MassDOT Bridge Inspection Handbook 4.7.3 calls for follow-up
 no later than one month after the report of a Critical Deficiency.
 
 Requested: please provide the status of this deficiency and the schedule for corrective action.

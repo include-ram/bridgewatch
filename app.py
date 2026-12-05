@@ -49,6 +49,24 @@ def load_decisions():
     return json.loads(DECISIONS.read_text()) if DECISIONS.exists() else {}
 
 
+def record_draft(finding, text, who):
+    """Save the edited draft (status: reviewed) and add an audit row. Nothing is sent."""
+    d = OUT / "drafts"
+    d.mkdir(exist_ok=True)
+    (d / f"{finding['id']}_followup.md").write_text(text, encoding="utf-8")
+    new = not AUDIT.exists()
+    with AUDIT.open("a", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        if new:
+            w.writerow(["timestamp", "finding_id", "bridge", "kind", "title", "decision",
+                        "engineer", "note", "evidence", "ai_model"])
+        w.writerow([datetime.now().isoformat(timespec="seconds"), finding["id"],
+                    f"{finding['bdept']} {finding['bin']}", "DRAFT", "Follow-up memo", "Draft reviewed",
+                    who, f"saved drafts/{finding['id']}_followup.md ({len(text)} chars)",
+                    " | ".join(e.get("note") or f"{e['file']} p.{e['page']}" for e in finding["evidence"] if "file" in e),
+                    llm.MODEL if llm.available() else "none (template)"])
+
+
 def record(fid, decision, who, note, finding):
     d = load_decisions()
     d[fid] = {"decision": decision, "by": who, "note": note,
@@ -196,7 +214,7 @@ with tab_q:
                     st.markdown(f"**Proposed action:** {a.get('type')}")
                     crew = a.get("crew")
                     if crew:
-                        st.markdown(f"- Crew **{crew['crew']}**, earliest start {crew['earliest_start']}. "
+                        st.markdown(f"- Possible crew **{crew['crew']}** · 🟧 SIMULATED crew calendar. "
                                     f"{crew['note']}")
                     cost = a.get("cost")
                     if cost:
@@ -228,6 +246,12 @@ with tab_q:
                                         st.session_state["memo" + f["id"]], height=320, key="mt" + f["id"])
                     st.download_button("Export memo (.md)", memo,
                                        file_name=f"followup_{f['bdept']}_{f['bin']}.md", key="dm" + f["id"])
+                    if st.button("✅ Mark draft reviewed", key="rv" + f["id"]):
+                        record_draft(f, memo, engineer)
+                        st.toast(f"Draft for {f['id']} marked reviewed by {engineer} — saved and logged")
+                    dpath = OUT / "drafts" / f"{f['id']}_followup.md"
+                    if dpath.exists():
+                        st.caption(f"Reviewed draft saved: `{dpath.name}` (status: reviewed, not sent)")
                 if "brief" + f["id"] in st.session_state:
                     st.info(st.session_state["brief" + f["id"]])
                 if "cdres" + f["id"] in st.session_state:

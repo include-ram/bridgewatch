@@ -1,0 +1,300 @@
+"""QA suite: deterministic, UI and mocked-model checks on the real dataset.
+
+Run:  cd bridgewatch && python -m pytest tests -v
+Model-quality checks need Ollama + qwen3.5:9b and are marked blocked if it's missing.
+"""
+import csv
+import json
+import sqlite3
+from types import SimpleNamespace
+
+import pandas as pd
+import pytest
+
+import config
+import llm
+import report_index as R
+import tools as T
+from config import DATA, REPORT_DIRS
+
+A025 = "ashfield_A-13-025_burton_hill_rd_2025.pdf"
+A023 = "ashfield_A-13-023_bullitt_rd_2025.pdf"
+
+
+def ratings(file):
+    return {k: (v["value"], v["page"]) for k, v in R.read_ratings(file).items()}
+
+
+# =================================================================== 1. startup & data
+def test_output_dir_is_isolated(out_dir):
+    assert config.OUT == out_dir and "bw_qa_out_" in str(out_dir)
+
+
+def test_required_files_and_folders():
+    for f in ["DERIVED_bridges.csv", "DERIVED_rating_history.csv", "SIMULATED_work_orders.csv",
+              "SIMULATED_crews_calendar.csv", "DERIVED_unit_costs.csv", "DERIVED_projects.csv", "bridges.sqlite"]:
+        assert (DATA / f).exists(), f
+    counts = {k: len(list(d.glob("*.pdf"))) for k, d in REPORT_DIRS.items()}
+    assert counts == {"current": 61, "prior": 29, "scanned": 10, "public": 9}
+
+
+def test_sqlite_opens_read_only_and_matches_csv():
+    con = sqlite3.connect(f"file:{DATA / 'bridges.sqlite'}?mode=ro", uri=True)
+    with pytest.raises(sqlite3.OperationalError):
+        con.execute("CREATE TABLE _qa_probe(x)")
+    n = con.execute("select count(*) from derived_rating_history").fetchone()[0]
+    assert n == len(pd.read_csv(DATA / "DERIVED_rating_history.csv", low_memory=False))
+
+
+def test_join_keys():
+    b = set(pd.read_csv(DATA / "DERIVED_bridges.csv", dtype=str).STRUCTURE_NUMBER_008)
+    wo = pd.read_csv(DATA / "SIMULATED_work_orders.csv", dtype=str)
+    assert set(wo.STRUCTURE_NUMBER_008) <= b
+    h = pd.read_csv(DATA / "DERIVED_rating_history.csv", dtype=str, low_memory=False)
+    assert set(h.CURRENT_STRUCTURE_NUMBER_008) <= b
+    # README: STRUCTURE_NUMBER_008 keeps the number used that year, so it is the WRONG join key
+    assert (h.STRUCTURE_NUMBER_008 != h.CURRENT_STRUCTURE_NUMBER_008).sum() > 0
+
+
+def test_every_simulated_text_report_maps_to_a_bridge():
+    b = set(pd.read_csv(DATA / "DERIVED_bridges.csv", dtype=str).STRUCTURE_NUMBER_008)
+    for r in R.index():
+        if r["folder"] in ("current", "prior") and r["has_text"]:
+            assert r["structure_number"] in b, r["file"]
+
+
+def test_ambiguous_bdept_is_not_guessed():
+    assert T.resolve("B-16-017") is None          # 5 structures share this BR. DEPT. NO.
+    assert T.resolve("B-16-017 4X2") is not None
+
+
+# =================================================================== 4. ground truth
+def test_A_public_report_A13025_page1():
+    assert ratings(A025)["58"] == ("7", 1)
+    assert ratings(A025)["59"] == ("6", 1)
+    assert ratings(A025)["60"] == ("7", 1)
+    ev = T.get_report_evidence("A-13-025 0FJ")
+    assert ev["status"] == "found" and ev["reports"][0]["label"] == "PUBLIC"
+    assert ev["reports"][0]["file"] == A025
+
+
+def test_B_report_vs_nbi_kept_separate():
+    assert [ratings(A023)[k] for k in ("58", "59", "60")] == [("5", 1), ("5", 1), ("6", 1)]
+    hist = {r["year"]: r for r in T.get_bridge_history("A-13-023")}
+    h25 = hist["2025"]
+    assert (h25["deck"], h25["super"], h25["sub"]) == ("6", "6", "7")
+    assert "NOT an inspection report" in h25["source"] and "DERIVED" in h25["label"]
+    ev = T.get_report_evidence("A-13-023")
+    assert ev["source"] == "inspection report PDF" and "never present" in ev["separate_source_note"]
+    assert "reason" not in json.dumps(ev).lower()      # no invented explanation of the difference
+
+
+def test_C_nbi_history_A130010KB():
+    hist = {r["year"]: r for r in T.get_bridge_history("A130010KBDOTNBI")}
+    g = lambda y: (hist[y]["deck"], hist[y]["super"], hist[y]["sub"], hist[y]["channel"])
+    assert g("2024") == ("7", "7", "7", "7")
+    assert g("2025") == ("6", "6", "6", "6")
+    assert all("DERIVED" in r["label"] and "NOT an inspection report" in r["source"] for r in hist.values())
+
+
+def test_D_crew_winter_restriction():
+    c = pd.read_csv(DATA / "SIMULATED_crews_calendar.csv", dtype=str).set_index("CREW").loc["D6-BRG1"]
+    assert "Joints" in c.CAN_DO and c.BOOKED_THROUGH == "2027-01-15"
+    rows = {r.get("crew"): r for r in T.check_crew_fit("joint_repair", "Greater Boston", "2026-12-05")}
+    r = rows["D6-BRG1"]
+    assert r["result"] == "Blocked on 2026-12-05 by winter restriction"
+    assert "not a confirmed availability slot" in r["why"] and "availability in the data" not in r["why"]
+    assert "SIMULATED" in r["label"]
+    assert rows[None]["result"].startswith("Blocked")          # summary row, not "no crew lists this"
+    may = {r.get("crew"): r for r in T.check_crew_fit("joint_repair", "Greater Boston", "2027-05-03")}
+    assert may["D6-BRG1"]["result"] == "Possible fit"
+
+
+def test_E_work_orders_labelled_simulated():
+    rows = T.get_work_orders("B-16-061 4RM")
+    assert rows and all("SIMULATED" in r["label"] and "not real" in r["label"] for r in rows)
+    f = json.loads((config.OUT / "findings.json").read_text(encoding="utf-8"))
+    un = [x for x in f if x["kind"] == "UNADDRESSED"]
+    assert un and all("no matching work order found in this dataset" in x["title"] for x in un)
+    assert not any("unaddressed" in x["title"].lower() or "ignored" in x["title"].lower() for x in f)
+    import ai
+    memo = ai.followup_memo(un[0])
+    assert "SIMULATED" in memo and "not proof that no work was done" in memo
+
+
+def test_F_unknown_bridge():
+    assert T.resolve("Z-99-999") is None
+    assert T.get_bridge_history("Z-99-999") == []
+    assert T.get_work_orders("Z-99-999") == []
+    assert T.get_report_findings(bridge_id="Z-99-999") == []
+    assert T.find_bridges(query="Z-99-999") == []
+    ev = T.get_report_evidence("Z-99-999")
+    assert ev["status"] == "not_found" and "reports" not in ev and "ratings" not in json.dumps(ev)
+
+
+def test_G_status_field_not_safety():
+    st = T.get_report_evidence("A-13-025")["reports"][0]["status_as_printed"]
+    assert st["value_as_printed"] == "A:OPEN" and st["page"] == 1
+    assert "not a safety determination" in st["note"]
+    import agent
+    assert "Never say a bridge is safe or unsafe" in agent.SYSTEM
+
+
+# =================================================================== 3. agent & retrieval (mocked model)
+class FakeClient:
+    """Scripted stand-in for the OpenAI-compatible client (tests our code, not the model)."""
+
+    def __init__(self, replies):
+        self.replies = list(replies)
+        self.calls = []
+        self.chat = SimpleNamespace(completions=SimpleNamespace(create=self._create))
+        self.models = SimpleNamespace(list=lambda: SimpleNamespace(data=[SimpleNamespace(id="qwen3.5:9b")]))
+
+    def _create(self, **kw):
+        self.calls.append(kw)
+        r = self.replies.pop(0)
+        if isinstance(r, Exception):
+            raise r
+        return r
+
+
+def msg(content=None, tool_calls=None):
+    return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=content, tool_calls=tool_calls))])
+
+
+def tcall(name, args, i="c1"):
+    tc = SimpleNamespace(id=i, type="function", function=SimpleNamespace(name=name, arguments=json.dumps(args)))
+    tc.model_dump = lambda: {"id": i, "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}
+    return tc
+
+
+@pytest.fixture
+def fake_model(monkeypatch):
+    def install(replies):
+        fc = FakeClient(replies)
+        monkeypatch.setattr(llm, "_client", lambda: fc)
+        monkeypatch.setattr(llm, "available", lambda force=False: True)
+        return fc
+    return install
+
+
+def test_agent_offline_mode_when_ollama_model_missing():
+    import agent
+    assert llm.available(force=True) is False         # real check against local Ollama
+    assert "qwen3.5:9b" in llm.status()
+    r = agent.ask("What does the A-13-025 report say?")
+    assert r["steps"] == [] and "Offline mode" in r["answer"]
+
+
+def test_agent_runs_real_tools_and_strips_unverified_citations(fake_model):
+    import agent
+    fake_model([
+        msg(tool_calls=[tcall("get_report_evidence", {"bridge_id": "A-13-025"})]),
+        msg(content=f"Deck 7 ({A025} p.1); superstructure 6 ({A025} p.9); see [F999] and [F001]."),
+    ])
+    r = agent.ask("Items 58-60 for A-13-025?")
+    step = r["steps"][0]
+    assert step["tool"] == "get_report_evidence"
+    vals = {g["item"]: g["value"] for g in step["result"]["reports"][0]["ratings"]}
+    assert vals["58"] == "7"                                    # came from the real Python tool
+    assert f"{A025} p.1" in r["page_cites"]
+    assert "p.9" not in r["answer"] and "[unverified report citation removed]" in r["answer"]
+    assert "[F999]" not in r["answer"] and "F999" in r["dropped"]
+    assert "[F001]" not in r["answer"]                          # real id, but no tool returned it
+
+
+def test_agent_unknown_tool_and_bad_args_do_not_crash(fake_model):
+    import agent
+    fake_model([msg(tool_calls=[tcall("drop_tables", {}), tcall("get_work_orders", {"nope": 1}, "c2")]),
+                msg(content="No data.")])
+    r = agent.ask("x")
+    assert "unknown tool" in json.dumps(r["steps"][0]["result"]) and "bad arguments" in json.dumps(r["steps"][1]["result"])
+
+
+def test_malformed_model_json_retries_once_then_errors(fake_model):
+    from pydantic import BaseModel
+
+    class P(BaseModel):
+        reply: str
+    fc = fake_model([msg(content="not json"), msg(content='{"wrong": 1}')])
+    out = llm.chat([{"role": "user", "content": "x"}], P)
+    assert out["data"] is None and "invalid JSON after retry" in out["error"]
+    assert "failed validation" in fc.calls[1]["messages"][-1]["content"]
+
+
+def test_model_timeout_is_handled(fake_model):
+    import httpx
+    import openai
+    import agent
+    err = openai.APITimeoutError(request=httpx.Request("POST", "http://localhost:11434/v1/chat/completions"))
+    fake_model([err, err, err, err, err, err])
+    out = llm.chat([{"role": "user", "content": "x"}])
+    assert out["data"] is None and "Timeout" in out["error"]
+    r = agent.ask("anything")                                    # must not raise
+    assert isinstance(r["answer"], str)
+
+
+def test_missing_report_never_substitutes_nbi():
+    ev = T.get_report_evidence("B-16-250")
+    assert ev["status"] == "not_found" and "reports" not in ev
+    assert "NBI" in ev["separate_source_note"]
+
+
+def test_cached_extractions_keep_source_and_page(out_dir):
+    con = sqlite3.connect(out_dir / "bridgewatch.sqlite")
+    rows = con.execute("SELECT report, page, verified FROM llm_findings").fetchall()
+    assert rows and all(r[0].endswith(".pdf") and isinstance(r[1], int) and r[1] >= 1 for r in rows)
+    pub = [x for x in T.get_report_findings(bridge_id="A-13-025", limit=200) if x["label"] == "PUBLIC report"]
+    assert pub and all(x["report"] == A025 and x["page"] >= 1 and x["quote"] for x in pub)
+
+
+# =================================================================== 2. UI (Streamlit AppTest)
+@pytest.fixture
+def app():
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(config.ROOT / "app.py"), default_timeout=180)
+    return at.run()
+
+
+def test_ui_starts_offline_without_crash(app):
+    assert not app.exception
+    assert any("Offline mode" in w.value for w in app.warning)
+    assert any("Draft for human review" in c.value for c in app.caption)
+
+
+def test_ui_filter_changes_queue(app):
+    n_all = len(app.expander)
+    [r for r in app.radio if r.label == "District"][0].set_value("District 1 (Western MA)").run()
+    assert not app.exception and 0 < len(app.expander) < n_all
+
+
+def test_ui_bridge_profile_shows_both_sources(app):
+    sb = [s for s in app.selectbox if s.label.startswith("Bridge (")][0]
+    sb.set_value("A130230FLMUNNBI").run()
+    assert not app.exception
+    caps = " ".join(c.value for c in app.caption)
+    assert "not taken from an inspection report" in caps
+    df = [d.value for d in app.dataframe if "value as printed" in d.value.columns][0]
+    got = {r["item"]: (r["value as printed"], int(r["page"]), r["label"]) for _, r in df.iterrows()
+           if r["item"] in ("58", "59", "60") and r["report"] == A023}
+    assert got == {"58": ("5", 1, "🟦 PUBLIC"), "59": ("5", 1, "🟦 PUBLIC"), "60": ("6", 1, "🟦 PUBLIC")}
+    metrics = {m.label: m.value for m in app.metric}
+    assert (metrics["Deck"], metrics["Superstructure"], metrics["Substructure"]) == ("6", "6", "7")
+
+
+def test_ui_draft_edit_review_export(app, out_dir):
+    app.button(key="fm" + _first_t1_unaddressed()).click().run()
+    ta = [t for t in app.text_area if t.label.startswith("Follow-up memo")][0]
+    ta.set_value(ta.value + "\nQA EDIT LINE").run()
+    assert any(b.label == "✅ Mark draft reviewed" for b in app.button)
+    app.button(key="rv" + _first_t1_unaddressed()).click().run()
+    assert not app.exception
+    saved = (out_dir / "drafts" / f"{_first_t1_unaddressed()}_followup.md").read_text(encoding="utf-8")
+    assert "QA EDIT LINE" in saved and "SIMULATED" in saved
+    log = list(csv.DictReader(open(out_dir / "audit_log.csv", encoding="utf-8")))
+    assert log[-1]["decision"] == "Draft reviewed" and log[-1]["kind"] == "DRAFT"
+
+
+def _first_t1_unaddressed():
+    f = json.loads((config.OUT / "findings.json").read_text(encoding="utf-8"))
+    return next(x["id"] for x in f if x["kind"] == "UNADDRESSED" and x["tier"] == 1)

@@ -14,7 +14,8 @@ if _env.exists():
             os.environ.setdefault(_k.strip(), _v.strip().strip('"'))
 DATA = ROOT.parent / "Grokathon" / "data" / "bridges"
 DOCS = DATA / "docs"
-OUT = ROOT / "out"
+# BRIDGEWATCH_OUT lets tests use a separate copy of app-created data.
+OUT = Path(os.environ.get("BRIDGEWATCH_OUT", ROOT / "out"))
 OUT.mkdir(exist_ok=True)
 
 REPORT_DIRS = {

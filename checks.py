@@ -113,12 +113,14 @@ def pick_crew(crews, district, element):
         inh["h"] = inh.HOURS_PER_WEEK_AVAILABLE.astype(float)
         c = inh.sort_values("h", ascending=False).iloc[0]
         note = f"In-house crew, {c.HOURS_PER_WEEK_AVAILABLE} h/week available."
-    earliest = max(AS_OF, date.fromisoformat(c.BOOKED_THROUGH))
-    if winter and element in {"Joints", "Deck", "Wearing surface"} and "CONTRACTOR" not in c.CREW:
-        earliest = max(earliest, date(AS_OF.year + (AS_OF.month == 12), 4, 1))
-        note += " Winter restriction: no deck concrete/joint work until Apr 1."
-    return {"crew": c.CREW, "earliest_start": earliest.isoformat(), "note": note,
-            "winter_restriction": c.WINTER_RESTRICTION}
+    # BOOKED_THROUGH means booked through that date - not an availability slot.
+    note += f" Booked through {c.BOOKED_THROUGH} (no confirmed slot in the data)."
+    blocked = (winter and element in {"Joints", "Deck", "Wearing surface"}
+               and "No deck concrete or joint work" in str(c.WINTER_RESTRICTION))
+    if blocked:
+        note += f" Winter restriction blocks this work on {AS_OF.isoformat()}: '{c.WINTER_RESTRICTION}'."
+    return {"crew": c.CREW, "booked_through": c.BOOKED_THROUGH, "winter_blocked": blocked,
+            "note": note, "winter_restriction": c.WINTER_RESTRICTION, "label": "SIMULATED crew calendar"}
 
 
 def owner_of(br):

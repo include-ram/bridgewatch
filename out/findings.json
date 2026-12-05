@@ -37,9 +37,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "107.97",
@@ -107,9 +109,11 @@
    "element": "Load rating",
    "crew": {
     "crew": "D6-BRG1",
-    "earliest_start": "2027-01-15",
-    "note": "In-house crew, 100 h/week available.",
-    "winter_restriction": "No deck concrete or joint work Dec 1 - Mar 31"
+    "booked_through": "2027-01-15",
+    "winter_blocked": false,
+    "note": "In-house crew, 100 h/week available. Booked through 2027-01-15 (no confirmed slot in the data).",
+    "winter_restriction": "No deck concrete or joint work Dec 1 - Mar 31",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "847.1",
@@ -168,9 +172,11 @@
    "urgency": "Immediate",
    "crew": {
     "crew": "D1-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "983.12",
@@ -380,9 +386,11 @@
    "urgency": "Immediate",
    "crew": {
     "crew": "D1-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "107.97",
@@ -456,9 +464,11 @@
    "urgency": "Immediate",
    "crew": {
     "crew": "D1-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "107.97",
@@ -532,9 +542,11 @@
    "urgency": "Immediate",
    "crew": {
     "crew": "D1-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "913.21",
@@ -645,9 +657,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D1-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": null,
    "emergency_cost": {
@@ -841,9 +855,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-BRG1",
-    "earliest_start": "2027-01-15",
-    "note": "In-house crew, 100 h/week available.",
-    "winter_restriction": "No deck concrete or joint work Dec 1 - Mar 31"
+    "booked_through": "2027-01-15",
+    "winter_blocked": false,
+    "note": "In-house crew, 100 h/week available. Booked through 2027-01-15 (no confirmed slot in the data).",
+    "winter_restriction": "No deck concrete or joint work Dec 1 - Mar 31",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "620.13",
@@ -907,9 +923,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "107.97",
@@ -970,9 +988,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "107.97",
@@ -1033,9 +1053,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "913.21",
@@ -1099,9 +1121,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": null,
    "emergency_cost": null,
@@ -1152,9 +1176,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "953.12",
@@ -1215,9 +1241,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "953.12",
@@ -1278,9 +1306,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "847.1",
@@ -1378,9 +1408,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "913.21",
@@ -1444,9 +1476,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "107.97",
@@ -1507,9 +1541,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "107.97",
@@ -1570,9 +1606,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "953.12",
@@ -1633,9 +1671,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": null,
    "emergency_cost": null,
@@ -1686,9 +1726,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "953.12",
@@ -1810,9 +1852,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "107.97",
@@ -1873,9 +1917,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "107.97",
@@ -1936,9 +1982,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "107.97",
@@ -1999,9 +2047,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": null,
    "emergency_cost": null,
@@ -2052,9 +2102,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": null,
    "emergency_cost": null,
@@ -2105,9 +2157,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "953.12",
@@ -2168,9 +2222,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": null,
    "emergency_cost": null,
@@ -2221,9 +2277,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "953.12",
@@ -2284,9 +2342,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "953.12",
@@ -2347,9 +2407,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "953.12",
@@ -2410,9 +2472,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": null,
    "emergency_cost": null,
@@ -2463,9 +2527,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "953.12",
@@ -2526,9 +2592,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D1-BRG1",
-    "earliest_start": "2027-04-01",
-    "note": "In-house crew, 80 h/week available. Winter restriction: no deck concrete/joint work until Apr 1.",
-    "winter_restriction": "No deck concrete or joint work Dec 1 - Mar 31"
+    "booked_through": "2026-12-20",
+    "winter_blocked": true,
+    "note": "In-house crew, 80 h/week available. Booked through 2026-12-20 (no confirmed slot in the data). Winter restriction blocks this work on 2026-12-05: 'No deck concrete or joint work Dec 1 - Mar 31'.",
+    "winter_restriction": "No deck concrete or joint work Dec 1 - Mar 31",
+    "label": "SIMULATED crew calendar"
    },
    "cost": null,
    "emergency_cost": null,
@@ -2579,9 +2647,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D1-BRG1",
-    "earliest_start": "2027-04-01",
-    "note": "In-house crew, 80 h/week available. Winter restriction: no deck concrete/joint work until Apr 1.",
-    "winter_restriction": "No deck concrete or joint work Dec 1 - Mar 31"
+    "booked_through": "2026-12-20",
+    "winter_blocked": true,
+    "note": "In-house crew, 80 h/week available. Booked through 2026-12-20 (no confirmed slot in the data). Winter restriction blocks this work on 2026-12-05: 'No deck concrete or joint work Dec 1 - Mar 31'.",
+    "winter_restriction": "No deck concrete or joint work Dec 1 - Mar 31",
+    "label": "SIMULATED crew calendar"
    },
    "cost": null,
    "emergency_cost": null,
@@ -2666,9 +2736,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D6-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": null,
    "emergency_cost": null,
@@ -2748,9 +2820,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D1-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "983.12",
@@ -2811,9 +2885,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D1-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": null,
    "emergency_cost": null,
@@ -2864,9 +2940,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D1-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "953.12",
@@ -2927,9 +3005,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D1-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "953.12",
@@ -2990,9 +3070,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D1-BRG1",
-    "earliest_start": "2027-04-01",
-    "note": "In-house crew, 80 h/week available. Winter restriction: no deck concrete/joint work until Apr 1.",
-    "winter_restriction": "No deck concrete or joint work Dec 1 - Mar 31"
+    "booked_through": "2026-12-20",
+    "winter_blocked": true,
+    "note": "In-house crew, 80 h/week available. Booked through 2026-12-20 (no confirmed slot in the data). Winter restriction blocks this work on 2026-12-05: 'No deck concrete or joint work Dec 1 - Mar 31'.",
+    "winter_restriction": "No deck concrete or joint work Dec 1 - Mar 31",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "482.31",
@@ -3056,9 +3138,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D1-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "983.12",
@@ -3180,9 +3264,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D1-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "107.97",
@@ -3243,9 +3329,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D1-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "107.97",
@@ -3306,9 +3394,11 @@
    "urgency": "ASAP",
    "crew": {
     "crew": "D1-CONTRACTOR",
-    "earliest_start": "2027-02-28",
-    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour).",
-    "winter_restriction": "Concrete placement only with cold-weather protection"
+    "booked_through": "2027-02-28",
+    "winter_blocked": false,
+    "note": "Contract crew required (in-house crews cannot do structural steel, bearings, scour). Booked through 2027-02-28 (no confirmed slot in the data).",
+    "winter_restriction": "Concrete placement only with cold-weather protection",
+    "label": "SIMULATED crew calendar"
    },
    "cost": {
     "item_no": "913.21",
