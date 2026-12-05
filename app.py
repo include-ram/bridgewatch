@@ -276,6 +276,23 @@ with tab_bridge:
                                                    ("Substructure", "SUBSTRUCTURE_COND_060"), ("Channel", "CHANNEL_COND_061"),
                                                    ("Culvert", "CULVERT_COND_062")]):
         col.metric(lbl, b[c])
+    st.caption("↑ NBI 2025 inventory values (🟩 DERIVED) — not taken from an inspection report.")
+    ev = T.get_report_evidence(sn)
+    if ev["status"] == "found":
+        st.markdown("**Ratings as printed in the inspection report(s)** — separate source from NBI")
+        rows = []
+        for r in ev["reports"]:
+            tag = "🟦 PUBLIC" if r["label"] == "PUBLIC" else "🟧 SIMULATED"
+            for g in r["ratings"]:
+                rows.append({"report": r["file"], "label": tag, "date": r["date"], "item": g["item"],
+                             "component": g["component"], "value as printed": g["value"], "page": g["page"],
+                             "evidence": g["evidence"]})
+            if not r["ratings"]:
+                rows.append({"report": r["file"], "label": tag, "date": r["date"],
+                             "evidence": r.get("ratings_status", "")})
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+    else:
+        st.caption("No inspection report on file for this bridge; only NBI values are available.")
     hist = pd.DataFrame(T.get_bridge_history(sn))
     if not hist.empty:
         h = hist.set_index(hist.year.astype(int))[["deck", "super", "sub", "channel", "culvert"]]

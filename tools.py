@@ -4,6 +4,7 @@ Every row carries an id and a source label (PUBLIC / DERIVED / SIMULATED).
 Unknown ids return [] instead of guessing.
 """
 import json
+import re
 import sqlite3
 from functools import lru_cache
 
@@ -84,7 +85,66 @@ def get_bridge_history(bridge_id: str) -> list[dict]:
     return [{"bridge_id": sn, "year": r.NBI_YEAR, "deck": r.DECK_COND_058,
              "super": r.SUPERSTRUCTURE_COND_059, "sub": r.SUBSTRUCTURE_COND_060,
              "channel": r.CHANNEL_COND_061, "culvert": r.CULVERT_COND_062,
+             "source": "NBI inventory record - NOT an inspection report",
              "label": LABEL["history"]} for r in h.itertuples()]
+
+
+def get_report_evidence(bridge_id: str = None, report: str = None, page: int = None) -> dict:
+    """What an inspection report itself says: the reports on file for a bridge, the
+    Items 58-62 ratings exactly as printed (with 1-based page), and optionally a page's text.
+    Deterministic (no model). Never falls back to NBI: if nothing is found it says so."""
+    import report_index as R
+    sn = resolve(bridge_id) if bridge_id else None
+    # a `report` argument is a file only if it names one (exact, or a .pdf name fragment);
+    # anything else ("2025 routine inspection") is a hint. Files must belong to the named bridge.
+    looks_like_file = bool(report) and (report.lower().endswith(".pdf") or "_" in report)
+    by_file = [r for r in R.index() if looks_like_file and
+               (r["file"] == report or report.lower().removesuffix(".pdf") in r["file"].lower())]
+    if sn and by_file:
+        mine = {x["file"] for x in R.reports_for(sn)}
+        by_file = [r for r in by_file if r["file"] in mine]
+    hint_note = None
+    if by_file:
+        reps = by_file
+    elif sn:
+        reps = R.reports_for(sn)
+        if report:  # free-text hint such as "2025 routine inspection": narrow by year/type, never to empty
+            h = report.lower()
+            yrs = re.findall(r"(19|20)\d{2}", h) and re.findall(r"(?:19|20)\d{2}", h)
+            narrowed = [r for r in reps
+                        if (not yrs or (r["date"] or "")[:4] in yrs)
+                        and (not any(t in h for t in ("routine", "special", "flood"))
+                             or (r["report_type"] or "") in h or any(t in (r["report_type"] or "") for t in h.split()))]
+            hint_note = (f"'{report}' is a report of a different bridge; ignored it" if looks_like_file and
+                         any(report.lower().removesuffix(".pdf") in r["file"].lower() for r in R.index())
+                         else f"'{report}' is not a file name; used it as a filter hint")
+            if narrowed:
+                reps = narrowed
+            else:
+                hint_note += " (no report matched the hint, so all reports for this bridge are listed)"
+    else:
+        reps = []
+    base = {"source": "inspection report PDF", "bridge_id": sn,
+            "separate_source_note": "NBI history (get_bridge_history) is a separate DERIVED source; "
+                                    "never present it as what a report says."}
+    if not reps:
+        return base | {"status": "not_found",
+                       "message": f"No inspection report on file for {bridge_id or report}.",
+                       "searched": {"bridge_id": bridge_id, "normalized": sn, "report": report,
+                                    "folders": sorted({r['folder'] for r in R.index()})}}
+    out = []
+    for r in reps:
+        ratings = R.read_ratings(r["file"]) if r["has_text"] else {}
+        row = {k: r[k] for k in ("file", "label", "report_type", "date", "pages", "structure_number")}
+        row["ratings"] = list(ratings.values())
+        if not r["has_text"]:
+            row["ratings_status"] = "scanned image, no text layer - not read"
+        elif not ratings:
+            row["ratings_status"] = "no Items 58-62 rating table found in this report"
+        if page and (report or len(reps) == 1):
+            row["page_text"] = R.page_text(r["file"], int(page))
+        out.append(row)
+    return base | {"status": "found", "reports": out} | ({"note": hint_note} if hint_note else {})
 
 
 def get_report_findings(bridge_id: str = None, component: str = None, kind: str = None,
@@ -113,19 +173,25 @@ def get_report_findings(bridge_id: str = None, component: str = None, kind: str 
                     if f["kind"] == "UNADDRESSED" else None,
                     "label": LABEL["sim_report"]})
     db = OUT / "bridgewatch.sqlite"
+    public = []
     if db.exists():
+        import report_index as R
+        # match reports to bridges by the structure number printed in the PDF (report index),
+        # not by file-name substring (files like ashfield_apple_valley_... have no BR. DEPT. NO.)
+        files_for = {r["file"] for r in R.reports_for(sn)} if sn else None
         con = sqlite3.connect(db)
         for rep, page, idx, data, verified in con.execute(
                 "SELECT report, page, idx, data, verified FROM llm_findings WHERE verified=1"):
             d = json.loads(data)
             if component and component.lower()[:4] not in (d["component"] or ""):
                 continue
-            if sn and sn[:6] not in rep.upper().replace("-", ""):
+            if files_for is not None and rep not in files_for:
                 continue
-            out.append({"finding_id": f"P:{rep}:{page}:{idx}", "report": rep, "page": page,
-                        "component": d["component"], "title": d["observed_condition"],
-                        "quote": d["evidence_quote"], "label": LABEL["public_report"]})
-    return out[:limit]
+            public.append({"finding_id": f"P:{rep}:{page}:{idx}", "report": rep, "page": page,
+                           "component": d["component"], "title": d["observed_condition"],
+                           "quote": d["evidence_quote"], "label": LABEL["public_report"]})
+    # public (real) report findings first when a bridge is named, so they aren't cut by the limit
+    return (public + out)[:limit] if sn else (out + public)[:limit]
 
 
 def get_work_orders(bridge_id: str, since: str = None, limit: int = 25) -> list[dict]:
@@ -203,6 +269,7 @@ def check_crew_fit(task_type: str, region: str = None) -> list[dict]:
 
 
 TOOLS = {"find_bridges": find_bridges, "get_bridge_history": get_bridge_history,
+         "get_report_evidence": get_report_evidence,
          "get_report_findings": get_report_findings, "get_work_orders": get_work_orders,
          "check_crew_fit": check_crew_fit}
 
@@ -214,9 +281,18 @@ TOOL_SPECS = [
          "region": {"type": "string", "enum": ["Greater Boston", "Western Mass"]},
          "poor_only": {"type": "boolean"}}}}},
     {"type": "function", "function": {"name": "get_bridge_history",
-     "description": "Condition ratings by year 1992-2025 for one bridge.",
+     "description": "NBI inventory condition ratings by year 1992-2025 (DERIVED). This is NOT what an "
+                    "inspection report says; for report contents use get_report_evidence.",
      "parameters": {"type": "object", "properties": {"bridge_id": {"type": "string"}},
                     "required": ["bridge_id"]}}},
+    {"type": "function", "function": {"name": "get_report_evidence",
+     "description": "What an inspection REPORT itself says: reports on file for a bridge, Items 58-62 "
+                    "ratings exactly as printed with 1-based page numbers, and optionally one page's text. "
+                    "Use this (not get_bridge_history) for any question about a report's ratings or pages.",
+     "parameters": {"type": "object", "properties": {
+         "bridge_id": {"type": "string", "description": "e.g. A-13-025, A-13-025 0FJ, A13025-0FJ-MUN-NBI"},
+         "report": {"type": "string", "description": "PDF file name, if known"},
+         "page": {"type": "integer", "description": "1-based page to return text for"}}}}},
     {"type": "function", "function": {"name": "get_report_findings",
      "description": "Findings and flags from inspection reports, each with report file and page. "
                     "kind: UNADDRESSED (no matching work order), NBI_MISMATCH, RAPID_DECLINE, POSTING, QA_URGENCY, TEXT_VS_RATING.",

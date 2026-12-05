@@ -6,3 +6,5 @@ out/decisions.json
 out/scan_*.json
 out/bridgewatch.sqlite-journal
 out/batch_*.log
+out/bridgewatch.sqlite.bak
+out/report_index.json

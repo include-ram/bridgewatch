@@ -21,7 +21,13 @@ Answer ONLY from tool results. Call tools to get facts; never invent bridges, fi
 Cite finding ids like [F012] or work order ids like [WO-B-002041] for every claim.
 Say "no matching work order found in this dataset" rather than "unaddressed" or "ignored".
 Never say a bridge is safe or unsafe and never assign a rating; you summarize evidence for a human.
-Bridge ids can be given as B-16-061 or B-16-061 4RM. Keep the final answer under 150 words."""
+Sources are separate. What an inspection REPORT says comes only from get_report_evidence or
+get_report_findings; cite it as (file.pdf p.N). NBI history (get_bridge_history) is a DERIVED inventory
+record: label it "NBI" and never present it as what a report says. If report retrieval returns
+not_found, say so first, then (optionally) give NBI values labelled as NBI.
+Bridge ids can be given as B-16-061, B-16-061 4RM or A13025-0FJ-MUN-NBI. Keep the final answer under 150 words."""
+
+CITE_RE = re.compile(r"([\w\-.]+\.pdf)\W{0,4}(?:p\.|pp\.|page)\s*(\d+)", re.I)
 
 
 class Route(BaseModel):
@@ -40,15 +46,19 @@ def _run_tool(name, args):
         return {"error": f"bad arguments: {e}"}
 
 
-def _ids(obj, acc):
+def _ids(obj, acc, file=None):
+    """Collect ids and (file, page) pairs that tools actually returned."""
     if isinstance(obj, dict):
+        file = obj.get("file") or obj.get("report") or file
+        if file and isinstance(obj.get("page"), int):
+            acc.add((str(file).lower(), obj["page"]))
         for k, v in obj.items():
             if k in ("finding_id", "work_order_id", "bridge_id") and isinstance(v, str):
                 acc.add(v)
-            _ids(v, acc)
+            _ids(v, acc, file)
     elif isinstance(obj, list):
         for x in obj:
-            _ids(x, acc)
+            _ids(x, acc, file)
     return acc
 
 
@@ -116,7 +126,17 @@ def ask(question: str, on_step=None) -> dict:
     dropped = [c for c in cited if c not in seen]
     for c in dropped:
         answer = answer.replace(f"[{c}]", "[unverified id removed]")
-    return {"answer": answer, "steps": steps, "cited": [c for c in cited if c in seen], "dropped": dropped}
+    # Report citations must match a (file, page) a tool actually returned.
+    page_cites = []
+    for m in CITE_RE.finditer(answer):
+        pair = (m.group(1).lower(), int(m.group(2)))
+        if pair in seen:
+            page_cites.append(f"{m.group(1)} p.{m.group(2)}")
+        else:
+            dropped.append(m.group(0))
+            answer = answer.replace(m.group(0), "[unverified report citation removed]")
+    return {"answer": answer, "steps": steps, "cited": [c for c in cited if c in seen],
+            "page_cites": page_cites, "dropped": dropped}
 
 
 if __name__ == "__main__":
