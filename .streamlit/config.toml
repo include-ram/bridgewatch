@@ -1,0 +1,6 @@
+[theme]
+base = "light"
+backgroundColor = "#EAF4FF"          # light blue page background
+secondaryBackgroundColor = "#D3E6FA" # sidebar, inputs, expanders
+textColor = "#1B2A3A"                # dark navy text
+primaryColor = "#1F6FB2"             # buttons, selected tab, links
