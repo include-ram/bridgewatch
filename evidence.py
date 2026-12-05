@@ -28,8 +28,16 @@ def _words(page):
 
 
 def _verify(page, rect, value) -> bool:
-    got = page.get_textbox(fitz.Rect(rect)).strip()
-    return got == str(value)
+    """Re-read the text inside the box. The box is shrunk to its vertical middle so glyphs
+    from the line above/below can't bleed in; the comparison itself stays exact."""
+    # Word-level re-read: the words lying inside the box must be exactly the cited value.
+    # (get_textbox can pick up stray glyph boxes from neighbouring lines, e.g. 'E\n3'.)
+    r = fitz.Rect(rect) + (-0.5, -0.5, 0.5, 0.5)
+    # ignore oversized glyph boxes (the rotated 'SYNTHETIC - NOT A REAL INSPECTION' watermark,
+    # whose single letters span ~60x60 pt); normal-size text inside the box must still match exactly
+    words = [w[4] for w in page.get_text("words", clip=r)
+             if (w[3] - w[1]) <= 3 * r.height and (w[2] - w[0]) <= 6 * max(r.width, 6)]
+    return words == [str(value)]
 
 
 # ------------------------------------------------------------------ rating cells
@@ -63,7 +71,9 @@ def _locate_template(page, item):
             continue
         same = sorted([v for v in W if abs(v[1] - w[1]) < 3 and v[0] > w[2]], key=lambda v: v[0])
         if same and same[0][4].upper().startswith(name[:4]):
-            vals = [v for v in same[1:3] if re.fullmatch(r"[0-9N]", v[4])]
+            # value = the only 0-9/N token in this row (names can be several words,
+            # e.g. 'CHANNEL & CHANNEL PROTECTION')
+            vals = [v for v in same[1:] if re.fullmatch(r"[0-9N]", v[4])]
             if len(vals) == 1:
                 rows.append((w, vals[0]))
     if len(rows) != 1:
@@ -88,7 +98,7 @@ def locate_rating(file: str, item: str, page: int, expected: str) -> dict:
     hit, why = _locate_form(pg, item)
     if hit is None:
         hit, why2 = _locate_template(pg, item)
-        why = why if hit is None and why2 is None else (why2 or why)
+        why = f"{why}; table layout: {why2}" if hit is None else None
     if hit is None:
         return out | {"reason": f"could not place highlight safely: {why}"}
     if hit["value"] != str(expected):

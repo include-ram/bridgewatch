@@ -436,6 +436,32 @@ with tab_bridge:
         st.markdown("### Evidence")
         show_evidence(st.session_state.get("ev_sel"))
 
+    # ---- Bridge Brief: generate -> preview -> download (preview pages are drawn from the same bytes)
+    st.divider()
+    st.markdown("### 📄 Bridge Brief")
+    st.caption("A shareable PDF for this bridge: summary page plus cited report pages. It organizes source "
+               "data for engineer review; it does not make a safety determination or assign a rating.")
+    if st.button("Generate Bridge Brief", key="brief_gen"):
+        import brief as BR
+        with st.spinner("Building the brief from the source data…"):
+            ts = datetime.now().strftime("%Y-%m-%d %H:%M")
+            st.session_state["brief"] = {"sn": sn, "generated": ts,
+                                         "pdf": BR.build_brief(sn, engineer=engineer, generated=ts)}
+    bstate = st.session_state.get("brief")
+    if bstate and bstate["sn"] != sn:
+        st.info(f"The last brief was for {lab.get(bstate['sn'], bstate['sn'])}. "
+                "Click Generate to build one for the selected bridge.")
+    elif bstate:
+        import brief as BR
+        pdf = bstate["pdf"]
+        st.download_button("⬇️ Download Bridge Brief (PDF)", pdf, mime="application/pdf",
+                           file_name=f"BridgeBrief_{lab[sn][:12].replace(' ', '_')}_{bstate['generated'][:10]}.pdf",
+                           key="brief_dl")
+        pages = BR.preview_pngs(pdf)
+        st.caption(f"Preview of the same PDF · {len(pages)} pages · generated {bstate['generated']}")
+        for i, png in enumerate(pages, 1):
+            st.image(png, caption=f"Page {i}/{len(pages)}", width="stretch")
+
 # ------------------------------------------------------------------ map
 with tab_map:
     worst = {}

@@ -461,3 +461,75 @@ def test_a001_frequency_is_a_stated_interval():
     assert "not as an error" in fr["detail"] and "Reduce inspection interval" not in json.dumps(fr)
     stmt = next(e for e in fr["evidence"] if e.get("role") == "stated inspection interval")
     assert stmt["page"] == 2
+
+
+# =================================================================== Bridge Brief
+import brief as BR  # noqa: E402
+
+
+def _brief_text(sn):
+    pdf = BR.build_brief(sn, engineer="QA", generated="2026-12-05 12:00")
+    doc = fitz.open("pdf", pdf)
+    # expand typographic ligatures (the PDF font renders "fi" as one glyph)
+    return pdf, doc, [p.get_text().replace("ﬁ", "fi").replace("ﬂ", "fl") for p in doc]
+
+
+def test_brief_a001_content_and_labels():
+    pdf, doc, pages = _brief_text("A130010KBDOTNBI")
+    full = "\n".join(pages)
+    assert "Bridge Brief" in pages[0] and "Generated 2026-12-05 12:00" in pages[0]
+    assert all("does not make a safety determination or assign a bridge rating" in p for p in pages)
+    for lab in ("PUBLIC", "DERIVED", "SIMULATED"):
+        assert lab in pages[0]
+    assert "01 — State Highway Agency" in full and "September 2024" in full and "2024-09-01" not in full
+    assert "No matching work order found in the provided dataset." in full
+    assert "WO-B-002515" in full and "stale" not in full.lower()
+    assert "SATISFACTORY" in full and "POOR" in full and "SERIOUS" in full     # printed labels
+    ev = [p for p in pages if p.lstrip().startswith("Cited report page")]
+    assert ev, "cited report pages must follow the summary"
+    p1 = next(p for p in ev if "page 1 - SIMULATED" in p)
+    for it, v in (("58", "6"), ("59", "6"), ("60", "4"), ("61", "3"), ("62", "N")):
+        assert f"Highlighted: Item {it} = {v}" in p1
+    p2 = next(p for p in ev if "page 2 - SIMULATED" in p)
+    assert "Highlighted: [F001] recommendation" in p2 and "Highlighted: [F004] stated inspection interval" in p2
+
+
+def test_brief_public_report_vs_nbi_separate():
+    pdf, doc, pages = _brief_text("A130230FLMUNNBI")
+    full = "\n".join(pages)
+    assert "Report as printed" in full and "NBI 2025 record" in full
+    ev1 = next(p for p in pages if p.lstrip().startswith("Cited report page") and "page 1 - PUBLIC" in p)
+    for it, v in (("58", "5"), ("59", "5"), ("60", "6")):
+        assert f"Highlighted: Item {it} = {v}" in ev1
+    # Item 61 on p.2 has several ITEM 61 labels -> shown without a guessed highlight, with a reason
+    ev2 = next(p for p in pages if p.lstrip().startswith("Cited report page") and "page 2 - PUBLIC" in p)
+    assert "Not highlighted: Item 61" in ev2 and "label found" in ev2
+
+
+def test_brief_no_report_says_not_available():
+    pdf, doc, pages = _brief_text("B162503D1DOTNBI")
+    full = "\n".join(pages)
+    assert "Not available — no inspection report on file" in full
+    assert not any(p.lstrip().startswith("Cited report page") for p in pages)
+
+
+def test_brief_does_not_modify_source_pdfs():
+    files = ["A-13-001_0KB_Ashfield_special_2026-08-07.pdf", A023]
+    before = {f: hashlib.sha256(R.path_of(f).read_bytes()).hexdigest() for f in files}
+    BR.build_brief("A130010KBDOTNBI")
+    BR.build_brief("A130230FLMUNNBI")
+    assert before == {f: hashlib.sha256(R.path_of(f).read_bytes()).hexdigest() for f in files}
+
+
+def test_ui_brief_generate_preview_download(app):
+    _open_bridge(app, "A130010KBDOTNBI")
+    base = len(app.get("image"))
+    app.button(key="brief_gen").click().run()
+    assert not app.exception
+    st_brief = app.session_state["brief"]
+    assert st_brief["sn"] == "A130010KBDOTNBI"
+    n = len(fitz.open("pdf", st_brief["pdf"]))
+    assert len(app.get("image")) == base + n            # preview = every page of the same bytes
+    assert any("Preview of the same PDF" in c.value and f"{n} pages" in c.value for c in app.caption)
+    _open_bridge(app, "A130230FLMUNNBI")                 # switching bridge never shows a stale brief
+    assert any("The last brief was for" in i.value for i in app.info)
