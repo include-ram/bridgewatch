@@ -54,6 +54,13 @@ def resolve(bridge_id: str) -> str | None:
 
 
 # ------------------------------------------------------------------ tools
+def _item90(v):
+    """NBI Item 90 is MMYY (CSV drops the leading zero): month/year only, never a day."""
+    from checks import nbi_month_text
+    s = str(v or "").strip()
+    return {"raw": s, "mmyy": s.zfill(4), "month_year": nbi_month_text(s)} if s.isdigit() else None
+
+
 def find_bridges(town: str = None, query: str = None, region: str = None, poor_only: bool = False,
                  limit: int = 15) -> list[dict]:
     b = _bridges()
@@ -73,7 +80,8 @@ def find_bridges(town: str = None, query: str = None, region: str = None, poor_o
              "crosses": r.FEATURES_DESC_006A.strip(), "deck": r.DECK_COND_058,
              "super": r.SUPERSTRUCTURE_COND_059, "sub": r.SUBSTRUCTURE_COND_060,
              "condition": {"G": "Good", "F": "Fair", "P": "Poor"}.get(r.BRIDGE_CONDITION),
-             "adt": r.ADT_029, "label": LABEL["bridges"]} for r in b.head(limit).itertuples()]
+             "adt": r.ADT_029, "nbi_last_inspection_item90": _item90(r.DATE_OF_INSPECT_090),
+             "label": LABEL["bridges"]} for r in b.head(limit).itertuples()]
 
 
 def get_bridge_history(bridge_id: str) -> list[dict]:
@@ -85,6 +93,7 @@ def get_bridge_history(bridge_id: str) -> list[dict]:
     return [{"bridge_id": sn, "year": r.NBI_YEAR, "deck": r.DECK_COND_058,
              "super": r.SUPERSTRUCTURE_COND_059, "sub": r.SUBSTRUCTURE_COND_060,
              "channel": r.CHANNEL_COND_061, "culvert": r.CULVERT_COND_062,
+             "nbi_last_inspection_item90": _item90(r.DATE_OF_INSPECT_090),
              "source": "NBI inventory record - NOT an inspection report",
              "label": LABEL["history"]} for r in h.itertuples()]
 
@@ -136,6 +145,10 @@ def get_report_evidence(bridge_id: str = None, report: str = None, page: int = N
     for r in reps:
         ratings = R.read_ratings(r["file"]) if r["has_text"] else {}
         row = {k: r[k] for k in ("file", "label", "report_type", "date", "pages", "structure_number")}
+        # `label` stays the short key (PUBLIC / SIMULATED) the app, brief and evidence code use;
+        # `source_label` is the descriptive text the agent should repeat next to the claim.
+        row["source_label"] = ("PUBLIC report (real, published inspection report)" if r["label"] == "PUBLIC"
+                               else "SIMULATED report (synthetic; not a real inspection)")
         row["ratings"] = list(ratings.values())
         st41 = R.read_status(r["file"]) if r["has_text"] and r["label"] == "PUBLIC" else None
         if st41:

@@ -655,3 +655,34 @@ def test_chat_offline_error_without_model(app):
     app.button(key="bw_fab_btn").click().run()
     _send(app, "anything")
     assert any("no model is connected" in e.value for e in app.error)
+
+
+# =================================================================== live-test fixes (labels, bare pages, Item 90)
+import agent as AG  # noqa: E402
+
+S001 = "A-13-001_0KB_Ashfield_special_2026-08-07.pdf"
+
+
+def test_public_report_never_labelled_simulated():
+    cases = [(f"Per the SIMULATED public report ({A025}): deck 7.", f"Per the public report ({A025}): deck 7."),
+             (f"SIMULATED report ({A025}, routine): 7.", f"PUBLIC report ({A025}, routine): 7."),
+             (f"The PUBLIC report ({S001}) says scour.", f"The SIMULATED report ({S001}) says scour."),
+             (f"Unlike the SIMULATED report {S001}, the report {A025} is real.", None),     # other file untouched
+             (f"The SIMULATED report ({S001}) differs. The PUBLIC report ({A025}) says 7.", None)]
+    for text, want in cases:
+        assert AG._fix_report_labels(text)[0] == (want or text)
+    ev = T.get_report_evidence("A-13-025")["reports"][0]
+    assert ev["label"] == "PUBLIC" and ev["source_label"].startswith("PUBLIC report (real")
+
+
+def test_bare_page_citations_are_checked():
+    seen = set()
+    AG._ids(T.get_report_evidence("A-13-025"), seen)
+    out, dropped = AG._check_bare_pages(f"Report {A025}: Item 58 = 7 (p.1); Item 59 = 6 (p.9).", seen)
+    assert "(p.1)" in out and "(page unverified)" in out and dropped == [f"{A025.lower()} p.9"]
+
+
+def test_agent_tools_expose_item90_month_year():
+    fb = next(x for x in T.find_bridges(query="A13001") if x["bridge_id"] == "A130010KBDOTNBI")
+    assert fb["nbi_last_inspection_item90"] == {"raw": "924", "mmyy": "0924", "month_year": "September 2024"}
+    assert T.get_bridge_history("A-13-001")[-1]["nbi_last_inspection_item90"]["month_year"] == "September 2024"

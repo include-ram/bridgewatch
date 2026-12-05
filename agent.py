@@ -21,7 +21,8 @@ Answer ONLY from tool results. Call tools to get facts; never invent bridges, fi
 Cite finding ids like [F012] or work order ids like [WO-B-002041] for every claim.
 Say "no matching <element> work order found in this dataset" rather than "unaddressed" or "no work was done".
 A related work order (same bridge, different repair) is not a matching one; never present it as a response.
-Keep each claim's source label (SIMULATED report, SIMULATED work order, DERIVED NBI) next to the claim.
+Keep each claim's source label next to the claim, exactly as the tool gives it: PUBLIC report (real),
+SIMULATED report, SIMULATED work order, DERIVED NBI. Never call a PUBLIC report simulated.
 Use condition labels exactly as printed (e.g. 4 POOR, 3 SERIOUS); never label a number yourself.
 NBI Item 90 dates are month/year only (e.g. September 2024); never add a day.
 Never say a bridge is safe or unsafe and never assign a rating; you summarize evidence for a human.
@@ -64,6 +65,66 @@ def _ids(obj, acc, file=None):
         for x in obj:
             _ids(x, acc, file)
     return acc
+
+
+def _report_labels():
+    import report_index as R
+    return {r["file"].lower(): r["label"] for r in R.index()}
+
+
+def _fix_report_labels(answer: str):
+    """A report file's label comes from the report index, not the model: if the words just
+    before a file name say SIMULATED for a PUBLIC report (or vice versa), correct them."""
+    fixes = []
+    labels = _report_labels()
+    # every report-file mention, in order: (start, end, file, label)
+    spans = sorted((m.start(), m.end(), f, lab) for f, lab in labels.items()
+                   for m in re.finditer(re.escape(f), answer, re.I))
+    edits = []
+    for k, (i, _end, f, lab) in enumerate(spans):
+        wrong = "SIMULATED" if lab == "PUBLIC" else "PUBLIC"
+        # the clause introducing THIS file: after the previous file mention, the previous
+        # sentence break / line, and at most 90 chars back
+        bounds = [0, i - 90] + [spans[k - 1][1]] * (k > 0)
+        bounds += [p + len(b) for b in (". ", "; ", "\n") if (p := answer.rfind(b, 0, i)) >= 0]
+        lo = max(bounds)
+        m = None
+        for m in re.finditer(wrong, answer[lo:i], re.I):
+            pass
+        if m is None:
+            continue
+        a, b = lo + m.start(), lo + m.end()
+        if lab in answer[b:i].upper():          # "SIMULATED public report" -> "public report"
+            edits.append((a, b + (answer[b:b + 1] == " "), ""))
+        else:                                   # "SIMULATED report" -> "PUBLIC report"
+            edits.append((a, b, lab))
+        fixes.append(f"{f}: {wrong} -> {lab}")
+    for a, b, rep in sorted(edits, reverse=True):
+        answer = answer[:a] + rep + answer[b:]
+    return answer, fixes
+
+
+BARE_PAGE_RE = re.compile(r"\(p\.\s*(\d+)\)")
+
+
+def _check_bare_pages(answer: str, seen: set):
+    """'(p.1)' without a file name next to it: attach it to the nearest preceding report file
+    name and require that (file, page) was returned by a tool; otherwise mark it unverified."""
+    files = list(_report_labels())
+    dropped = []
+    out, last = [], 0
+    for m in BARE_PAGE_RE.finditer(answer):
+        before = answer[:m.start()].lower()
+        pos = {f: before.rfind(f) for f in files}
+        f = max(pos, key=pos.get) if pos and max(pos.values()) >= 0 else None
+        if f is None:
+            continue
+        if (f, int(m.group(1))) not in seen:
+            out.append(answer[last:m.start()] + "(page unverified)")
+            last = m.end()
+            dropped.append(f"{f} p.{m.group(1)}")
+    out.append(answer[last:])
+    return "".join(out), dropped
 
 
 def ask(question: str, on_step=None) -> dict:
@@ -130,6 +191,9 @@ def ask(question: str, on_step=None) -> dict:
     dropped = [c for c in cited if c not in seen]
     for c in dropped:
         answer = answer.replace(f"[{c}]", "[unverified id removed]")
+    answer, label_fixes = _fix_report_labels(answer)
+    answer, bare_dropped = _check_bare_pages(answer, seen)
+    dropped += bare_dropped
     # Report citations must match a (file, page) a tool actually returned.
     page_cites = []
     for m in CITE_RE.finditer(answer):
@@ -140,7 +204,7 @@ def ask(question: str, on_step=None) -> dict:
             dropped.append(m.group(0))
             answer = answer.replace(m.group(0), "[unverified report citation removed]")
     return {"answer": answer, "steps": steps, "cited": [c for c in cited if c in seen],
-            "page_cites": page_cites, "dropped": dropped}
+            "page_cites": page_cites, "dropped": dropped, "label_fixes": label_fixes}
 
 
 if __name__ == "__main__":
