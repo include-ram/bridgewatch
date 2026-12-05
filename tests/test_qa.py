@@ -563,3 +563,95 @@ def test_review_save_reports_failure_if_not_persisted(monkeypatch):
     monkeypatch.setattr(RS, "get_review", lambda sn: {})       # simulate a write that didn't stick
     with pytest.raises(IOError):
         RS.save_review_field("A130010KBDOTNBI", "A-13-001 0KB", "notes", "x", "QA")
+
+
+# =================================================================== floating chat
+A001_SN = "A130010KBDOTNBI"
+
+
+@pytest.fixture
+def fake_ask(monkeypatch):
+    """Stand-in for ai.ask (no local model installed): records the question, returns a cited answer."""
+    import ai
+    seen = []
+
+    def _ask(q, on_step=None):
+        seen.append(q)
+        return {"answer": "The simulated report marks scour Critical / Immediate [F001] "
+                          "(A-13-001_0KB_Ashfield_special_2026-08-07.pdf p.2).",
+                "steps": [], "cited": ["F001"], "dropped": [],
+                "page_cites": ["A-13-001_0KB_Ashfield_special_2026-08-07.pdf p.2"]}
+    monkeypatch.setattr(ai, "ask", _ask)
+    monkeypatch.setattr(llm, "available", lambda force=False: True)
+    return seen
+
+
+def _send(app, text):
+    app.text_input(key="bw_chat_q").set_value(text)
+    next(b for b in app.button if b.label == "Send").click().run()
+    assert not app.exception
+
+
+def test_chat_launcher_opens_and_keeps_state_across_reruns(app, fake_ask):
+    assert app.button(key="bw_fab_btn").label == "🌉 Ask BridgeWatch"
+    app.button(key="bw_fab_btn").click().run()
+    assert app.session_state["bw_chat_open"] is True
+    _send(app, "Any open work orders?")
+    assert len(app.session_state["bw_chat_history"]) == 2          # user + assistant
+    app.session_state["main_tab"] = "Map"                           # tab change -> rerun
+    app.run()
+    assert app.session_state["bw_chat_open"] is True and len(app.session_state["bw_chat_history"]) == 2
+    app.button(key="bw_chat_close").click().run()                   # minimize
+    assert app.session_state["bw_chat_open"] is False
+    assert any(b.key == "bw_fab_btn" for b in app.button)
+    app.button(key="bw_fab_btn").click().run()                      # history survives minimize/reopen
+    assert len(app.session_state["bw_chat_history"]) == 2
+
+
+def test_chat_bridge_context_only_on_bridge_detail(app, fake_ask):
+    app.session_state["main_tab"] = "Bridge detail"
+    app.run()
+    _open_bridge(app, A001_SN)
+    app.button(key="bw_fab_btn").click().run()
+    assert any("Context: bridge A-13-001 0KB" in c.label for c in app.checkbox)
+    _send(app, "What does the latest report say?")
+    assert "[Context: the user is viewing bridge A-13-001 0KB" in fake_ask[-1]
+    app.session_state["main_tab"] = "Map"
+    app.run()
+    assert not any("Context: bridge" in c.label for c in app.checkbox)
+    _send(app, "Which crews can do joint work?")
+    assert "[Context:" not in fake_ask[-1]
+
+
+def test_chat_citations_labels_and_open_evidence(app, fake_ask):
+    app.button(key="bw_fab_btn").click().run()
+    _send(app, "Scour at A-13-001?")
+    infos = " ".join(i.value for i in app.info)
+    assert "[F001] A-13-001 Ashfield" in infos and "🟧 SIMULATED report" in infos
+    assert any("A-13-001_0KB_Ashfield_special_2026-08-07.pdf" in c.value and "🟧 SIMULATED" in c.value
+               for c in app.caption)
+    ev_btn = next(b for b in app.button if b.key and b.key.endswith("_ev_F001"))
+    ev_btn.click().run()
+    assert not app.exception
+    sel = app.session_state["ev_sel"]
+    assert app.session_state["bridge_sel"] == A001_SN and app.session_state["main_tab"] == "Bridge detail"
+    assert sel["file"] == "A-13-001_0KB_Ashfield_special_2026-08-07.pdf" and sel["page"] == 1
+    assert any("Highlighted" in s.value for s in app.success)       # existing evidence preview reused
+
+
+def test_chat_shows_helpful_error(app, monkeypatch):
+    import ai
+    monkeypatch.setattr(llm, "available", lambda force=False: True)
+
+    def boom(q, on_step=None):
+        raise TimeoutError("model timed out")
+    monkeypatch.setattr(ai, "ask", boom)
+    app.button(key="bw_fab_btn").click().run()
+    _send(app, "anything")
+    assert any("couldn't be answered" in e.value and "model timed out" in e.value for e in app.error)
+
+
+def test_chat_offline_error_without_model(app):
+    app.button(key="bw_fab_btn").click().run()
+    _send(app, "anything")
+    assert any("no model is connected" in e.value for e in app.error)

@@ -19,6 +19,30 @@ from config import AS_OF, DATA, OUT, REPORT_DIRS
 
 st.set_page_config(page_title="BridgeWatch", page_icon="🌉", layout="wide")
 
+# Floating BridgeWatch chat: pins the keyed launcher/panel containers to the bottom-right.
+# Injected here (top of script) so it is present on the very first render.
+_dark = (getattr(st.context.theme, "type", None) or "dark") != "light"
+_PANEL = ("#1e1f24", "#e6e6e6", "#3a3d44") if _dark else ("#ffffff", "#1f2328", "#d0d7de")
+st.markdown("""<style>
+.st-key-bw_fab {position: fixed; right: 22px; bottom: 22px; z-index: 999990; width: auto !important;}
+.st-key-bw_fab button {border-radius: 999px; padding: 0.45rem 0.95rem; box-shadow: 0 3px 12px rgba(0,0,0,.25);
+  background: #1f3b5a; color: #fff; border: 0;}
+.st-key-bw_chat {position: fixed; right: 16px; bottom: 16px; z-index: 999991;
+  width: min(410px, calc(100vw - 32px)) !important; max-height: min(78vh, 680px); overflow-y: auto;
+  background: PANEL_BG; color: PANEL_FG; border: 1px solid PANEL_BORDER; border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.28); padding: 10px 12px 12px 12px;}
+.st-key-bw_chat_conv {max-height: 300px; overflow-y: auto;}
+/* keep page content (PDF previews, tables, map) out from under the launcher / panel */
+.block-container {padding-bottom: 96px;}
+@media (min-width: 900px) { body:has(.st-key-bw_chat) .block-container {padding-right: 440px;} }
+@media (max-width: 640px) {
+  .st-key-bw_chat {left: 8px; right: 8px; bottom: 8px; width: auto !important; max-height: 72vh;}
+  .st-key-bw_fab {right: 12px; bottom: 12px;}
+  .st-key-bw_chat_conv {max-height: 26vh;}
+}
+</style>""".replace("PANEL_BG", _PANEL[0]).replace("PANEL_FG", _PANEL[1]).replace("PANEL_BORDER", _PANEL[2]),
+            unsafe_allow_html=True)
+
 AUDIT = OUT / "audit_log.csv"
 DECISIONS = OUT / "decisions.json"
 TIER_LABEL = {1: "🔴 Act now", 2: "🟠 Overdue / review", 3: "🟡 Reconcile", 4: "⚪ Info"}
@@ -72,6 +96,59 @@ def record(fid, decision, who, note, finding):
                      "title": finding["title"], "decision": decision, "engineer": who, "note": note,
                      "evidence": " | ".join(e.get("note") or f"{e['file']} p.{e['page']}" for e in finding["evidence"]),
                      "ai_model": llm.MODEL if llm.available() else "none (rules only)"})
+
+
+def _open_evidence(sel, bridge_sn):
+    """Open a citation in the existing Bridge detail evidence preview."""
+    st.session_state["bridge_sel"] = bridge_sn
+    st.session_state["ev_sn"] = bridge_sn
+    st.session_state["ev_sel"] = sel
+    st.session_state["main_tab"] = "Bridge detail"
+
+
+def render_cited(res, key_prefix, with_links=False):
+    """Citation cards for an agent answer. Shared by the Ask tab (with_links=False, unchanged
+    output) and the floating chat (with_links=True adds 'Open evidence' buttons)."""
+    import re as _re
+
+    import report_index as _RI
+    byid = {f["id"]: f for f in findings}
+    for cid in res["cited"]:
+        if cid in byid:
+            f = byid[cid]
+            ev = next((e for e in f["evidence"] if "file" in e), {})
+            st.info(f"**[{cid}] {f['bdept']} {f['town']}** — {f['title']}  \n"
+                    f"📄 `{ev.get('file')}` p.{ev.get('page')} · 🟧 SIMULATED report")
+            if with_links and ev:
+                m = _re.search(r"“(.+?)”", f["detail"])
+                q = m.group(1) if m and (ev.get("role") or "").startswith("finding") else ""
+                st.button("📄 Open evidence", key=f"{key_prefix}_ev_{cid}", on_click=_open_evidence,
+                          args=({"kind": "quote" if q else "page", "file": ev["file"], "page": ev["page"],
+                                 "label": (ev.get("label") or "SIMULATED report").split()[0], "quote": q},
+                                f["structure_number"]))
+        elif with_links and cid.startswith("WO-"):
+            st.caption(f"[{cid}] 🟧 SIMULATED work order (synthetic record)")
+        elif with_links and cid.startswith("P:"):
+            _, file, page, _idx = cid.split(":")
+            row = next((r for r in _RI.index() if r["file"] == file), {})
+            st.info(f"**[{cid}]** 📄 `{file}` p.{page} · 🟦 PUBLIC report")
+            if row.get("structure_number"):
+                st.button("📄 Open evidence", key=f"{key_prefix}_ev_{cid}", on_click=_open_evidence,
+                          args=({"kind": "page", "file": file, "page": int(page), "label": "PUBLIC"},
+                                row["structure_number"]))
+    if with_links:
+        for i, pc in enumerate(dict.fromkeys(res.get("page_cites", []))):
+            file, page = pc.rsplit(" p.", 1)
+            row = next((r for r in _RI.index() if r["file"].lower() == file.lower()), None)
+            if not row:
+                continue
+            chip = "🟦 PUBLIC" if row["label"] == "PUBLIC" else "🟧 SIMULATED"
+            c1, c2 = st.columns([3, 2])
+            c1.caption(f"📄 `{row['file']}` p.{page} · {chip} report")
+            if row.get("structure_number"):
+                c2.button("Open page", key=f"{key_prefix}_pc{i}", on_click=_open_evidence,
+                          args=({"kind": "page", "file": row["file"], "page": int(page), "label": row["label"]},
+                                row["structure_number"]))
 
 
 def find_pdf(name):
@@ -153,7 +230,7 @@ c5.metric("Decisions logged", len(decisions))
 
 tab_q, tab_bridge, tab_ask, tab_map, tab_scan, tab_audit, tab_data = st.tabs(
     ["Action queue", "Bridge detail", "Ask BridgeWatch", "Map", "Scanned reports (AI vision)",
-     "Audit log", "Dataset"])
+     "Audit log", "Dataset"], key="main_tab", on_change="rerun")
 
 # ------------------------------------------------------------------ dataset browser
 with tab_data:
@@ -337,7 +414,8 @@ with tab_bridge:
                    bridges.STRUCTURE_NUMBER_008.str[0] + "-" + bridges.STRUCTURE_NUMBER_008.str[1:3] + "-"
                    + bridges.STRUCTURE_NUMBER_008.str[3:6] + " " + bridges.STRUCTURE_NUMBER_008.str[6:9]
                    + " · " + bridges.TOWN + " · " + bridges.FACILITY_CARRIED_007.str.strip()))
-    sn = st.selectbox("Bridge (flagged bridges first)", allb, format_func=lambda s: lab.get(s, s))
+    sn = st.selectbox("Bridge (flagged bridges first)", allb, format_func=lambda s: lab.get(s, s),
+                      key="bridge_sel")
     if st.session_state.get("ev_sn") != sn:          # new bridge: clear the evidence panel
         st.session_state["ev_sn"], st.session_state["ev_sel"] = sn, None
     b = bridges[bridges.STRUCTURE_NUMBER_008 == sn].iloc[0]
@@ -564,13 +642,7 @@ with tab_ask:
         st.markdown(res["answer"])
         if res["dropped"]:
             st.warning(f"Removed {len(res['dropped'])} id(s) the tools never returned: {res['dropped']}")
-        byid = {f["id"]: f for f in findings}
-        for cid in res["cited"]:
-            if cid in byid:
-                f = byid[cid]
-                ev = next((e for e in f["evidence"] if "file" in e), {})
-                st.info(f"**[{cid}] {f['bdept']} {f['town']}** — {f['title']}  \n"
-                        f"📄 `{ev.get('file')}` p.{ev.get('page')} · 🟧 SIMULATED report")
+        render_cited(res, key_prefix="ask")
     elif q:
         st.warning("Offline mode: the agent needs a model. The queue and bridge pages still work.")
 
@@ -582,6 +654,98 @@ with tab_audit:
         st.download_button("Export audit log (CSV)", AUDIT.read_bytes(), file_name="bridgewatch_audit_log.csv")
     else:
         st.caption("No decisions yet. Every approve/reject is recorded here with evidence and the AI model used.")
+
+# ------------------------------------------------------------------ floating BridgeWatch chat
+# Real Streamlit widgets (button, form, text input) inside keyed containers; CSS only pins the
+# containers to the bottom-right corner. Questions go through the same ai.ask() agent, tools,
+# model config, citation checks and labels as the Ask BridgeWatch tab.
+# (launcher/panel CSS is injected at the top of the script so it applies on the first render)
+
+CHAT_KEY, OPEN_KEY = "bw_chat_history", "bw_chat_open"
+st.session_state.setdefault(CHAT_KEY, [])
+st.session_state.setdefault(OPEN_KEY, False)
+
+
+def _toggle_chat():
+    st.session_state[OPEN_KEY] = not st.session_state[OPEN_KEY]
+
+
+def _chat_context():
+    """Bridge context only on Bridge detail (active tab is tracked by st.tabs key)."""
+    if st.session_state.get("main_tab") != "Bridge detail":
+        return None
+    sn_ctx = st.session_state.get("bridge_sel")
+    if not sn_ctx:
+        return None
+    return {"sn": sn_ctx, "ref": f"{sn_ctx[0]}-{sn_ctx[1:3]}-{sn_ctx[3:6]} {sn_ctx[6:9]}"}
+
+
+def _ask_chat():
+    q = (st.session_state.get("bw_chat_q") or "").strip()
+    if not q:
+        return
+    ctx = _chat_context() if st.session_state.get("bw_chat_use_ctx", True) else None
+    hist = st.session_state[CHAT_KEY]
+    hist.append({"role": "user", "text": q, "context": ctx["ref"] if ctx else None})
+    st.session_state["bw_chat_pending"] = {"q": q, "ctx": ctx}
+
+
+if not st.session_state[OPEN_KEY]:
+    with st.container(key="bw_fab"):
+        st.button("🌉 Ask BridgeWatch", key="bw_fab_btn", on_click=_toggle_chat,
+                  help="Open the BridgeWatch assistant (same agent as the Ask BridgeWatch tab)")
+else:
+    with st.container(key="bw_chat"):
+        with st.container(horizontal=True, vertical_alignment="center", key="bw_chat_head"):
+            st.markdown("**🌉 BridgeWatch**", width="stretch")
+            if st.button("🗑", key="bw_chat_clear", help="Clear this conversation"):
+                st.session_state[CHAT_KEY] = []
+            st.button("✕ Minimize", key="bw_chat_close", on_click=_toggle_chat, help="Minimize the chat")
+        ctx = _chat_context()
+        if ctx:
+            st.checkbox(f"Context: bridge {ctx['ref']} (Bridge detail)", value=True, key="bw_chat_use_ctx")
+        else:
+            st.caption("No bridge context (open Bridge detail to ask about the selected bridge).")
+        if not llm.available():
+            st.caption(f"⚠️ {llm.status()} — answers need a model; the rest of the app works offline.")
+
+        pending = st.session_state.pop("bw_chat_pending", None)
+        if pending:
+            q = pending["q"]
+            if pending["ctx"]:
+                q = (f"[Context: the user is viewing bridge {pending['ctx']['ref']} (structure "
+                     f"{pending['ctx']['sn']}) on the Bridge detail page. Use it when the question says "
+                     f"'this bridge' or names no bridge.]\n{q}")
+            with st.spinner("BridgeWatch is checking the data…"):
+                try:
+                    if not llm.available():
+                        raise RuntimeError("no model is connected (offline mode)")
+                    res = ai.ask(q)
+                    st.session_state[CHAT_KEY].append({"role": "assistant", "res": res})
+                except Exception as e:  # noqa: BLE001
+                    st.session_state[CHAT_KEY].append({
+                        "role": "error",
+                        "text": f"Sorry — that question couldn't be answered: {e}. "
+                                "Try again, rephrase, or use the Ask BridgeWatch tab. No data was changed."})
+
+        conv = st.container(border=True, key="bw_chat_conv")        # height capped by CSS (scrolls)
+        with conv:
+            if not st.session_state[CHAT_KEY]:
+                st.caption("Ask about findings, work orders, ratings or crews. Answers cite report pages and "
+                           "label sources 🟦 PUBLIC · 🟩 DERIVED · 🟧 SIMULATED.")
+            for n, m in enumerate(st.session_state[CHAT_KEY]):
+                if m["role"] == "user":
+                    st.markdown(f"**You:** {m['text']}" + (f"  \n_context: {m['context']}_" if m.get("context") else ""))
+                elif m["role"] == "error":
+                    st.error(m["text"])
+                else:
+                    res = m["res"]
+                    st.markdown(res["answer"])
+                    render_cited(res, key_prefix=f"bwc{n}", with_links=True)
+        with st.form("bw_chat_form", clear_on_submit=True, border=False):
+            st.text_input("Question", key="bw_chat_q", placeholder="e.g. Any open work orders here?",
+                          label_visibility="collapsed")
+            st.form_submit_button("Send", on_click=_ask_chat, use_container_width=True)
 
 st.divider()
 st.caption("Draft for human review. Not an engineering determination. · Hackathon exercise on public and "
