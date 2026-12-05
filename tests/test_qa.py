@@ -274,10 +274,12 @@ def test_ui_bridge_profile_shows_both_sources(app):
     assert not app.exception
     caps = " ".join(c.value for c in app.caption)
     assert "not taken from an inspection report" in caps
-    df = [d.value for d in app.dataframe if "value as printed" in d.value.columns][0]
-    got = {r["item"]: (r["value as printed"], int(r["page"]), r["label"]) for _, r in df.iterrows()
-           if r["item"] in ("58", "59", "60") and r["report"] == A023}
-    assert got == {"58": ("5", 1, "🟦 PUBLIC"), "59": ("5", 1, "🟦 PUBLIC"), "60": ("6", 1, "🟦 PUBLIC")}
+    rep = {k: app.button(key=f"evr_{A023}_{k}").label for k in ("58", "59", "60")}
+    assert rep == {"58": "5 · 📄 p.1", "59": "5 · 📄 p.1", "60": "6 · 📄 p.1"}
+    nbi = {k: app.button(key=f"evn_{A023}_{k}").label for k in ("58", "59", "60")}
+    assert nbi == {"58": "6 · 🗂 NBI", "59": "6 · 🗂 NBI", "60": "7 · 🗂 NBI"}
+    md = " ".join(m.value for m in app.markdown)
+    assert f"`{A023}` · 🟦 PUBLIC" in md
     metrics = {m.label: m.value for m in app.metric}
     assert (metrics["Deck"], metrics["Superstructure"], metrics["Substructure"]) == ("6", "6", "7")
 
@@ -298,3 +300,85 @@ def test_ui_draft_edit_review_export(app, out_dir):
 def _first_t1_unaddressed():
     f = json.loads((config.OUT / "findings.json").read_text(encoding="utf-8"))
     return next(x["id"] for x in f if x["kind"] == "UNADDRESSED" and x["tier"] == 1)
+
+
+# =================================================================== evidence preview
+import hashlib  # noqa: E402
+
+import fitz  # noqa: E402
+
+import evidence as EV  # noqa: E402
+
+EXAMPLES = {A023: {"58": "5", "59": "5", "60": "6"}, A025: {"58": "7", "59": "6", "60": "7"}}
+
+
+@pytest.mark.parametrize("file", [A023, A025])
+def test_evidence_highlights_the_rating_cells_not_other_digits(file):
+    pg = fitz.open(R.path_of(file))[0]
+    words = pg.get_text("words")
+    for item, val in EXAMPLES[file].items():
+        loc = EV.locate_rating(file, item, 1, val)
+        assert loc["ok"], loc
+        rect = fitz.Rect(loc["rect"])
+        assert pg.get_textbox(rect).strip() == val                       # box re-reads as the value
+        label = fitz.Rect(loc["label_rect"])
+        assert label.x0 < rect.x0 < label.x0 + 190 and abs(rect.y0 - label.y0) <= 10   # same row, same column
+        others = [w for w in words if w[4] == val and not fitz.Rect(w[:4]).intersects(rect)]
+        assert others, "the digit should also occur elsewhere on the page (proves we didn't search for it)"
+
+
+def test_evidence_never_guesses():
+    assert EV.locate_rating(A023, "58", 1, "6")["rect"] is None          # NBI value vs report cell
+    assert EV.locate_rating(A023, "58", 2, "5")["rect"] is None          # wrong page
+    scan = "A-13-014_0FN_Ashfield_routine_2023-07-25_SCANNED.pdf"
+    r = EV.locate_rating(scan, "58", 1, "6")
+    assert r["rect"] is None and "no text layer" in r["reason"]
+    assert EV.locate_rating("missing.pdf", "58", 1, "6")["rect"] is None
+    assert EV.locate_quote(A025, 3, "This sentence is not in the report.")["rects"] == []
+
+
+def test_render_does_not_modify_pdf():
+    before = {f: hashlib.sha256(R.path_of(f).read_bytes()).hexdigest() for f in EXAMPLES}
+    for f, vals in EXAMPLES.items():
+        png = EV.render(f, 1, [EV.locate_rating(f, i, 1, v)["rect"] for i, v in vals.items()])
+        assert png[:8] == b"\x89PNG\r\n\x1a\n"
+    after = {f: hashlib.sha256(R.path_of(f).read_bytes()).hexdigest() for f in EXAMPLES}
+    assert before == after
+
+
+def _open_bridge(app, sn):
+    [s for s in app.selectbox if s.label.startswith("Bridge (")][0].set_value(sn).run()
+    assert not app.exception
+
+
+def test_ui_click_report_citation_opens_page_with_highlight(app):
+    _open_bridge(app, "A130230FLMUNNBI")
+    base = len(app.get("image"))
+    app.button(key=f"evr_{A023}_59").click().run()
+    assert not app.exception
+    md = " ".join(m.value for m in app.markdown)
+    assert A023 in md and "Page **1**" in md and "🟦 PUBLIC" in md and "Item 59 = **5**" in md
+    assert any("Highlighted" in s.value for s in app.success)
+    assert len(app.get("image")) == base + 1, "exactly one evidence page image should appear"
+
+
+def test_ui_click_nbi_shows_record_not_pdf(app):
+    _open_bridge(app, "A130230FLMUNNBI")
+    base = len(app.get("image"))
+    app.button(key=f"evn_{A023}_58").click().run()
+    assert not app.exception
+    assert any("not** an inspection report" in w.value for w in app.warning)
+    assert not any(s.value.startswith("Highlighted") for s in app.success)
+    assert len(app.get("image")) == base, "NBI evidence must not render a PDF page"
+    tables = [d.value for d in app.dataframe if list(d.value.columns) == ["field", "value"]]
+    row = dict(zip(tables[0]["field"], tables[0]["value"]))
+    assert (row["DECK_COND_058"], row["SUPERSTRUCTURE_COND_059"], row["SUBSTRUCTURE_COND_060"]) == ("6", "6", "7")
+
+
+def test_ui_page_only_citation_shows_page_without_guessed_highlight(app):
+    _open_bridge(app, "B160614RMDOTNBI")
+    key = next(b.key for b in app.button if b.key and b.key.startswith("evf_"))
+    app.button(key=key).click().run()
+    assert not app.exception
+    assert any("without a highlight" in w.value for w in app.warning)
+    assert not any(s.value.startswith("Highlighted") for s in app.success)

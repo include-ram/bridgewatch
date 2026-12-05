@@ -279,9 +279,64 @@ with tab_q:
                         st.image(img, width="stretch")
 
 # ------------------------------------------------------------------ bridge detail
+LABEL_CHIP = {"PUBLIC": "🟦 PUBLIC", "SIMULATED": "🟧 SIMULATED", "DERIVED": "🟩 DERIVED"}
+NBI_COL = {"58": "DECK_COND_058", "59": "SUPERSTRUCTURE_COND_059", "60": "SUBSTRUCTURE_COND_060",
+           "61": "CHANNEL_COND_061", "62": "CULVERT_COND_062"}
+
+
+def show_evidence(sel):
+    """Right-hand evidence panel. PDF citations open the cited page with a verified
+    highlight; NBI citations show the database record and are never shown as a PDF."""
+    import evidence as E
+    if sel is None:
+        st.info("Click a 📄 report citation or 🗂 NBI value on the left to preview its evidence here.")
+        return
+    if sel["kind"] == "nbi":
+        st.markdown(f"#### 🗂 NBI record · {LABEL_CHIP['DERIVED']}")
+        st.warning("Derived NBI inventory record (database row). This is **not** an inspection report "
+                   "and has no PDF page.")
+        rec = E.nbi_record(sel["sn"])
+        if sel.get("item"):
+            st.markdown(f"Item {sel['item']}: **{sel.get('value')}** — field `{NBI_COL[sel['item']]}` "
+                        f"in `DERIVED_bridges.csv` (NBI 2025)")
+        if rec["table_row"]:
+            st.dataframe(pd.DataFrame(rec["table_row"]["fields"].items(), columns=["field", "value"]),
+                         hide_index=True, width="stretch")
+        if rec["history_row"]:
+            st.caption(f"`DERIVED_rating_history.csv`, NBI_YEAR {rec['history_row']['NBI_YEAR']}, joined on "
+                       "CURRENT_STRUCTURE_NUMBER_008:")
+            st.dataframe(pd.DataFrame(rec["history_row"]["fields"].items(), columns=["field", "value"]),
+                         hide_index=True, width="stretch")
+        return
+    st.markdown(f"#### 📄 `{sel['file']}`")
+    st.markdown(f"Page **{sel['page']}** · {LABEL_CHIP[sel['label']]}"
+                + (f" · Item {sel['item']} = **{sel['value']}** as printed" if sel["kind"] == "rating" else ""))
+    if sel["kind"] == "rating":
+        loc = E.locate_rating(sel["file"], sel["item"], sel["page"], sel["value"])
+        rects = [loc["rect"]] if loc["ok"] else []
+    elif sel.get("quote"):
+        loc = E.locate_quote(sel["file"], sel["page"], sel["quote"])
+        rects = loc["rects"] if loc["ok"] else []
+        st.markdown(f"> “{sel['quote']}”")
+    else:
+        loc = {"ok": False, "reason": "this citation points to a page, not to a specific value or quote"}
+        rects = []
+    if loc["ok"]:
+        st.success(f"Highlighted: {loc['method']}. Text inside the box re-read and matches the citation.")
+    else:
+        st.warning(f"Showing page {sel['page']} without a highlight — {loc.get('reason')}.")
+    try:
+        st.image(E.render(sel["file"], sel["page"], rects), width="stretch")
+    except Exception as e:  # noqa: BLE001
+        st.error(f"Could not render page {sel['page']}: {e}")
+    st.caption("Rendered in memory from the original PDF; the file is not modified. "
+               "Draft for human review. Not an engineering determination.")
+
+
 with tab_bridge:
     import sqlite3
 
+    import report_index as RI
     import tools as T
     flagged = sorted({f["structure_number"] for f in findings},
                      key=lambda s: min(f["tier"] for f in findings if f["structure_number"] == s))
@@ -291,65 +346,93 @@ with tab_bridge:
                    + bridges.STRUCTURE_NUMBER_008.str[3:6] + " " + bridges.STRUCTURE_NUMBER_008.str[6:9]
                    + " · " + bridges.TOWN + " · " + bridges.FACILITY_CARRIED_007.str.strip()))
     sn = st.selectbox("Bridge (flagged bridges first)", allb, format_func=lambda s: lab.get(s, s))
+    if st.session_state.get("ev_sn") != sn:          # new bridge: clear the evidence panel
+        st.session_state["ev_sn"], st.session_state["ev_sel"] = sn, None
     b = bridges[bridges.STRUCTURE_NUMBER_008 == sn].iloc[0]
     st.subheader(lab[sn])
-    st.caption(f"Crosses {b.FEATURES_DESC_006A.strip()} · built {b.YEAR_BUILT_027} · ADT {b.ADT_029} · "
-               f"detour {b.DETOUR_KILOS_019} km · owner code {b.OWNER_022} · 🟩 DERIVED (NBI 2025)")
-    m1, m2, m3, m4, m5 = st.columns(5)
-    for col, (lbl, c) in zip((m1, m2, m3, m4, m5), [("Deck", "DECK_COND_058"), ("Superstructure", "SUPERSTRUCTURE_COND_059"),
-                                                   ("Substructure", "SUBSTRUCTURE_COND_060"), ("Channel", "CHANNEL_COND_061"),
-                                                   ("Culvert", "CULVERT_COND_062")]):
-        col.metric(lbl, b[c])
-    st.caption("↑ NBI 2025 inventory values (🟩 DERIVED) — not taken from an inspection report.")
-    ev = T.get_report_evidence(sn)
-    if ev["status"] == "found":
-        st.markdown("**Ratings as printed in the inspection report(s)** — separate source from NBI")
-        rows = []
-        for r in ev["reports"]:
-            tag = "🟦 PUBLIC" if r["label"] == "PUBLIC" else "🟧 SIMULATED"
-            for g in r["ratings"]:
-                rows.append({"report": r["file"], "label": tag, "date": r["date"], "item": g["item"],
-                             "component": g["component"], "value as printed": g["value"], "page": g["page"],
-                             "evidence": g["evidence"]})
+    left, right = st.columns([3, 2], gap="large")
+    with left:
+        st.caption(f"Crosses {b.FEATURES_DESC_006A.strip()} · built {b.YEAR_BUILT_027} · ADT {b.ADT_029} · "
+                   f"detour {b.DETOUR_KILOS_019} km · owner code {b.OWNER_022} · 🟩 DERIVED (NBI 2025)")
+        m1, m2, m3, m4, m5 = st.columns(5)
+        for col, (lbl, c) in zip((m1, m2, m3, m4, m5), [("Deck", "DECK_COND_058"), ("Superstructure", "SUPERSTRUCTURE_COND_059"),
+                                                       ("Substructure", "SUBSTRUCTURE_COND_060"), ("Channel", "CHANNEL_COND_061"),
+                                                       ("Culvert", "CULVERT_COND_062")]):
+            col.metric(lbl, b[c])
+        st.caption("↑ NBI 2025 inventory values (🟩 DERIVED) — not taken from an inspection report.")
+
+        # ---- reconciliation: report (as printed) vs NBI, side by side, each clickable
+        ev = T.get_report_evidence(sn)
+        st.markdown("**Reconciliation — report as printed vs NBI 2025** (two separate sources; "
+                    "differences are shown, not explained)")
+        if ev["status"] != "found":
+            st.caption("No inspection report on file for this bridge; only the NBI record is available.")
+        for r in ev.get("reports", []):
+            st.markdown(f"`{r['file']}` · {LABEL_CHIP[r['label']]} · {r['date'] or 'date ?'}")
             if not r["ratings"]:
-                rows.append({"report": r["file"], "label": tag, "date": r["date"],
-                             "evidence": r.get("ratings_status", "")})
-        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
-    else:
-        st.caption("No inspection report on file for this bridge; only NBI values are available.")
-    hist = pd.DataFrame(T.get_bridge_history(sn))
-    if not hist.empty:
-        h = hist.set_index(hist.year.astype(int))[["deck", "super", "sub", "channel", "culvert"]]
-        h = h.apply(pd.to_numeric, errors="coerce").dropna(axis=1, how="all")
-        st.markdown("**Condition rating history** (0–9, 4 = poor) · 🟩 DERIVED")
-        st.line_chart(h, height=220)
-    fl = [f for f in findings if f["structure_number"] == sn]
-    st.markdown(f"**Flags from inspection reports ({len(fl)})** · 🟧 SIMULATED reports")
-    for f in fl:
-        ev = next((e for e in f["evidence"] if "file" in e), {})
-        st.markdown(f"- {TIER_LABEL[f['tier']]} [{f['id']}] {f['title']} — 📄 `{ev.get('file')}` p.{ev.get('page')}")
-    dbp = OUT / "bridgewatch.sqlite"
-    if dbp.exists():
-        con = sqlite3.connect(dbp)
-        rc = pd.read_sql("SELECT report, item, recorded, implied, reasoning, quote FROM rating_checks", con)
-        rc = rc[rc.report.str.startswith(lab[sn][:8])]
-        if not rc.empty:
-            st.markdown("**Report words vs report rating** (AI cross-check; flags only, never changes a rating)")
-            rc["gap"] = (rc.implied - pd.to_numeric(rc.recorded, errors="coerce")).abs()
-            st.dataframe(rc, hide_index=True, width="stretch")
-        key6 = sn[:6]
-        pf = pd.read_sql("SELECT report, page, data, quote_score FROM llm_findings WHERE verified=1", con)
-        pf = pf[pf.report.str.upper().str.replace("-", "").str.contains(key6)]
-        if not pf.empty:
-            st.markdown(f"**Findings extracted from the real report ({len(pf)})** · 🟦 PUBLIC · quotes verified on the page")
-            for r in pf.itertuples():
-                d = json.loads(r.data)
-                st.markdown(f"- **{d['component']}** {d.get('element') or ''}: {d['observed_condition']}  \n"
-                            f"  > “{d['evidence_quote']}” — `{r.report}` p.{r.page}")
-    wo = pd.DataFrame(T.get_work_orders(sn, limit=50))
-    st.markdown(f"**Work orders ({len(wo)})** · 🟧 SIMULATED")
-    if not wo.empty:
-        st.dataframe(wo.drop(columns=["bridge_id", "label"]), hide_index=True, width="stretch", height=250)
+                st.caption(r.get("ratings_status", "no rating table"))
+                continue
+            h1, h2, h3 = st.columns([2, 3, 2])
+            h1.caption("Item")
+            h2.caption("Report (PDF, as printed)")
+            h3.caption("NBI 2025 (🟩 DERIVED)")
+            for g in r["ratings"]:
+                c1, c2, c3 = st.columns([2, 3, 2])
+                c1.markdown(f"{g['item']} {g['component']}")
+                if c2.button(f"{g['value']} · 📄 p.{g['page']}", key=f"evr_{r['file']}_{g['item']}",
+                             help=f"{r['file']} page {g['page']}"):
+                    st.session_state["ev_sel"] = {"kind": "rating", "file": r["file"], "page": g["page"],
+                                                  "item": g["item"], "value": g["value"], "label": r["label"]}
+                nv = b[NBI_COL[g["item"]]]
+                if c3.button(f"{nv} · 🗂 NBI", key=f"evn_{r['file']}_{g['item']}"):
+                    st.session_state["ev_sel"] = {"kind": "nbi", "sn": sn, "item": g["item"], "value": nv}
+        if st.button("🗂 Show full NBI record", key="evn_all"):
+            st.session_state["ev_sel"] = {"kind": "nbi", "sn": sn}
+
+        hist = pd.DataFrame(T.get_bridge_history(sn))
+        if not hist.empty:
+            hh = hist.set_index(hist.year.astype(int))[["deck", "super", "sub", "channel", "culvert"]]
+            hh = hh.apply(pd.to_numeric, errors="coerce").dropna(axis=1, how="all")
+            st.markdown("**Condition rating history** (0–9, 4 = poor) · 🟩 DERIVED NBI history")
+            st.line_chart(hh, height=200)
+        fl = [f for f in findings if f["structure_number"] == sn]
+        st.markdown(f"**Flags from inspection reports ({len(fl)})** · 🟧 SIMULATED reports")
+        for f in fl:
+            e1 = next((e for e in f["evidence"] if "file" in e), {})
+            fc1, fc2 = st.columns([5, 2])
+            fc1.markdown(f"{TIER_LABEL[f['tier']]} [{f['id']}] {f['title']}")
+            if e1 and fc2.button(f"📄 p.{e1['page']}", key=f"evf_{f['id']}", help=e1["file"]):
+                st.session_state["ev_sel"] = {"kind": "page", "file": e1["file"], "page": e1["page"],
+                                              "label": "SIMULATED"}
+        dbp = OUT / "bridgewatch.sqlite"
+        if dbp.exists():
+            con = sqlite3.connect(dbp)
+            mine = {x["file"]: x["label"] for x in RI.reports_for(sn)}
+            rc = pd.read_sql("SELECT report, item, recorded, implied, reasoning, quote FROM rating_checks", con)
+            rc = rc[rc.report.isin(mine)]
+            if not rc.empty:
+                st.markdown("**Report words vs report rating** (AI cross-check; flags only, never changes a rating)")
+                rc["gap"] = (rc.implied - pd.to_numeric(rc.recorded, errors="coerce")).abs()
+                st.dataframe(rc, hide_index=True, width="stretch")
+            pf = pd.read_sql("SELECT report, page, idx, data FROM llm_findings WHERE verified=1", con)
+            pf = pf[pf.report.isin(mine)]
+            if not pf.empty:
+                st.markdown(f"**Findings extracted from the report ({len(pf)})** · quotes verified on the page")
+                for r in pf.itertuples():
+                    d = json.loads(r.data)
+                    q1, q2 = st.columns([5, 2])
+                    q1.markdown(f"**{d['component']}** {d.get('element') or ''}: {d['observed_condition']}  \n"
+                                f"> “{d['evidence_quote']}”")
+                    if q2.button(f"📄 p.{r.page}", key=f"evq_{r.report}_{r.page}_{r.idx}", help=r.report):
+                        st.session_state["ev_sel"] = {"kind": "quote", "file": r.report, "page": int(r.page),
+                                                      "label": mine[r.report], "quote": d["evidence_quote"]}
+        wo = pd.DataFrame(T.get_work_orders(sn, limit=50))
+        st.markdown(f"**Work orders ({len(wo)})** · 🟧 SIMULATED")
+        if not wo.empty:
+            st.dataframe(wo.drop(columns=["bridge_id", "label"]), hide_index=True, width="stretch", height=250)
+    with right:
+        st.markdown("### Evidence")
+        show_evidence(st.session_state.get("ev_sel"))
 
 # ------------------------------------------------------------------ map
 with tab_map:

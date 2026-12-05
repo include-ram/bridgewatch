@@ -118,8 +118,8 @@ def _ratings_form(doc) -> dict:
                         or [lx + 190])
             cands = [v for v in words if re.fullmatch(r"[0-9N]", v[4]) and abs(v[1] - ly) <= 10
                      and lx + 30 < v[0] < right]
-            if cands:
-                v = min(cands, key=lambda v: v[0])
+            if len(cands) == 1:  # strict: an ambiguous cell is not read (no guessing)
+                v = cands[0]
                 found[item] = {"item": item, "component": ITEM_NAMES[item], "value": v[4], "page": pno,
                                "evidence": f"ITEM {item} ... {v[4]}",
                                "bbox": [round(v[0], 1), round(v[1], 1), round(v[2], 1), round(v[3], 1)]}
