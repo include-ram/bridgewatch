@@ -109,7 +109,7 @@ def _open_evidence(sel, bridge_sn):
     st.session_state["bridge_sel"] = bridge_sn
     st.session_state["ev_sn"] = bridge_sn
     st.session_state["ev_sel"] = sel
-    st.session_state["main_tab"] = "Bridge detail"
+    st.session_state["main_tab"] = "Bridge"
 
 
 def render_cited(res, key_prefix, with_links=False):
@@ -184,35 +184,23 @@ for f in findings:
 
 with st.sidebar:
     st.title("🌉 BridgeWatch")
-    st.caption("Inspection reports → actions, with an engineer signing off on every one.")
     engineer = st.text_input("Signed in as", value=st.session_state.get("eng", "District Bridge Inspection Engineer"))
     st.session_state["eng"] = engineer
-    st.divider()
-    district = st.radio("District", ["All", "District 1 (Western MA)", "District 4/6 (Greater Boston)"])
-    tiers = st.multiselect("Priority", [1, 2, 3, 4], default=[1, 2],
-                           format_func=lambda t: TIER_LABEL[t])
-    kinds = st.multiselect("Type", list(KIND_LABEL), default=list(KIND_LABEL),
-                           format_func=KIND_LABEL.get)
-    show_done = st.checkbox("Show decided items", value=False)
-    st.divider()
-    if llm.available():
-        st.success(llm.status())
-    else:
-        st.warning(f"Offline mode — {llm.status()}. Rules, queue and bridge pages still work; "
-                   "drafts use templates.")
-    st.markdown("**Source labels**  \n🟦 PUBLIC real published · 🟩 DERIVED built from public · "
-                "🟧 SIMULATED synthetic stand-in")
-    st.caption(f"As of {AS_OF:%b %d, %Y} · Hackathon data: PUBLIC + DERIVED + SIMULATED. "
-               "Simulated findings are not real bridge conditions.")
+    st.caption(("🟢 AI: " if llm.available() else "⚪ AI offline: ") + llm.status())
+    st.caption("🟦 PUBLIC real · 🟩 DERIVED from public · 🟧 SIMULATED synthetic  \n"
+               f"Data as of {AS_OF:%b %d, %Y}. Simulated findings are not real bridge conditions.")
 
 bridges = load_bridges()
 dist_of = dict(zip(bridges.STRUCTURE_NUMBER_008, bridges.HIGHWAY_DISTRICT_002))
 
 
 def keep(f):
+    tiers = st.session_state.get("flt_tiers", [1, 2])
+    kinds = st.session_state.get("flt_kinds", list(KIND_LABEL))
+    district = st.session_state.get("flt_district", "All")
     if f["tier"] not in tiers or f["kind"] not in kinds:
         return False
-    if not show_done and f["status"] != "pending":
+    if not st.session_state.get("flt_done", False) and f["status"] != "pending":
         return False
     d = dist_of.get(f["structure_number"])
     if district.startswith("District 1") and d != "01":
@@ -222,29 +210,24 @@ def keep(f):
     return True
 
 
-view = [f for f in findings if keep(f)]
-
 # ------------------------------------------------------------------ header
 reports = json.loads((OUT / "reports.json").read_text(encoding="utf-8"))
-c1, c2, c3, c4, c5 = st.columns(5)
-c1.metric("Reports read", sum(r["source"] in ("current", "prior") for r in reports),
-          help="Current + prior-cycle simulated reports, parsed with page citations")
-c2.metric("Deficiencies extracted", sum(len(r.get("deficiencies", [])) for r in reports))
-c3.metric("🔴 Act now", sum(f["tier"] == 1 and f["status"] == "pending" for f in findings))
-c4.metric("Urgent findings, no matching work order", sum(f["kind"] == "UNADDRESSED" for f in findings))
-c5.metric("Decisions logged", len(decisions))
+pending = [f for f in findings if f["status"] == "pending"]
+c1, c2, c3 = st.columns(3)
+c1.metric("🔴 Act now", sum(f["tier"] == 1 for f in pending))
+c2.metric("🟠 Need review", sum(f["tier"] == 2 for f in pending))
+c3.metric("Bridges flagged", len({f["structure_number"] for f in pending}))
 
-tab_q, tab_bridge, tab_ask, tab_map, tab_scan, tab_audit, tab_data = st.tabs(
-    ["Action queue", "Bridge detail", "Ask BridgeWatch", "Map", "Scanned reports (AI vision)",
-     "Audit log", "Dataset"], key="main_tab", on_change="rerun")
+tab_q, tab_bridge, tab_ask, tab_data = st.tabs(["Queue", "Bridge", "Ask", "Data"], key="main_tab", on_change="rerun")
 
 # ------------------------------------------------------------------ dataset browser
 with tab_data:
     import data_store as DS
     st.markdown("Browse or correct the hackathon data. **PUBLIC** = real published, "
                 "**DERIVED** = built from public sources, **SIMULATED** = synthetic stand-in.")
-    kind = st.radio("Show", ["Tables (as provided)", "Edit data (corrections)", "Report PDFs"], horizontal=True,
-                    key="data_mode")
+    kind = st.radio("Show", ["Tables (as provided)", "Edit data (corrections)", "Report PDFs", "Map",
+                             "Scanned reports", "Audit log"], horizontal=True, key="data_mode")
+    data_mode = kind
     if kind.startswith("Tables"):
         csvs = sorted(p.name for p in DATA.glob("*.csv"))
         fname = st.selectbox("File", csvs)
@@ -259,7 +242,7 @@ with tab_data:
         st.info("Any value in these tables can be corrected. The provided dataset files are never modified: "
                 "each change is saved as a correction (original value kept, who / when / why recorded, "
                 "audit-logged, revertible) and applied immediately everywhere — queue flags are recomputed, "
-                "and Bridge detail, the Bridge Brief and the chatbot use the corrected value, marked as edited. "
+                "and the Bridge page, the Bridge Brief and the chatbot use the corrected value, marked as edited. "
                 "Report PDFs and the values printed in them are evidence and are not editable.")
         tname = st.selectbox("Table", list(DS.TABLES), format_func=lambda k: f"{DS.TABLES[k]['title']} · "
                              f"{DS.TABLES[k]['label']}", key="edit_table")
@@ -325,7 +308,7 @@ with tab_data:
                         st.rerun()
                     except ValueError as e:
                         st.error(f"Not reverted: {e}")
-    else:
+    elif kind == "Report PDFs":
         folder = st.selectbox("Folder", list(REPORT_DIRS), format_func=lambda k: REPORT_DIRS[k].name)
         pdfs = sorted(p.name for p in REPORT_DIRS[folder].glob("*.pdf"))
         pdf = st.selectbox(f"Report ({len(pdfs)} files)", pdfs)
@@ -334,22 +317,44 @@ with tab_data:
         st.image(doc[pg - 1].get_pixmap(dpi=100).tobytes("png"), width="stretch")
 
 # ------------------------------------------------------------------ queue
+TIER_DOT = {1: "🔴", 2: "🟠", 3: "🟡", 4: "⚪"}
+
+
+def short_title(f):
+    """One-line queue label; the full wording is shown when the item is opened."""
+    if f["kind"] == "UNADDRESSED":
+        el = ((f.get("action") or {}).get("element") or "finding").lower()
+        days = (AS_OF - datetime.fromisoformat(f["report_date"]).date()).days
+        return f"{el}: no matching work order · {days} days"
+    t = f["title"]
+    return t if len(t) <= 80 else t[:77] + "…"
 with tab_q:
-    st.caption(f"{len(view)} items · sorted by priority, then by traffic × detour impact")
+    with st.expander("Filters"):
+        f1, f2 = st.columns(2)
+        f1.radio("District", ["All", "District 1 (Western MA)", "District 4/6 (Greater Boston)"], key="flt_district")
+        f1.checkbox("Show decided items", key="flt_done")
+        f2.multiselect("Priority", [1, 2, 3, 4], default=[1, 2], format_func=lambda t: TIER_LABEL[t], key="flt_tiers")
+        f2.multiselect("Type", list(KIND_LABEL), default=list(KIND_LABEL), format_func=KIND_LABEL.get,
+                       key="flt_kinds")
+    view = [f for f in findings if keep(f)]
+    st.caption(f"{len(view)} items · most urgent and highest-traffic first · click one to open it")
     for f in view:
         a = f.get("action") or {}
-        head = (f"{TIER_LABEL[f['tier']]} · **{f['bdept']} {f['bin']} {f['town']}** · "
-                f"{KIND_LABEL[f['kind']]} · {f['title']} · 🟧 {f.get('owner', '')}")
+        head = f"{TIER_DOT[f['tier']]} **{f['bdept']} {f['bin']} {f['town']}** — {short_title(f)}"
         if f["status"] != "pending":
             head += f"  ✅ {f['status']}"
         with st.expander(head, expanded=False):
-            left, right = st.columns([3, 2])
-            with left:
-                st.markdown(f"**What:** {f['detail']}")
-                st.caption("Each evidence line below carries its own source label · "
-                           f"Owner: {f.get('owner', '-')} (NBI Item 22)")
-                st.markdown(f"**Report:** `{f['report']}` ({f['itype']}, {f['report_date']})  ·  "
-                            f"ADT {f['adt'] or '-'} · detour {f['detour_km'] or '-'} km")
+            st.markdown(f"**{f['title']}**  \n{f['detail']}")
+            st.caption(f"{KIND_LABEL[f['kind']]} · `{f['report']}` ({f['itype']}, {f['report_date']}) · "
+                       f"🟧 SIMULATED report · owner {f.get('owner', '-')}")
+            ev0 = next((e for e in f["evidence"] if "file" in e), None)
+            o1, o2, o3 = st.columns([1, 1, 1])
+            if ev0:
+                o1.button("📄 Open in Bridge", key="open" + f["id"], on_click=_open_evidence,
+                          args=({"kind": "page", "file": ev0["file"], "page": ev0["page"],
+                                 "label": (ev0.get("label") or "SIMULATED report").split()[0]},
+                                f["structure_number"]))
+            with o2.popover("Details", width="stretch"):
                 st.markdown("**Evidence**")
                 for e in f["evidence"]:
                     tag = f" · _{e['label']}_" if e.get("label") else ""
@@ -358,11 +363,10 @@ with tab_q:
                                 else f"- 📘 **{e['rule']}**{tag}: {e['note']}" if "rule" in e
                                 else f"- 🗂️ `{e['dataset']}`{tag}: {e['note']}")
                 if a:
-                    st.markdown(f"**Proposed action:** {a.get('type')}")
+                    st.markdown(f"**Proposed next step:** {a.get('type')}")
                     crew = a.get("crew")
                     if crew:
-                        st.markdown(f"- Possible crew **{crew['crew']}** · 🟧 SIMULATED crew calendar. "
-                                    f"{crew['note']}")
+                        st.markdown(f"- Possible crew **{crew['crew']}** · 🟧 SIMULATED crew calendar. {crew['note']}")
                     cost = a.get("cost")
                     if cost:
                         tot = cost.get("total")
@@ -376,54 +380,43 @@ with tab_q:
                     if ec:
                         st.markdown(f"- Interim: item {ec['item_no']} *{ec['description']}* "
                                     f"{money(ec['low_bid_unit'])}/{ec['unit']}")
-                b1, b2, b3 = st.columns(3)
-                if b1.button("🤖 AI briefing", key="b" + f["id"]):
+            with o3.popover("Drafts", width="stretch"):
+                if st.button("🤖 AI briefing", key="b" + f["id"]):
                     with st.spinner("Reading the evidence…"):
                         st.session_state["brief" + f["id"]] = ai.brief(f)
-                if a.get("critical_deficiency_log") and b2.button("📝 Critical Deficiency form",
-                                                                   key="cd" + f["id"]):
+                if a.get("critical_deficiency_log") and st.button("📝 Critical Deficiency form", key="cd" + f["id"]):
                     with st.spinner("Drafting BIH 4.7 form…"):
                         st.session_state["cdres" + f["id"]] = ai.critical_deficiency_log(f, engineer)
-                if f["kind"] == "UNADDRESSED" and f["tier"] == 1 and b3.button("✉️ Follow-up memo",
-                                                                                key="fm" + f["id"]):
+                if f["kind"] == "UNADDRESSED" and f["tier"] == 1 and st.button("✉️ Follow-up memo", key="fm" + f["id"]):
                     with st.spinner("Drafting BIH 4.7.3 follow-up…"):
                         st.session_state["memo" + f["id"]] = ai.followup_memo(f, engineer)
-                if "memo" + f["id"] in st.session_state:
-                    memo = st.text_area("Follow-up memo — DRAFT, edit before sending",
-                                        st.session_state["memo" + f["id"]], height=320, key="mt" + f["id"])
-                    st.download_button("Export memo (.md)", memo,
-                                       file_name=f"followup_{f['bdept']}_{f['bin']}.md", key="dm" + f["id"])
-                    if st.button("✅ Mark draft reviewed", key="rv" + f["id"]):
-                        record_draft(f, memo, engineer)
-                        st.toast(f"Draft for {f['id']} marked reviewed by {engineer} — saved and logged")
-                    dpath = OUT / "drafts" / f"{f['id']}_followup.md"
-                    if dpath.exists():
-                        st.caption(f"Reviewed draft saved: `{dpath.name}` (status: reviewed, not sent)")
-                if "brief" + f["id"] in st.session_state:
-                    st.info(st.session_state["brief" + f["id"]])
-                if "cdres" + f["id"] in st.session_state:
-                    cd = st.session_state["cdres" + f["id"]]
-                    st.markdown("**Critical Deficiency Activity Log / Verification Form — DRAFT, not submitted**")
-                    st.json(cd)
-                    st.download_button("Download draft (JSON)", json.dumps(cd, indent=1, default=str),
-                                       file_name=f"CD_log_{f['bdept']}_{f['bin']}.json",
-                                       key="dl" + f["id"])
-                st.divider()
-                note = st.text_input("Engineer note", key="n" + f["id"])
-                d1, d2, d3 = st.columns(3)
-                for col, label in ((d1, "Approved"), (d2, "Rejected"), (d3, "Needs field check")):
-                    if col.button(label, key=label + f["id"]):
-                        record(f["id"], label, engineer, note, f)
-                        st.toast(f"{f['id']} {label} by {engineer} — logged")
-                        st.rerun()
-            with right:
-                cites = [e for e in f["evidence"] if "file" in e]
-                if cites:
-                    labels = [f"{c['file']} p.{c['page']}" for c in cites]
-                    pick = labels.index(st.selectbox("Source page", labels, key="s" + f["id"]))
-                    img = page_png(cites[pick]["file"], cites[pick]["page"])
-                    if img:
-                        st.image(img, width="stretch")
+            if "memo" + f["id"] in st.session_state:
+                memo = st.text_area("Follow-up memo — DRAFT, edit before sending",
+                                    st.session_state["memo" + f["id"]], height=280, key="mt" + f["id"])
+                m1, m2 = st.columns(2)
+                m1.download_button("Export memo (.md)", memo,
+                                   file_name=f"followup_{f['bdept']}_{f['bin']}.md", key="dm" + f["id"])
+                if m2.button("✅ Mark draft reviewed", key="rv" + f["id"]):
+                    record_draft(f, memo, engineer)
+                    st.toast(f"Draft for {f['id']} marked reviewed by {engineer} — saved and logged")
+                dpath = OUT / "drafts" / f"{f['id']}_followup.md"
+                if dpath.exists():
+                    st.caption(f"Reviewed draft saved: `{dpath.name}` (status: reviewed, not sent)")
+            if "brief" + f["id"] in st.session_state:
+                st.info(st.session_state["brief" + f["id"]])
+            if "cdres" + f["id"] in st.session_state:
+                cd = st.session_state["cdres" + f["id"]]
+                st.markdown("**Critical Deficiency Activity Log / Verification Form — DRAFT, not submitted**")
+                st.json(cd, expanded=False)
+                st.download_button("Download draft (JSON)", json.dumps(cd, indent=1, default=str),
+                                   file_name=f"CD_log_{f['bdept']}_{f['bin']}.json", key="dl" + f["id"])
+            n1, n2, n3, n4 = st.columns([3, 1, 1, 1], vertical_alignment="bottom")
+            note = n1.text_input("Note (optional)", key="n" + f["id"])
+            for col, label in ((n2, "Approved"), (n3, "Rejected"), (n4, "Needs field check")):
+                if col.button(label, key=label + f["id"]):
+                    record(f["id"], label, engineer, note, f)
+                    st.toast(f"{f['id']} {label} by {engineer} — logged")
+                    st.rerun()
 
 # ------------------------------------------------------------------ bridge detail
 LABEL_CHIP = {"PUBLIC": "🟦 PUBLIC", "SIMULATED": "🟧 SIMULATED", "DERIVED": "🟩 DERIVED"}
@@ -545,14 +538,8 @@ with tab_bridge:
         if st.button("🗂 Show full NBI record", key="evn_all"):
             st.session_state["ev_sel"] = {"kind": "nbi", "sn": sn}
 
-        hist = pd.DataFrame(T.get_bridge_history(sn))
-        if not hist.empty:
-            hh = hist.set_index(hist.year.astype(int))[["deck", "super", "sub", "channel", "culvert"]]
-            hh = hh.apply(pd.to_numeric, errors="coerce").dropna(axis=1, how="all")
-            st.markdown("**Condition rating history** (0–9, 4 = poor) · 🟩 DERIVED NBI history")
-            st.line_chart(hh, height=200)
         fl = [f for f in findings if f["structure_number"] == sn]
-        st.markdown(f"**Flags from inspection reports ({len(fl)})** · 🟧 SIMULATED reports")
+        st.markdown(f"**Flags ({len(fl)})** · 🟧 SIMULATED reports")
         for f in fl:
             e1 = next((e for e in f["evidence"] if "file" in e), {})
             fc1, fc2 = st.columns([5, 2])
@@ -567,67 +554,75 @@ with tab_bridge:
             rc = pd.read_sql("SELECT report, item, recorded, implied, reasoning, quote FROM rating_checks", con)
             rc = rc[rc.report.isin(mine)]
             if not rc.empty:
-                st.markdown("**Report words vs report rating** (AI cross-check; flags only, never changes a rating)")
-                rc["gap"] = (rc.implied - pd.to_numeric(rc.recorded, errors="coerce")).abs()
-                st.dataframe(rc, hide_index=True, width="stretch")
+                with st.expander("Report words vs report rating (AI cross-check)"):
+                    st.caption("Flags only — never changes a rating.")
+                    rc["gap"] = (rc.implied - pd.to_numeric(rc.recorded, errors="coerce")).abs()
+                    st.dataframe(rc, hide_index=True, width="stretch")
             pf = pd.read_sql("SELECT report, page, idx, data FROM llm_findings WHERE verified=1", con)
             pf = pf[pf.report.isin(mine)]
             if not pf.empty:
-                st.markdown(f"**Findings extracted from the report ({len(pf)})** · quotes verified on the page")
-                for r in pf.itertuples():
-                    d = json.loads(r.data)
-                    q1, q2 = st.columns([5, 2])
-                    q1.markdown(f"**{d['component']}** {d.get('element') or ''}: {d['observed_condition']}  \n"
-                                f"> “{d['evidence_quote']}”")
-                    if q2.button(f"📄 p.{r.page}", key=f"evq_{r.report}_{r.page}_{r.idx}", help=r.report):
-                        st.session_state["ev_sel"] = {"kind": "quote", "file": r.report, "page": int(r.page),
-                                                      "label": mine[r.report], "quote": d["evidence_quote"]}
+                with st.expander(f"Findings extracted from the report ({len(pf)}) · quotes verified on the page"):
+                    for r in pf.itertuples():
+                        d = json.loads(r.data)
+                        q1, q2 = st.columns([5, 2])
+                        q1.markdown(f"**{d['component']}** {d.get('element') or ''}: {d['observed_condition']}  \n"
+                                    f"> “{d['evidence_quote']}”")
+                        if q2.button(f"📄 p.{r.page}", key=f"evq_{r.report}_{r.page}_{r.idx}", help=r.report):
+                            st.session_state["ev_sel"] = {"kind": "quote", "file": r.report, "page": int(r.page),
+                                                          "label": mine[r.report], "quote": d["evidence_quote"]}
+        hist = pd.DataFrame(T.get_bridge_history(sn))
+        if not hist.empty:
+            with st.expander("Rating history since 1992 · 🟩 DERIVED NBI"):
+                hh = hist.set_index(hist.year.astype(int))[["deck", "super", "sub", "channel", "culvert"]]
+                hh = hh.apply(pd.to_numeric, errors="coerce").dropna(axis=1, how="all")
+                st.line_chart(hh, height=200)
         wo = pd.DataFrame(T.get_work_orders(sn, limit=50))
-        st.markdown(f"**Work orders ({len(wo)})** · 🟧 SIMULATED")
-        if not wo.empty:
-            st.dataframe(wo.drop(columns=["bridge_id", "label"]), hide_index=True, width="stretch", height=250)
+        with st.expander(f"Work orders ({len(wo)}) · 🟧 SIMULATED"):
+            if not wo.empty:
+                st.dataframe(wo.drop(columns=["bridge_id", "label", "edited_fields"], errors="ignore"),
+                             hide_index=True, width="stretch", height=250)
+            else:
+                st.caption("None in the provided dataset.")
     with right:
         st.markdown("### Evidence")
         show_evidence(st.session_state.get("ev_sel"))
 
     # ---- Engineer review (bridge level): every change is written to disk + audit log immediately
-    st.divider()
-    st.markdown("### 📝 Engineer review — this bridge")
-    rv = RS.get_review(sn)                                   # always read from disk, not the session
-    bridge_ref = f"{sn[0]}-{sn[1:3]}-{sn[3:6]} {sn[6:9]}"
+    with st.expander("📝 Engineer review"):
+        rv = RS.get_review(sn)                                   # always read from disk, not the session
+        bridge_ref = f"{sn[0]}-{sn[1:3]}-{sn[3:6]} {sn[6:9]}"
 
-    def _save(field, key):
-        val = st.session_state[key]
-        val = val.isoformat() if hasattr(val, "isoformat") else val
-        try:
-            RS.save_review_field(sn, bridge_ref, field, val, engineer)
-            st.session_state["rv_err"] = None
-        except Exception as e:  # noqa: BLE001
-            st.session_state["rv_err"] = f"{RS.REVIEW_FIELDS[field]} was NOT saved: {e}"
+        def _save(field, key):
+            val = st.session_state[key]
+            val = val.isoformat() if hasattr(val, "isoformat") else val
+            try:
+                RS.save_review_field(sn, bridge_ref, field, val, engineer)
+                st.session_state["rv_err"] = None
+            except Exception as e:  # noqa: BLE001
+                st.session_state["rv_err"] = f"{RS.REVIEW_FIELDS[field]} was NOT saved: {e}"
 
-    r1, r2, r3 = st.columns([2, 2, 1])
-    dec = rv.get("decision") or RS.DECISIONS[0]
-    r1.selectbox("Decision", RS.DECISIONS, index=RS.DECISIONS.index(dec) if dec in RS.DECISIONS else 0,
-                 key=f"rv_decision_{sn}", on_change=_save, args=("decision", f"rv_decision_{sn}"))
-    r2.text_input("Follow-up owner", value=rv.get("followup_owner", ""), key=f"rv_owner_{sn}",
-                  on_change=_save, args=("followup_owner", f"rv_owner_{sn}"))
-    from datetime import date as _date
-    due = _date.fromisoformat(rv["due_date"]) if rv.get("due_date") else None
-    r3.date_input("Due date", value=due, key=f"rv_due_{sn}", on_change=_save, args=("due_date", f"rv_due_{sn}"))
-    st.text_area("Notes", value=rv.get("notes", ""), key=f"rv_notes_{sn}", height=80,
-                 on_change=_save, args=("notes", f"rv_notes_{sn}"))
-    if st.session_state.get("rv_err"):
-        st.error(st.session_state["rv_err"])
-    rv = RS.get_review(sn)
-    if rv.get("updated_at"):
-        st.caption(f"✅ Saved to `reviews.json` and the audit log — last saved {rv['updated_at']} by "
-                   f"{rv.get('updated_by') or 'unknown'} (read back from disk).")
-    else:
-        st.caption("No review saved for this bridge yet. Changes are saved as soon as you leave a field.")
+        r1, r2, r3 = st.columns([2, 2, 1])
+        dec = rv.get("decision") or RS.DECISIONS[0]
+        r1.selectbox("Decision", RS.DECISIONS, index=RS.DECISIONS.index(dec) if dec in RS.DECISIONS else 0,
+                     key=f"rv_decision_{sn}", on_change=_save, args=("decision", f"rv_decision_{sn}"))
+        r2.text_input("Follow-up owner", value=rv.get("followup_owner", ""), key=f"rv_owner_{sn}",
+                      on_change=_save, args=("followup_owner", f"rv_owner_{sn}"))
+        from datetime import date as _date
+        due = _date.fromisoformat(rv["due_date"]) if rv.get("due_date") else None
+        r3.date_input("Due date", value=due, key=f"rv_due_{sn}", on_change=_save, args=("due_date", f"rv_due_{sn}"))
+        st.text_area("Notes", value=rv.get("notes", ""), key=f"rv_notes_{sn}", height=80,
+                     on_change=_save, args=("notes", f"rv_notes_{sn}"))
+        if st.session_state.get("rv_err"):
+            st.error(st.session_state["rv_err"])
+        rv = RS.get_review(sn)
+        if rv.get("updated_at"):
+            st.caption(f"✅ Saved to `reviews.json` and the audit log — last saved {rv['updated_at']} by "
+                       f"{rv.get('updated_by') or 'unknown'} (read back from disk).")
+        else:
+            st.caption("No review saved for this bridge yet. Changes are saved as soon as you leave a field.")
 
     # ---- Bridge Brief: rebuilt automatically for the selected bridge whenever saved data changes.
     # Preview and download are the same cached bytes, keyed on (bridge, data version).
-    st.markdown("### 📄 Bridge Brief")
 
     @st.cache_data(show_spinner=False, max_entries=16)
     def _brief(bridge_sn, version, who):
@@ -638,78 +633,80 @@ with tab_bridge:
         pdf = BR.build_brief(bridge_sn, engineer=who, generated=ts)
         return pdf, ts, BR.preview_pngs(pdf)
 
-    if st.button("↻ Rebuild from latest data", key="brief_gen"):
-        _brief.clear()
-    with st.spinner("Updating the brief…"):
-        pdf, gen_ts, pages = _brief(sn, RS.data_version(), engineer)
-    st.session_state["brief_current"] = {"sn": sn, "generated": gen_ts, "pdf": pdf}   # what is on screen
-    st.caption(f"Preview for **{lab[sn]}** · generated {gen_ts} · {len(pages)} pages · data as of: dataset files "
-               f"last modified {RS.dataset_as_of()} (static; no live external connection), app review data "
-               f"last saved {RS.app_data_as_of()}. It organizes source data for engineer review; it does not make "
-               "a safety determination or assign a rating.")
-    st.download_button("⬇️ Download this Bridge Brief (PDF)", pdf, mime="application/pdf",
-                       file_name=f"BridgeBrief_{bridge_ref.replace(' ', '_')}_{gen_ts[:10]}.pdf", key=f"brief_dl_{sn}")
-    for i, png in enumerate(pages, 1):
-        st.image(png, caption=f"Page {i}/{len(pages)} — {bridge_ref}", width="stretch")
+    with st.expander("📄 Bridge Brief (PDF)"):
+        if st.button("↻ Rebuild from latest data", key="brief_gen"):
+            _brief.clear()
+        with st.spinner("Updating the brief…"):
+            pdf, gen_ts, pages = _brief(sn, RS.data_version(), engineer)
+        st.session_state["brief_current"] = {"sn": sn, "generated": gen_ts, "pdf": pdf}   # what is on screen
+        st.caption(f"Preview for **{lab[sn]}** · generated {gen_ts} · {len(pages)} pages · data as of: dataset files "
+                   f"last modified {RS.dataset_as_of()} (static; no live external connection), app review data "
+                   f"last saved {RS.app_data_as_of()}. It organizes source data for engineer review; it does not make "
+                   "a safety determination or assign a rating.")
+        st.download_button("⬇️ Download this Bridge Brief (PDF)", pdf, mime="application/pdf",
+                           file_name=f"BridgeBrief_{bridge_ref.replace(' ', '_')}_{gen_ts[:10]}.pdf", key=f"brief_dl_{sn}")
+        for i, png in enumerate(pages, 1):
+            st.image(png, caption=f"Page {i}/{len(pages)} — {bridge_ref}", width="stretch")
 
 # ------------------------------------------------------------------ map
-with tab_map:
-    worst = {}
-    for f in findings:
-        if f["status"] == "pending":
-            worst[f["structure_number"]] = min(worst.get(f["structure_number"], 9), f["tier"])
-    m = bridges.copy()
-    m["tier"] = m.STRUCTURE_NUMBER_008.map(worst)
-    color = {1: [220, 38, 38], 2: [234, 138, 0], 3: [202, 170, 0], 4: [150, 150, 150]}
-    m["color"] = m.tier.map(lambda t: color.get(t, [70, 130, 180]))
-    m["size"] = m.tier.map(lambda t: 350 if t == 1 else 220 if t == 2 else 90)
-    st.caption("🔴 act now · 🟠 overdue · 🔵 no open flags. All 200 bridges in the dataset.")
-    st.map(m, latitude="lat", longitude="lon", color="color", size="size")
-    st.dataframe(m[m.tier.notna()][["STRUCTURE_NUMBER_008", "TOWN", "FACILITY_CARRIED_007",
-                                     "FEATURES_DESC_006A", "ADT_029", "tier"]].sort_values("tier"),
-                 hide_index=True, width="stretch")
+if data_mode == "Map":
+    with tab_data:
+        worst = {}
+        for f in findings:
+            if f["status"] == "pending":
+                worst[f["structure_number"]] = min(worst.get(f["structure_number"], 9), f["tier"])
+        m = bridges.copy()
+        m["tier"] = m.STRUCTURE_NUMBER_008.map(worst)
+        color = {1: [220, 38, 38], 2: [234, 138, 0], 3: [202, 170, 0], 4: [150, 150, 150]}
+        m["color"] = m.tier.map(lambda t: color.get(t, [70, 130, 180]))
+        m["size"] = m.tier.map(lambda t: 350 if t == 1 else 220 if t == 2 else 90)
+        st.caption("🔴 act now · 🟠 overdue · 🔵 no open flags. All 200 bridges in the dataset.")
+        st.map(m, latitude="lat", longitude="lon", color="color", size="size")
+        st.dataframe(m[m.tier.notna()][["STRUCTURE_NUMBER_008", "TOWN", "FACILITY_CARRIED_007",
+                                         "FEATURES_DESC_006A", "ADT_029", "tier"]].sort_values("tier"),
+                     hide_index=True, width="stretch")
 
 # ------------------------------------------------------------------ scanned
-with tab_scan:
-    st.markdown("10 reports arrive as noisy scans with **no text layer**. the vision model reads them; "
-                "we score it against the clean twin of the same report.")
-    scans = sorted(p.name for p in REPORT_DIRS["scanned"].glob("*.pdf"))
-    name = st.selectbox("Scanned report", scans)
-    c1, c2 = st.columns([2, 3])
-    with c1:
-        st.image(page_png(name, 1), caption="Page 1 as received", width="stretch")
-    with c2:
-        cache = OUT / f"scan_{Path(name).stem}.json"
-        if st.button("🤖 Read with AI vision", disabled=not llm.available()):
-            with st.spinner("Reading the scan…"):
-                res = ai.read_scanned(find_pdf(name))
-                cache.write_text(json.dumps(res, indent=1))
-        if cache.exists():
-            res = json.loads(cache.read_text())
-            twin = next((r for r in reports if r["source"] == "current"
-                         and r["file"] == name.replace("_SCANNED", "")), None)
-            if twin and "ratings" in res:
-                rows, ok, n = [], 0, 0
-                for k, v in twin["ratings"].items():
-                    got = str((res.get("ratings") or {}).get(k))
-                    rows.append({"field": f"Item {k}", "truth": v["value"], "model": got,
-                                 "match": got == v["value"]})
-                    ok += got == v["value"]; n += 1
-                truth_d = {(d["element"].lower(), d["severity"], d["urgency"]) for d in twin["deficiencies"]}
-                got_d = {(str(d.get("element", "")).lower(), d.get("severity"), d.get("urgency"))
-                         for d in res.get("deficiencies") or []}
-                hit = len(truth_d & got_d)
-                st.metric("Ratings correct", f"{ok}/{n}")
-                st.metric("Deficiencies matched (element+severity+urgency)", f"{hit}/{len(truth_d)}")
-                st.dataframe(pd.DataFrame(rows), hide_index=True)
-            st.json(res, expanded=False)
-        elif not llm.available():
-            st.info("Offline mode: connect a vision-capable model to read scans.")
+if data_mode == "Scanned reports":
+    with tab_data:
+        st.markdown("10 reports arrive as noisy scans with **no text layer**. the vision model reads them; "
+                    "we score it against the clean twin of the same report.")
+        scans = sorted(p.name for p in REPORT_DIRS["scanned"].glob("*.pdf"))
+        name = st.selectbox("Scanned report", scans)
+        c1, c2 = st.columns([2, 3])
+        with c1:
+            st.image(page_png(name, 1), caption="Page 1 as received", width="stretch")
+        with c2:
+            cache = OUT / f"scan_{Path(name).stem}.json"
+            if st.button("🤖 Read with AI vision", disabled=not llm.available()):
+                with st.spinner("Reading the scan…"):
+                    res = ai.read_scanned(find_pdf(name))
+                    cache.write_text(json.dumps(res, indent=1))
+            if cache.exists():
+                res = json.loads(cache.read_text())
+                twin = next((r for r in reports if r["source"] == "current"
+                             and r["file"] == name.replace("_SCANNED", "")), None)
+                if twin and "ratings" in res:
+                    rows, ok, n = [], 0, 0
+                    for k, v in twin["ratings"].items():
+                        got = str((res.get("ratings") or {}).get(k))
+                        rows.append({"field": f"Item {k}", "truth": v["value"], "model": got,
+                                     "match": got == v["value"]})
+                        ok += got == v["value"]; n += 1
+                    truth_d = {(d["element"].lower(), d["severity"], d["urgency"]) for d in twin["deficiencies"]}
+                    got_d = {(str(d.get("element", "")).lower(), d.get("severity"), d.get("urgency"))
+                             for d in res.get("deficiencies") or []}
+                    hit = len(truth_d & got_d)
+                    st.metric("Ratings correct", f"{ok}/{n}")
+                    st.metric("Deficiencies matched (element+severity+urgency)", f"{hit}/{len(truth_d)}")
+                    st.dataframe(pd.DataFrame(rows), hide_index=True)
+                st.json(res, expanded=False)
+            elif not llm.available():
+                st.info("Offline mode: connect a vision-capable model to read scans.")
 
 # ------------------------------------------------------------------ ask
 with tab_ask:
-    st.markdown("Ask in plain English. The agent calls tools on the data; every step is shown, "
-                "and only ids a tool returned can be cited.")
+    st.caption("Ask in plain English. Every step the agent takes is shown; it can only cite what its tools returned.")
     examples = ["Which Western Mass bridges have findings with no matching work order?",
                 "What work was done on B-16-061 after its 2024 inspection?",
                 "Which crew could do structural steel repair in Western Mass?"]
@@ -733,13 +730,14 @@ with tab_ask:
         st.warning("Offline mode: the agent needs a model. The queue and bridge pages still work.")
 
 # ------------------------------------------------------------------ audit
-with tab_audit:
-    if AUDIT.exists():
-        log = pd.read_csv(AUDIT)
-        st.dataframe(log, hide_index=True, width="stretch")
-        st.download_button("Export audit log (CSV)", AUDIT.read_bytes(), file_name="bridgewatch_audit_log.csv")
-    else:
-        st.caption("No decisions yet. Every approve/reject is recorded here with evidence and the AI model used.")
+if data_mode == "Audit log":
+    with tab_data:
+        if AUDIT.exists():
+            log = pd.read_csv(AUDIT)
+            st.dataframe(log, hide_index=True, width="stretch")
+            st.download_button("Export audit log (CSV)", AUDIT.read_bytes(), file_name="bridgewatch_audit_log.csv")
+        else:
+            st.caption("No decisions yet. Every approve/reject is recorded here with evidence and the AI model used.")
 
 # ------------------------------------------------------------------ floating BridgeWatch chat
 # Real Streamlit widgets (button, form, text input) inside keyed containers; CSS only pins the
@@ -758,7 +756,7 @@ def _toggle_chat():
 
 def _chat_context():
     """Bridge context only on Bridge detail (active tab is tracked by st.tabs key)."""
-    if st.session_state.get("main_tab") != "Bridge detail":
+    if st.session_state.get("main_tab") != "Bridge":
         return None
     sn_ctx = st.session_state.get("bridge_sel")
     if not sn_ctx:
@@ -789,9 +787,9 @@ else:
             st.button("✕ Minimize", key="bw_chat_close", on_click=_toggle_chat, help="Minimize the chat")
         ctx = _chat_context()
         if ctx:
-            st.checkbox(f"Context: bridge {ctx['ref']} (Bridge detail)", value=True, key="bw_chat_use_ctx")
+            st.checkbox(f"Context: bridge {ctx['ref']} (Bridge page)", value=True, key="bw_chat_use_ctx")
         else:
-            st.caption("No bridge context (open Bridge detail to ask about the selected bridge).")
+            st.caption("No bridge context (open the Bridge tab to ask about a bridge).")
         if not llm.available():
             st.caption(f"⚠️ {llm.status()} — answers need a model; the rest of the app works offline.")
 
@@ -800,7 +798,7 @@ else:
             q = pending["q"]
             if pending["ctx"]:
                 q = (f"[Context: the user is viewing bridge {pending['ctx']['ref']} (structure "
-                     f"{pending['ctx']['sn']}) on the Bridge detail page. Use it when the question says "
+                     f"{pending['ctx']['sn']}) on the Bridge page. Use it when the question says "
                      f"'this bridge' or names no bridge.]\n{q}")
             with st.spinner("BridgeWatch is checking the data…"):
                 try:

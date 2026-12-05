@@ -259,7 +259,7 @@ def app():
 
 def test_ui_starts_offline_without_crash(app):
     assert not app.exception
-    assert any("Offline mode" in w.value for w in app.warning)
+    assert any("AI offline" in c.value for c in app.caption)
     assert any("Draft for human review" in c.value for c in app.caption)
 
 
@@ -599,7 +599,7 @@ def test_chat_launcher_opens_and_keeps_state_across_reruns(app, fake_ask):
     assert app.session_state["bw_chat_open"] is True
     _send(app, "Any open work orders?")
     assert len(app.session_state["bw_chat_history"]) == 2          # user + assistant
-    app.session_state["main_tab"] = "Map"                           # tab change -> rerun
+    app.session_state["main_tab"] = "Queue"                           # tab change -> rerun
     app.run()
     assert app.session_state["bw_chat_open"] is True and len(app.session_state["bw_chat_history"]) == 2
     app.button(key="bw_chat_close").click().run()                   # minimize
@@ -610,14 +610,14 @@ def test_chat_launcher_opens_and_keeps_state_across_reruns(app, fake_ask):
 
 
 def test_chat_bridge_context_only_on_bridge_detail(app, fake_ask):
-    app.session_state["main_tab"] = "Bridge detail"
+    app.session_state["main_tab"] = "Bridge"
     app.run()
     _open_bridge(app, A001_SN)
     app.button(key="bw_fab_btn").click().run()
     assert any("Context: bridge A-13-001 0KB" in c.label for c in app.checkbox)
     _send(app, "What does the latest report say?")
     assert "[Context: the user is viewing bridge A-13-001 0KB" in fake_ask[-1]
-    app.session_state["main_tab"] = "Map"
+    app.session_state["main_tab"] = "Queue"
     app.run()
     assert not any("Context: bridge" in c.label for c in app.checkbox)
     _send(app, "Which crews can do joint work?")
@@ -635,7 +635,7 @@ def test_chat_citations_labels_and_open_evidence(app, fake_ask):
     ev_btn.click().run()
     assert not app.exception
     sel = app.session_state["ev_sel"]
-    assert app.session_state["bridge_sel"] == A001_SN and app.session_state["main_tab"] == "Bridge detail"
+    assert app.session_state["bridge_sel"] == A001_SN and app.session_state["main_tab"] == "Bridge"
     assert sel["file"] == "A-13-001_0KB_Ashfield_special_2026-08-07.pdf" and sel["page"] == 1
     assert any("Highlighted" in s.value for s in app.success)       # existing evidence preview reused
 
@@ -714,7 +714,7 @@ def test_corrections_apply_everywhere_and_revert(app):
         assert b["deck"] == "5" and b["edited_fields"]["DECK_COND_058"]["source_value"] == "6"
         assert not _flag_present()                                     # flags recomputed immediately
         # running app (rerun picks it up)
-        app.session_state["main_tab"] = "Bridge detail"
+        app.session_state["main_tab"] = "Bridge"
         app.run()
         _open_bridge(app, "A130010KBDOTNBI")
         assert {m.label: m.value for m in app.metric}["Deck ✏️"] == "5"
