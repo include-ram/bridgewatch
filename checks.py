@@ -330,7 +330,10 @@ def run():
         for rep_file, item, recorded, implied, reasoning, quote, qscore, model in rows:
             rep = byfile.get(rep_file)
             rv = _int(recorded)
-            if not rep or rv is None or implied is None or rv - implied < 2 or qscore < 85:
+            # Flag rule (validated on the 20% test split, see out/eval_results.md):
+            # words 2+ points below the rating, OR words describe Poor (<=4) while rated Fair+ (>=5).
+            crosses_poor = implied is not None and rv is not None and implied <= 4 and rv >= 5
+            if not rep or rv is None or implied is None or qscore < 85 or not (rv - implied >= 2 or crosses_poor):
                 continue
             br = nbi.loc[rep["structure_number"]].to_dict()
             add(rep, br, "TEXT_VS_RATING", 1 if implied <= 3 else 2,

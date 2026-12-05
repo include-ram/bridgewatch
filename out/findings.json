@@ -76,40 +76,6 @@
   "origin": "deficiency table"
  },
  {
-  "id": "F060",
-  "kind": "TEXT_VS_RATING",
-  "tier": 1,
-  "title": "Superstructure rated 5, but the report's own words describe about 3",
-  "detail": "\u201cFascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing\u201d \u2014 100% section loss of a fascia beam's bottom flange over 3 ft near the bearing is a serious loss of section affecting a primary structural component with possible local failure, matching FHWA 3 (Serious) rather than the 'fair' (5) label in the text.",
-  "structure_number": "B160614RMDOTNBI",
-  "bdept": "B-16-061",
-  "bin": "4RM",
-  "town": "Boston",
-  "report": "B-16-061_4RM_Boston_routine_2024-03-20.pdf",
-  "report_date": "2024-03-20",
-  "itype": "routine",
-  "evidence": [
-   {
-    "file": "B-16-061_4RM_Boston_routine_2024-03-20.pdf",
-    "page": 1
-   },
-   {
-    "rule": "FHWA Coding Guide, General Condition Ratings",
-    "note": "AI cross-check (claude-sonnet-5-5) compared the narrative with the FHWA definitions; the rating itself is unchanged"
-   }
-  ],
-  "action": {
-   "type": "QA review of the component rating",
-   "element": "Superstructure"
-  },
-  "adt": 66035,
-  "detour_km": 5,
-  "consequence": 5.67,
-  "status": "pending",
-  "owner": "MassDOT",
-  "label": "SIMULATED report"
- },
- {
   "id": "F024",
   "kind": "POSTING",
   "tier": 1,
@@ -808,6 +774,40 @@
   "urgency": "ASAP"
  },
  {
+  "id": "F060",
+  "kind": "TEXT_VS_RATING",
+  "tier": 2,
+  "title": "Superstructure rated 5, but the report's own words describe about 4",
+  "detail": "\u201cFascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing\u201d \u2014 The text states overall fair condition (5), but 100% bottom flange section loss on a fascia beam over 3 ft near the bearing is advanced section loss in a primary member, matching the FHWA 4 definition of 'advanced section loss, deterioration', though it is localized and not described as affecting capacity broadly.",
+  "structure_number": "B160614RMDOTNBI",
+  "bdept": "B-16-061",
+  "bin": "4RM",
+  "town": "Boston",
+  "report": "B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+  "report_date": "2024-03-20",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-061_4RM_Boston_routine_2024-03-20.pdf",
+    "page": 1
+   },
+   {
+    "rule": "FHWA Coding Guide, General Condition Ratings",
+    "note": "AI cross-check (claude-sonnet-5-5) compared the narrative with the FHWA definitions; the rating itself is unchanged"
+   }
+  ],
+  "action": {
+   "type": "QA review of the component rating",
+   "element": "Superstructure"
+  },
+  "adt": 66035,
+  "detour_km": 5,
+  "consequence": 5.67,
+  "status": "pending",
+  "owner": "MassDOT",
+  "label": "SIMULATED report"
+ },
+ {
   "id": "F034",
   "kind": "UNADDRESSED",
   "tier": 2,
@@ -1309,6 +1309,40 @@
   "urgency": "ASAP",
   "days_overdue": 670,
   "origin": "deficiency table"
+ },
+ {
+  "id": "F061",
+  "kind": "TEXT_VS_RATING",
+  "tier": 2,
+  "title": "Superstructure rated 5, but the report's own words describe about 4",
+  "detail": "\u201cRe-rating with measured section loss indicates posting required: H 20 tons, 3S2 33 tons.\u201d \u2014 The inspector states 'fair condition' (5), but measured section loss in primary girders requiring load posting indicates loss of capacity, which per calibration points below fair and best matches the FHWA 4 (poor) definition of advanced section loss.",
+  "structure_number": "B160813HPDOT634",
+  "bdept": "B-16-081",
+  "bin": "3HP",
+  "town": "Boston",
+  "report": "B-16-081_3HP_Boston_routine_2024-12-05.pdf",
+  "report_date": "2024-12-05",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-16-081_3HP_Boston_routine_2024-12-05.pdf",
+    "page": 1
+   },
+   {
+    "rule": "FHWA Coding Guide, General Condition Ratings",
+    "note": "AI cross-check (claude-sonnet-5-5) compared the narrative with the FHWA definitions; the rating itself is unchanged"
+   }
+  ],
+  "action": {
+   "type": "QA review of the component rating",
+   "element": "Superstructure"
+  },
+  "adt": 30400,
+  "detour_km": 2,
+  "consequence": 4.84,
+  "status": "pending",
+  "owner": "MassDOT",
+  "label": "SIMULATED report"
  },
  {
   "id": "F051",
@@ -2563,6 +2597,40 @@
   "urgency": "ASAP",
   "days_overdue": 782,
   "origin": "deficiency table"
+ },
+ {
+  "id": "F062",
+  "kind": "TEXT_VS_RATING",
+  "tier": 2,
+  "title": "Substructure rated 6, but the report's own words describe about 4",
+  "detail": "\u201cUndermining at abutment footing (approximately 216 LF)\u201d \u2014 Although the text says 'satisfactory,' undermining at the abutment footing over 216 LF is a scour-related loss of foundation support, matching FHWA 4 (advanced scour) rather than 6, while the wingwall rotation is a minor localized defect.",
+  "structure_number": "B280040KHDOTNBI",
+  "bdept": "B-28-004",
+  "bin": "0KH",
+  "town": "Buckland",
+  "report": "B-28-004_0KH_Buckland_routine_2024-08-15.pdf",
+  "report_date": "2024-08-15",
+  "itype": "routine",
+  "evidence": [
+   {
+    "file": "B-28-004_0KH_Buckland_routine_2024-08-15.pdf",
+    "page": 1
+   },
+   {
+    "rule": "FHWA Coding Guide, General Condition Ratings",
+    "note": "AI cross-check (claude-sonnet-5-5) compared the narrative with the FHWA definitions; the rating itself is unchanged"
+   }
+  ],
+  "action": {
+   "type": "QA review of the component rating",
+   "element": "Substructure"
+  },
+  "adt": 2451,
+  "detour_km": 5,
+  "consequence": 3.99,
+  "status": "pending",
+  "owner": "MassDOT",
+  "label": "SIMULATED report"
  },
  {
   "id": "F025",

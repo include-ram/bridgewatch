@@ -154,12 +154,27 @@ def run_report(path, con, max_pages=None):
 
 
 # ------------------------------------------------------------------ text vs rating
+CALIBRATION = ("\n\nCalibration: MassDOT inspectors rate the WHOLE component. An explicit overall statement "
+               "('Overall the deck is in satisfactory condition') is the inspector's judgement; localized "
+               "defects with modest quantities usually stay within one point of it. Go lower only when the "
+               "text describes loss of capacity: section loss through a primary member, perforation, "
+               "undermining of a footing, load path compromised, voids, or posting/closure needs.")
+
+
+def _calib_examples():
+    """Train-split examples only (see eval.py: chosen on 80% train, scored on 20% test)."""
+    import eval as E  # lazy: eval imports this module
+    ex = E.calib_examples(E.get_split())
+    return "\nExamples from other MassDOT reports (text -> recorded rating):\n" + "\n".join(
+        f"- item {i}: \"{t}\" -> {v}" for i, t, v in ex)
+
+
 def rating_check(component_item: str, recorded: str, narrative: str) -> dict:
     msgs = [{"role": "system", "content":
              "You compare an inspection report's words with the FHWA condition rating scale. "
              "You never change a rating; you only say which FHWA definition the text best matches, "
              "quoting the decisive words exactly. Return JSON only.\n\nFHWA General Condition Ratings:\n"
-             + ratings_text()},
+             + ratings_text() + CALIBRATION + _calib_examples()},
             {"role": "user", "content":
              f"NBI item {component_item} covers: {ITEM_SCOPE[component_item]}.\n"
              f"Report text about this component:\n{narrative[:4000]}\n\n"
