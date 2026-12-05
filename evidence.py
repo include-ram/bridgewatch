@@ -161,9 +161,15 @@ def nbi_record(structure_number: str, year: str = "2025") -> dict:
     row = b[b.STRUCTURE_NUMBER_008 == structure_number]
     h = _history()
     hy = h[(h.CURRENT_STRUCTURE_NUMBER_008 == structure_number) & (h.NBI_YEAR == year)]
+    fields = row.iloc[0][NBI_FIELDS].to_dict() if len(row) else None
+    if fields:
+        from checks import nbi_month_text
+        raw = str(fields.get("DATE_OF_INSPECT_090") or "")
+        fields["DATE_OF_INSPECT_090"] = (f"{raw} (MMYY {raw.zfill(4)} = {nbi_month_text(raw)})"
+                                         if raw.isdigit() else raw)
     return {
         "source": "DERIVED NBI record (database row) - not an inspection report, not a PDF",
-        "table_row": {"file": "DERIVED_bridges.csv", "fields": row.iloc[0][NBI_FIELDS].to_dict()} if len(row) else None,
+        "table_row": {"file": "DERIVED_bridges.csv", "fields": fields} if fields else None,
         "history_row": {"file": "DERIVED_rating_history.csv", "key": "CURRENT_STRUCTURE_NUMBER_008",
                         "NBI_YEAR": year,
                         "fields": hy.iloc[0][["NBI_YEAR", "STRUCTURE_NUMBER_008", "CURRENT_STRUCTURE_NUMBER_008",

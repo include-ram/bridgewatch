@@ -32,7 +32,15 @@ def status() -> str:
 
 
 def _cites(f):
-    return [e.get("note") or f"{e['file']} p.{e['page']}" for e in f["evidence"]]
+    """One line per piece of evidence, each with its own source label (never blended)."""
+    out = []
+    for e in f["evidence"]:
+        lab = f"[{e['label']}] " if e.get("label") else ""
+        if "file" in e:
+            out.append(f"{lab}{e['file']} p.{e['page']}" + (f" — {e['role']}" if e.get("role") else ""))
+        else:
+            out.append(f"{lab}{e.get('dataset') or e.get('rule')}: {e.get('note', '')}")
+    return out
 
 
 # ------------------------------------------------------------------ briefing
@@ -101,6 +109,11 @@ def followup_memo(f: dict, engineer: str = "") -> str:
     municipal = f.get("owner") == "Municipal"
     to = "Municipal Officials in Charge, Town of " + f["town"] if municipal else "District Bridge Engineer"
     att = "4-17/4-18" if municipal else "4-15/4-16"
+    element = (f.get("action") or {}).get("element", "finding").lower()
+    related = "; ".join(f"{w['work_order_id']} {w['work_type']} ({w['status']}, SIMULATED)"
+                        for w in f.get("related_work_orders") or [])
+    related_line = (f"\nRelated work orders on this structure that do NOT match this finding: {related}."
+                    if related else "")
     tmpl = f"""FOLLOW-UP CRITICAL DEFICIENCY NOTIFICATION (BIH Attachment {att}) - DRAFT
 
 To: {to}
@@ -110,10 +123,11 @@ Re: {f['bdept']} (BIN {f['bin']}), {f['town']} - structure {f['structure_number'
 The {f['itype']} inspection report dated {f['report_date']} ({f['report']}) identified:
   {f['detail']}
 
-As of {AS_OF:%B %d, %Y} ({days} days after the report), no matching work order was found in the
-work-order records available to this tool for this structure. (In this hackathon build those records
-are SIMULATED, so this is not proof that no work was done.) MassDOT Bridge Inspection Handbook 4.7.3 calls for follow-up
-no later than one month after the report of a Critical Deficiency.
+As of {AS_OF:%B %d, %Y} ({days} days after the report), no work order matching this {element}
+finding was found in the work-order records available to this tool. (In this hackathon build those
+records are SIMULATED, so this is not proof that no work was done.){related_line}
+MassDOT Bridge Inspection Handbook 4.7.3 calls for follow-up no later than one month after the
+report of a Critical Deficiency.
 
 Requested: please provide the status of this deficiency and the schedule for corrective action.
 

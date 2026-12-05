@@ -169,12 +169,17 @@ def get_report_findings(bridge_id: str = None, component: str = None, kind: str 
         if component and component.lower()[:4] not in (el + " " + f["title"].lower()):
             continue
         ev = next((e for e in f["evidence"] if "file" in e), {})
+        if f["id"] in {o["finding_id"] for o in out}:
+            continue                                   # one row per finding id
         out.append({"finding_id": f["id"], "bridge_id": f["structure_number"], "bdept": f["bdept"],
                     "town": f["town"], "kind": f["kind"], "tier": f["tier"], "title": f["title"],
-                    "detail": f["detail"][:240], "report": ev.get("file"), "page": ev.get("page"),
-                    "work_order_match": "No matching work order found in this dataset"
-                    if f["kind"] == "UNADDRESSED" else None,
-                    "label": LABEL["sim_report"]})
+                    "detail": f["detail"][:400], "report": ev.get("file"), "page": ev.get("page"),
+                    # each claim keeps its own source label and page
+                    "evidence": [{k: e[k] for k in ("file", "page", "dataset", "rule", "role", "note", "label")
+                                  if k in e} for e in f["evidence"]],
+                    "related_work_orders": f.get("related_work_orders"),
+                    "matching_work_orders": f.get("matching_work_orders"),
+                    "label": f.get("label", LABEL["sim_report"])})
     db = OUT / "bridgewatch.sqlite"
     public = []
     if db.exists():

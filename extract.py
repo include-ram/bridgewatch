@@ -21,7 +21,7 @@ FNAME_RE = re.compile(
     r"(?P<itype>routine|special|post-flood|[a-z-]+)_(?P<date>\d{4}-\d{2}-\d{2})"
 )
 STRUCT_RE = re.compile(r"\n([A-Z]\d{5}[0-9A-Z]{9})\n")  # NBI Item 8, 15 chars
-RATING_RE = re.compile(r"\n(58|59|60|61|62)\n[A-Z &]+\n([0-9N])\n")
+RATING_RE = re.compile(r"\n(58|59|60|61|62)\n[A-Z &]+\n([0-9N])\n([A-Z][A-Z ]*)(?=\n)")
 DEF_RE = re.compile(
     r"\n(\d{1,2})\n([A-Z]+ / [^\n]+)\n(.+?)\n([\d,.]+ ?[A-Z]{1,3})\n"
     r"(Minor|Moderate|Severe|Critical)\n(Immediate|ASAP|Prioritize|Schedule)(?=\n)",
@@ -60,8 +60,10 @@ def parse_pdf(path: Path, source: str) -> dict:
     rep["remarks"] = ""
     for pno, text in enumerate(pages, start=1):
         t = "\n" + text
-        for item, val in RATING_RE.findall(t):
-            rep["ratings"].setdefault(item, {"value": val, "page": pno})
+        for item, val, label in RATING_RE.findall(t):
+            # keep the CONDITION label exactly as printed (e.g. 4 POOR, 3 SERIOUS); never derive it
+            rep["ratings"].setdefault(item, {"value": val, "page": pno,
+                                             "label_as_printed": label.strip() or None})
         for num, elem, desc, qty, sev, urg in DEF_RE.findall(t):
             comp, element = [x.strip() for x in elem.split("/", 1)]
             rep["deficiencies"].append({
@@ -84,9 +86,13 @@ def parse_pdf(path: Path, source: str) -> dict:
                         "text": r.group(3).strip(), "page": pno})
                 elif f:
                     rep["inspection_freq_months"] = int(f.group(1))
+                    rep["inspection_freq_statement"] = {"text": line, "page": pno}
                 else:
                     rep["recommendations"].append({"urgency": None, "element": None,
                                                    "text": line, "page": pno})
+        lg = re.search(r"Urgency:\s*(Immediate \(I\)[^;]*);", text)
+        if lg and "urgency_legend" not in rep:
+            rep["urgency_legend"] = {"immediate": _clean(lg.group(1)), "page": pno}
         if "REMARKS" in text:
             rem = text.split("REMARKS", 1)[1].split("RECOMMENDATIONS", 1)[0]
             rep["remarks"] = _clean(rem)

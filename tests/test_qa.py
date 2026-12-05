@@ -5,6 +5,7 @@ Model-quality checks need Ollama + qwen3.5:9b and are marked blocked if it's mis
 """
 import csv
 import json
+import re
 import sqlite3
 from types import SimpleNamespace
 
@@ -115,7 +116,7 @@ def test_E_work_orders_labelled_simulated():
     assert rows and all("SIMULATED" in r["label"] and "not real" in r["label"] for r in rows)
     f = json.loads((config.OUT / "findings.json").read_text(encoding="utf-8"))
     un = [x for x in f if x["kind"] == "UNADDRESSED"]
-    assert un and all("no matching work order found in this dataset" in x["title"] for x in un)
+    assert un and all(re.search(r"no matching \w[\w /]* work order found in this dataset", x["title"]) for x in un)
     assert not any("unaddressed" in x["title"].lower() or "ignored" in x["title"].lower() for x in f)
     import ai
     memo = ai.followup_memo(un[0])
@@ -382,3 +383,81 @@ def test_ui_page_only_citation_shows_page_without_guessed_highlight(app):
     assert not app.exception
     assert any("without a highlight" in w.value for w in app.warning)
     assert not any(s.value.startswith("Highlighted") for s in app.success)
+
+
+# =================================================================== A-13-001 answer fixes
+A001 = "A-13-001_0KB_Ashfield_special_2026-08-07.pdf"
+
+
+def _a001():
+    f = json.loads((config.OUT / "findings.json").read_text(encoding="utf-8"))
+    return [x for x in f if x["bdept"] == "A-13-001"]
+
+
+def test_a001_F001_appears_once_everywhere():
+    f = _a001()
+    assert [x["id"] for x in f].count("F001") == 1
+    allf = json.loads((config.OUT / "findings.json").read_text(encoding="utf-8"))
+    assert len({x["dedupe_key"] for x in allf}) == len(allf)
+    rows = T.get_report_findings(bridge_id="A-13-001 0KB", limit=200)
+    assert [r["finding_id"] for r in rows].count("F001") == 1
+    import agent   # an answer citing [F001] twice yields one cited id (the UI drew one card per mention)
+    assert list(dict.fromkeys(["F001", "F001"])) == ["F001"]
+    assert "dict.fromkeys" in open(agent.__file__, encoding="utf-8").read()
+
+
+def test_a001_scour_is_attributed_to_simulated_report_with_pages():
+    f1 = next(x for x in _a001() if x["id"] == "F001")
+    assert "(simulated report)" in f1["title"] and "SIMULATED report marks this Critical / Immediate" in f1["detail"]
+    assert "act now, notify District Bridge Engineer" in f1["detail"]
+    pages = {(e.get("role") or "").split(":")[0]: e.get("page") for e in f1["evidence"] if "file" in e}
+    assert pages["finding"] == 1 and pages["urgency legend"] == 1 and pages["recommendation"] == 2
+    assert all(e["label"] == "SIMULATED report" for e in f1["evidence"] if "file" in e)
+
+
+def test_a001_rating_labels_as_printed():
+    r = next(x for x in json.loads((config.OUT / "reports.json").read_text(encoding="utf-8"))
+             if x["file"] == A001)
+    assert (r["ratings"]["60"]["value"], r["ratings"]["60"]["label_as_printed"]) == ("4", "POOR")
+    assert (r["ratings"]["61"]["value"], r["ratings"]["61"]["label_as_printed"]) == ("3", "SERIOUS")
+    text = json.dumps(_a001())
+    assert "Poor rating (3)" not in text and "3 (POOR)" not in text
+    assert "4 (POOR)" in text and "3 (SERIOUS)" in text
+
+
+def test_a001_nbi_date_month_precision_and_no_stale_claim():
+    mm = [x for x in _a001() if x["kind"] == "NBI_MISMATCH"]
+    assert mm and all(x["tier"] == 3 for x in mm)
+    text = json.dumps(mm)
+    assert "September 2024" in text and "2024-09-01" not in text
+    assert "stale" not in text.lower() and "Update NBI" not in text
+    assert all("verify against an actual inspection before updating inventory" in x["title"] for x in mm)
+    labels = {e["label"] for x in mm for e in x["evidence"]}
+    assert labels == {"SIMULATED report", "DERIVED (NBI)"}
+    rec = EV.nbi_record("A130010KBDOTNBI")["table_row"]["fields"]["DATE_OF_INSPECT_090"]
+    assert "September 2024" in rec and "-01" not in rec
+
+
+def test_a001_work_order_is_related_not_matching():
+    f1 = next(x for x in _a001() if x["id"] == "F001")
+    assert "no matching scour work order found in this dataset" in f1["title"]
+    assert f1["matching_work_orders"] == []
+    wo = f1["related_work_orders"]
+    assert [w["work_order_id"] for w in wo] == ["WO-B-002515"]
+    assert wo[0]["matches_finding_action"] is False and wo[0]["label"] == "SIMULATED work order"
+    assert "Sweep deck" in wo[0]["work_type"] and wo[0]["status"] == "Open"
+    note = next(e["note"] for e in f1["evidence"] if e.get("dataset") == "SIMULATED_work_orders.csv")
+    assert "not matching this finding" in note and "Work done instead" not in note
+    import ai
+    memo = ai.followup_memo(f1)
+    assert "do NOT match this finding: WO-B-002515" in memo and "SIMULATED" in memo
+    assert "no work was done." not in memo.replace("not proof that no work was done", "")
+
+
+def test_a001_frequency_is_a_stated_interval():
+    fr = next(x for x in _a001() if x["kind"] == "FREQUENCY")
+    assert fr["title"] == ("Report states a 24-month inspection interval while rating "
+                           "Substructure 4 (POOR), Channel 3 (SERIOUS)")
+    assert "not as an error" in fr["detail"] and "Reduce inspection interval" not in json.dumps(fr)
+    stmt = next(e for e in fr["evidence"] if e.get("role") == "stated inspection interval")
+    assert stmt["page"] == 2

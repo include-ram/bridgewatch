@@ -19,7 +19,11 @@ MAX_STEPS = 4
 SYSTEM = """You are BridgeWatch, an assistant for MassDOT bridge engineers and town public-works staff.
 Answer ONLY from tool results. Call tools to get facts; never invent bridges, findings, dates or numbers.
 Cite finding ids like [F012] or work order ids like [WO-B-002041] for every claim.
-Say "no matching work order found in this dataset" rather than "unaddressed" or "ignored".
+Say "no matching <element> work order found in this dataset" rather than "unaddressed" or "no work was done".
+A related work order (same bridge, different repair) is not a matching one; never present it as a response.
+Keep each claim's source label (SIMULATED report, SIMULATED work order, DERIVED NBI) next to the claim.
+Use condition labels exactly as printed (e.g. 4 POOR, 3 SERIOUS); never label a number yourself.
+NBI Item 90 dates are month/year only (e.g. September 2024); never add a day.
 Never say a bridge is safe or unsafe and never assign a rating; you summarize evidence for a human.
 Sources are separate. What an inspection REPORT says comes only from get_report_evidence or
 get_report_findings; cite it as (file.pdf p.N). NBI history (get_bridge_history) is a DERIVED inventory
@@ -122,7 +126,7 @@ def ask(question: str, on_step=None) -> dict:
         out = llm.chat(msgs + [{"role": "user", "content": "Write the final answer now from the results."}])
         answer = out["text"] or "I could not answer within 4 steps."
 
-    cited = re.findall(r"\[((?:F\d{3})|(?:WO-[A-Z]-\d+)|(?:P:[^\]]+))\]", answer)
+    cited = list(dict.fromkeys(re.findall(r"\[((?:F\d{3})|(?:WO-[A-Z]-\d+)|(?:P:[^\]]+))\]", answer)))
     dropped = [c for c in cited if c not in seen]
     for c in dropped:
         answer = answer.replace(f"[{c}]", "[unverified id removed]")

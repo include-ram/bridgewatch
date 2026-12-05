@@ -201,15 +201,17 @@ with tab_q:
             left, right = st.columns([3, 2])
             with left:
                 st.markdown(f"**What:** {f['detail']}")
-                st.caption("🟧 SIMULATED report (bridge identity and NBI ratings are real) · "
+                st.caption("Each evidence line below carries its own source label · "
                            f"Owner: {f.get('owner', '-')} (NBI Item 22)")
                 st.markdown(f"**Report:** `{f['report']}` ({f['itype']}, {f['report_date']})  ·  "
                             f"ADT {f['adt'] or '-'} · detour {f['detour_km'] or '-'} km")
                 st.markdown("**Evidence**")
                 for e in f["evidence"]:
-                    st.markdown(f"- 📄 `{e['file']}` page {e['page']}" if "file" in e
-                                else f"- 📘 **{e['rule']}**: {e['note']}" if "rule" in e
-                                else f"- 🗂️ `{e['dataset']}`: {e['note']}")
+                    tag = f" · _{e['label']}_" if e.get("label") else ""
+                    st.markdown(f"- 📄 `{e['file']}` p.{e['page']}{tag}" + (f" — {e['role']}" if e.get("role") else "")
+                                if "file" in e
+                                else f"- 📘 **{e['rule']}**{tag}: {e['note']}" if "rule" in e
+                                else f"- 🗂️ `{e['dataset']}`{tag}: {e['note']}")
                 if a:
                     st.markdown(f"**Proposed action:** {a.get('type')}")
                     crew = a.get("crew")
