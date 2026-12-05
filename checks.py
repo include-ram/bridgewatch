@@ -14,7 +14,7 @@ from datetime import date, timedelta
 
 import pandas as pd
 
-from config import (AS_OF, COMPONENTS, DATA, EXPECTED_URGENCY, NBI_COLS, OUT,
+from config import (AS_OF, CRITICAL_FOLLOWUP_DAYS, COMPONENTS, DATA, EXPECTED_URGENCY, NBI_COLS, OUT,
                     RATING_TOLERANCE, SEVERITY_RANK, URGENCY_DAYS, URGENCY_RANK)
 
 # ---------------------------------------------------------------- reference data
@@ -121,6 +121,12 @@ def pick_crew(crews, district, element):
             "winter_restriction": c.WINTER_RESTRICTION}
 
 
+def owner_of(br):
+    """NBI Item 22: 01 state highway agency; 02 county; 03 town; 04 city."""
+    o = str(br.get("OWNER_022") or "").zfill(2)
+    return "MassDOT" if o == "01" else "Municipal" if o in ("02", "03", "04") else "Other"
+
+
 def consequence(br):
     """Traffic x detour: who is hurt if this bridge has to close."""
     adt = _int(br.get("ADT_029")) or 0
@@ -146,7 +152,8 @@ def run():
             "town": rep["town"], "report": rep["file"], "report_date": rep["date"],
             "itype": rep["itype"], "evidence": evidence, "action": action,
             "adt": _int(br.get("ADT_029")), "detour_km": _int(br.get("DETOUR_KILOS_019")),
-            "consequence": consequence(br), "status": "pending", **extra,
+            "consequence": consequence(br), "status": "pending",
+            "owner": owner_of(br), "label": "SIMULATED report", **extra,
         })
 
     # fallback join: BR. DEPT. NO. + BIN = first 9 chars of Item 8
@@ -200,13 +207,17 @@ def run():
             days_over = (AS_OF - due).days
             tier = 1 if d["urgency"] == "Immediate" or d["severity"] == "Critical" else 2
             add(rep, br, "UNADDRESSED", tier,
-                f"{d['urgency']} {d['element'].lower()} finding not acted on ({days_over} days overdue)",
+                f"{d['urgency']} {d['element'].lower()} finding: no matching work order found in this dataset "
+                f"({(AS_OF - rdate).days} days since report)",
                 f"{d['description']}" + (f" ({d['qty']})" if d.get("qty") else ""),
                 [cite(d["page"]),
                  {"dataset": "SIMULATED_work_orders.csv",
                   "note": f"{len(bwo)} work orders since {rep['date']}; none of type "
                           f"{sorted(ok_types)}. Work done instead: {other or 'none'}"},
-                 {"dataset": "DERIVED_projects.csv", "note": f"No design-build project mentions {rep['bdept']}"}],
+                 {"dataset": "DERIVED_projects.csv", "note": f"No design-build project mentions {rep['bdept']}"}]
+                + ([{"rule": "MassDOT Bridge Inspection Handbook 4.7.3",
+                     "note": f"Critical deficiency follow-up due within {CRITICAL_FOLLOWUP_DAYS} days of the report; "
+                             f"{(AS_OF - rdate).days} days have passed"}] if tier == 1 else []),
                 action={"type": "Emergency work order" if tier == 1 else "Work order",
                         "element": d["element"], "severity": d["severity"], "urgency": d["urgency"],
                         "crew": pick_crew(crews, district, d["element"]),
@@ -303,6 +314,33 @@ def run():
                     f"{a['file']} ({a['date']}) vs {z['file']} ({z['date']}).",
                     [{"file": a["file"], "page": a["ratings"][item]["page"]}, {"file": z["file"], "page": r["page"]}],
                     action={"type": "Reconcile ratings / QA review of routine inspection", "element": COMPONENTS[item]})
+
+    # 7) Report words vs report rating (AI cross-check cached by extract_llm.py crosscheck).
+    #    The model never changes a rating; a 2+ point gap is flagged for a human.
+    dbp = OUT / "bridgewatch.sqlite"
+    if dbp.exists():
+        import sqlite3
+        con = sqlite3.connect(dbp)
+        try:
+            rows = con.execute("SELECT report, item, recorded, implied, reasoning, quote, quote_score, model "
+                               "FROM rating_checks").fetchall()
+        except sqlite3.OperationalError:
+            rows = []
+        byfile = {r["file"]: r for r in cur}
+        for rep_file, item, recorded, implied, reasoning, quote, qscore, model in rows:
+            rep = byfile.get(rep_file)
+            rv = _int(recorded)
+            if not rep or rv is None or implied is None or rv - implied < 2 or qscore < 85:
+                continue
+            br = nbi.loc[rep["structure_number"]].to_dict()
+            add(rep, br, "TEXT_VS_RATING", 1 if implied <= 3 else 2,
+                f"{COMPONENTS[item]} rated {rv}, but the report's own words describe about {implied}",
+                f"“{quote}” — {reasoning}",
+                [{"file": rep_file, "page": rep["ratings"][item]["page"]},
+                 {"rule": "FHWA Coding Guide, General Condition Ratings",
+                  "note": f"AI cross-check ({model}) compared the narrative with the FHWA definitions; "
+                          "the rating itself is unchanged"}],
+                action={"type": "QA review of the component rating", "element": COMPONENTS[item]})
 
     findings.sort(key=lambda f: (f["tier"], -f["consequence"], -(f.get("days_overdue") or 0)))
     (OUT / "findings.json").write_text(json.dumps(findings, indent=1, default=str), encoding="utf-8")

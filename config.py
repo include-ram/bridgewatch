@@ -29,7 +29,10 @@ AS_OF = date(2026, 12, 5)
 
 # Report legend: Immediate = act now; ASAP = within weeks; Prioritize = next
 # maintenance cycle; Schedule = routine. Converted to days for the overdue check.
-URGENCY_DAYS = {"Immediate": 7, "ASAP": 60, "Prioritize": 365, "Schedule": None}
+# Immediate/Critical: MassDOT Bridge Inspection Handbook 4.7.3 - follow-up "no later
+# than one month after the report of Critical Deficiency".
+URGENCY_DAYS = {"Immediate": 30, "ASAP": 60, "Prioritize": 365, "Schedule": None}
+CRITICAL_FOLLOWUP_DAYS = 30
 
 # Urgency the legend implies for each severity. A mismatch is a QA flag.
 EXPECTED_URGENCY = {

@@ -4,3 +4,5 @@ out/streamlit.log
 out/audit_log.csv
 out/decisions.json
 out/scan_*.json
+out/bridgewatch.sqlite-journal
+out/batch_*.log

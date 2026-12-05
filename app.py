@@ -12,7 +12,8 @@ import fitz
 import pandas as pd
 import streamlit as st
 
-import grok
+import ai
+import llm
 from config import AS_OF, DATA, OUT, REPORT_DIRS
 
 st.set_page_config(page_title="BridgeWatch", page_icon="🌉", layout="wide")
@@ -20,14 +21,14 @@ st.set_page_config(page_title="BridgeWatch", page_icon="🌉", layout="wide")
 AUDIT = OUT / "audit_log.csv"
 DECISIONS = OUT / "decisions.json"
 TIER_LABEL = {1: "🔴 Act now", 2: "🟠 Overdue / review", 3: "🟡 Reconcile", 4: "⚪ Info"}
-KIND_LABEL = {"UNADDRESSED": "Finding not acted on", "NBI_MISMATCH": "Report vs inventory",
+KIND_LABEL = {"UNADDRESSED": "No matching work order", "NBI_MISMATCH": "Report vs inventory",
               "RAPID_DECLINE": "Rapid decline", "POSTING": "Load posting missing",
-              "FREQUENCY": "Inspection interval", "QA_URGENCY": "Report QA"}
+              "FREQUENCY": "Inspection interval", "QA_URGENCY": "Report QA",
+              "TEXT_VS_RATING": "Words vs rating"}
 
 
 # ------------------------------------------------------------------ data
-@st.cache_data
-def load_findings():
+def load_findings():  # not cached: checks.py may refresh it
     return json.loads((OUT / "findings.json").read_text(encoding="utf-8"))
 
 
@@ -62,7 +63,7 @@ def record(fid, decision, who, note, finding):
         w.writerow([d[fid]["at"], fid, f"{finding['bdept']} {finding['bin']}", finding["kind"],
                     finding["title"], decision, who, note,
                     " | ".join(e.get("note") or f"{e['file']} p.{e['page']}" for e in finding["evidence"]),
-                    grok.text_model() if grok.available() else "none (rules only)"])
+                    llm.MODEL if llm.available() else "none (rules only)"])
 
 
 def find_pdf(name):
@@ -93,7 +94,7 @@ for f in findings:
 with st.sidebar:
     st.title("🌉 BridgeWatch")
     st.caption("Inspection reports → actions, with an engineer signing off on every one.")
-    engineer = st.text_input("Signed in as", value=st.session_state.get("eng", "District Bridge Engineer"))
+    engineer = st.text_input("Signed in as", value=st.session_state.get("eng", "District Bridge Inspection Engineer"))
     st.session_state["eng"] = engineer
     st.divider()
     district = st.radio("District", ["All", "District 1 (Western MA)", "District 4/6 (Greater Boston)"])
@@ -103,10 +104,13 @@ with st.sidebar:
                            format_func=KIND_LABEL.get)
     show_done = st.checkbox("Show decided items", value=False)
     st.divider()
-    if grok.available():
-        st.success(f"Grok connected · {grok.text_model()}")
+    if llm.available():
+        st.success(llm.status())
     else:
-        st.warning("Grok offline (no XAI_API_KEY). Rules still run; drafts use templates.")
+        st.warning(f"Offline mode — {llm.status()}. Rules, queue and bridge pages still work; "
+                   "drafts use templates.")
+    st.markdown("**Source labels**  \n🟦 PUBLIC real published · 🟩 DERIVED built from public · "
+                "🟧 SIMULATED synthetic stand-in")
     st.caption(f"As of {AS_OF:%b %d, %Y} · Hackathon data: PUBLIC + DERIVED + SIMULATED. "
                "Simulated findings are not real bridge conditions.")
 
@@ -136,11 +140,35 @@ c1.metric("Reports read", sum(r["source"] in ("current", "prior") for r in repor
           help="Current + prior-cycle simulated reports, parsed with page citations")
 c2.metric("Deficiencies extracted", sum(len(r.get("deficiencies", [])) for r in reports))
 c3.metric("🔴 Act now", sum(f["tier"] == 1 and f["status"] == "pending" for f in findings))
-c4.metric("Urgent findings never acted on", sum(f["kind"] == "UNADDRESSED" for f in findings))
+c4.metric("Urgent findings, no matching work order", sum(f["kind"] == "UNADDRESSED" for f in findings))
 c5.metric("Decisions logged", len(decisions))
 
-tab_q, tab_map, tab_scan, tab_ask, tab_audit = st.tabs(
-    ["Action queue", "Map", "Scanned reports (Grok vision)", "Ask Grok", "Audit log"])
+tab_q, tab_bridge, tab_ask, tab_map, tab_scan, tab_audit, tab_data = st.tabs(
+    ["Action queue", "Bridge detail", "Ask BridgeWatch", "Map", "Scanned reports (AI vision)",
+     "Audit log", "Dataset"])
+
+# ------------------------------------------------------------------ dataset browser
+with tab_data:
+    st.markdown("Browse the hackathon data as provided. **PUBLIC** = real published, "
+                "**DERIVED** = built from public sources, **SIMULATED** = synthetic stand-in.")
+    kind = st.radio("Show", ["Tables (CSV)", "Report PDFs"], horizontal=True)
+    if kind.startswith("Tables"):
+        csvs = sorted(p.name for p in DATA.glob("*.csv"))
+        fname = st.selectbox("File", csvs)
+        df = pd.read_csv(DATA / fname, dtype=str, low_memory=False)
+        st.caption(f"{len(df):,} rows × {df.shape[1]} columns")
+        q = st.text_input("Filter rows containing (e.g. a bridge number like B-16-061 or B16061)")
+        if q:
+            df = df[df.apply(lambda r: r.str.contains(q, case=False, na=False, regex=False).any(), axis=1)]
+            st.caption(f"{len(df):,} matching rows")
+        st.dataframe(df.head(2000), hide_index=True, width="stretch", height=480)
+    else:
+        folder = st.selectbox("Folder", list(REPORT_DIRS), format_func=lambda k: REPORT_DIRS[k].name)
+        pdfs = sorted(p.name for p in REPORT_DIRS[folder].glob("*.pdf"))
+        pdf = st.selectbox(f"Report ({len(pdfs)} files)", pdfs)
+        doc = fitz.open(REPORT_DIRS[folder] / pdf)
+        pg = st.number_input(f"Page (1–{len(doc)})", 1, len(doc), 1)
+        st.image(doc[pg - 1].get_pixmap(dpi=100).tobytes("png"), width="stretch")
 
 # ------------------------------------------------------------------ queue
 with tab_q:
@@ -148,18 +176,21 @@ with tab_q:
     for f in view:
         a = f.get("action") or {}
         head = (f"{TIER_LABEL[f['tier']]} · **{f['bdept']} {f['bin']} {f['town']}** · "
-                f"{KIND_LABEL[f['kind']]} · {f['title']}")
+                f"{KIND_LABEL[f['kind']]} · {f['title']} · 🟧 {f.get('owner', '')}")
         if f["status"] != "pending":
             head += f"  ✅ {f['status']}"
         with st.expander(head, expanded=False):
             left, right = st.columns([3, 2])
             with left:
                 st.markdown(f"**What:** {f['detail']}")
+                st.caption("🟧 SIMULATED report (bridge identity and NBI ratings are real) · "
+                           f"Owner: {f.get('owner', '-')} (NBI Item 22)")
                 st.markdown(f"**Report:** `{f['report']}` ({f['itype']}, {f['report_date']})  ·  "
                             f"ADT {f['adt'] or '-'} · detour {f['detour_km'] or '-'} km")
                 st.markdown("**Evidence**")
                 for e in f["evidence"]:
                     st.markdown(f"- 📄 `{e['file']}` page {e['page']}" if "file" in e
+                                else f"- 📘 **{e['rule']}**: {e['note']}" if "rule" in e
                                 else f"- 🗂️ `{e['dataset']}`: {e['note']}")
                 if a:
                     st.markdown(f"**Proposed action:** {a.get('type')}")
@@ -180,19 +211,28 @@ with tab_q:
                     if ec:
                         st.markdown(f"- Interim: item {ec['item_no']} *{ec['description']}* "
                                     f"{money(ec['low_bid_unit'])}/{ec['unit']}")
-                b1, b2 = st.columns(2)
-                if b1.button("🤖 Grok briefing", key="b" + f["id"]):
-                    with st.spinner("Grok is reading the evidence…"):
-                        st.session_state["brief" + f["id"]] = grok.brief(f)
-                if a.get("critical_deficiency_log") and b2.button("📝 Draft Critical Deficiency log",
+                b1, b2, b3 = st.columns(3)
+                if b1.button("🤖 AI briefing", key="b" + f["id"]):
+                    with st.spinner("Reading the evidence…"):
+                        st.session_state["brief" + f["id"]] = ai.brief(f)
+                if a.get("critical_deficiency_log") and b2.button("📝 Critical Deficiency form",
                                                                    key="cd" + f["id"]):
-                    with st.spinner("Drafting BIH 4.7.1 form…"):
-                        st.session_state["cdres" + f["id"]] = grok.critical_deficiency_log(f, engineer)
+                    with st.spinner("Drafting BIH 4.7 form…"):
+                        st.session_state["cdres" + f["id"]] = ai.critical_deficiency_log(f, engineer)
+                if f["kind"] == "UNADDRESSED" and f["tier"] == 1 and b3.button("✉️ Follow-up memo",
+                                                                                key="fm" + f["id"]):
+                    with st.spinner("Drafting BIH 4.7.3 follow-up…"):
+                        st.session_state["memo" + f["id"]] = ai.followup_memo(f, engineer)
+                if "memo" + f["id"] in st.session_state:
+                    memo = st.text_area("Follow-up memo — DRAFT, edit before sending",
+                                        st.session_state["memo" + f["id"]], height=320, key="mt" + f["id"])
+                    st.download_button("Export memo (.md)", memo,
+                                       file_name=f"followup_{f['bdept']}_{f['bin']}.md", key="dm" + f["id"])
                 if "brief" + f["id"] in st.session_state:
                     st.info(st.session_state["brief" + f["id"]])
                 if "cdres" + f["id"] in st.session_state:
                     cd = st.session_state["cdres" + f["id"]]
-                    st.markdown("**Critical Deficiency Activity Log — DRAFT, not submitted**")
+                    st.markdown("**Critical Deficiency Activity Log / Verification Form — DRAFT, not submitted**")
                     st.json(cd)
                     st.download_button("Download draft (JSON)", json.dumps(cd, indent=1, default=str),
                                        file_name=f"CD_log_{f['bdept']}_{f['bin']}.json",
@@ -214,6 +254,62 @@ with tab_q:
                     if img:
                         st.image(img, width="stretch")
 
+# ------------------------------------------------------------------ bridge detail
+with tab_bridge:
+    import sqlite3
+
+    import tools as T
+    flagged = sorted({f["structure_number"] for f in findings},
+                     key=lambda s: min(f["tier"] for f in findings if f["structure_number"] == s))
+    allb = flagged + [s for s in bridges.STRUCTURE_NUMBER_008 if s not in set(flagged)]
+    lab = dict(zip(bridges.STRUCTURE_NUMBER_008,
+                   bridges.STRUCTURE_NUMBER_008.str[0] + "-" + bridges.STRUCTURE_NUMBER_008.str[1:3] + "-"
+                   + bridges.STRUCTURE_NUMBER_008.str[3:6] + " " + bridges.STRUCTURE_NUMBER_008.str[6:9]
+                   + " · " + bridges.TOWN + " · " + bridges.FACILITY_CARRIED_007.str.strip()))
+    sn = st.selectbox("Bridge (flagged bridges first)", allb, format_func=lambda s: lab.get(s, s))
+    b = bridges[bridges.STRUCTURE_NUMBER_008 == sn].iloc[0]
+    st.subheader(lab[sn])
+    st.caption(f"Crosses {b.FEATURES_DESC_006A.strip()} · built {b.YEAR_BUILT_027} · ADT {b.ADT_029} · "
+               f"detour {b.DETOUR_KILOS_019} km · owner code {b.OWNER_022} · 🟩 DERIVED (NBI 2025)")
+    m1, m2, m3, m4, m5 = st.columns(5)
+    for col, (lbl, c) in zip((m1, m2, m3, m4, m5), [("Deck", "DECK_COND_058"), ("Superstructure", "SUPERSTRUCTURE_COND_059"),
+                                                   ("Substructure", "SUBSTRUCTURE_COND_060"), ("Channel", "CHANNEL_COND_061"),
+                                                   ("Culvert", "CULVERT_COND_062")]):
+        col.metric(lbl, b[c])
+    hist = pd.DataFrame(T.get_bridge_history(sn))
+    if not hist.empty:
+        h = hist.set_index(hist.year.astype(int))[["deck", "super", "sub", "channel", "culvert"]]
+        h = h.apply(pd.to_numeric, errors="coerce").dropna(axis=1, how="all")
+        st.markdown("**Condition rating history** (0–9, 4 = poor) · 🟩 DERIVED")
+        st.line_chart(h, height=220)
+    fl = [f for f in findings if f["structure_number"] == sn]
+    st.markdown(f"**Flags from inspection reports ({len(fl)})** · 🟧 SIMULATED reports")
+    for f in fl:
+        ev = next((e for e in f["evidence"] if "file" in e), {})
+        st.markdown(f"- {TIER_LABEL[f['tier']]} [{f['id']}] {f['title']} — 📄 `{ev.get('file')}` p.{ev.get('page')}")
+    dbp = OUT / "bridgewatch.sqlite"
+    if dbp.exists():
+        con = sqlite3.connect(dbp)
+        rc = pd.read_sql("SELECT report, item, recorded, implied, reasoning, quote FROM rating_checks", con)
+        rc = rc[rc.report.str.startswith(lab[sn][:8])]
+        if not rc.empty:
+            st.markdown("**Report words vs report rating** (AI cross-check; flags only, never changes a rating)")
+            rc["gap"] = (rc.implied - pd.to_numeric(rc.recorded, errors="coerce")).abs()
+            st.dataframe(rc, hide_index=True, width="stretch")
+        key6 = sn[:6]
+        pf = pd.read_sql("SELECT report, page, data, quote_score FROM llm_findings WHERE verified=1", con)
+        pf = pf[pf.report.str.upper().str.replace("-", "").str.contains(key6)]
+        if not pf.empty:
+            st.markdown(f"**Findings extracted from the real report ({len(pf)})** · 🟦 PUBLIC · quotes verified on the page")
+            for r in pf.itertuples():
+                d = json.loads(r.data)
+                st.markdown(f"- **{d['component']}** {d.get('element') or ''}: {d['observed_condition']}  \n"
+                            f"  > “{d['evidence_quote']}” — `{r.report}` p.{r.page}")
+    wo = pd.DataFrame(T.get_work_orders(sn, limit=50))
+    st.markdown(f"**Work orders ({len(wo)})** · 🟧 SIMULATED")
+    if not wo.empty:
+        st.dataframe(wo.drop(columns=["bridge_id", "label"]), hide_index=True, width="stretch", height=250)
+
 # ------------------------------------------------------------------ map
 with tab_map:
     worst = {}
@@ -233,7 +329,7 @@ with tab_map:
 
 # ------------------------------------------------------------------ scanned
 with tab_scan:
-    st.markdown("10 reports arrive as noisy scans with **no text layer**. Grok vision reads them; "
+    st.markdown("10 reports arrive as noisy scans with **no text layer**. the vision model reads them; "
                 "we score it against the clean twin of the same report.")
     scans = sorted(p.name for p in REPORT_DIRS["scanned"].glob("*.pdf"))
     name = st.selectbox("Scanned report", scans)
@@ -242,9 +338,9 @@ with tab_scan:
         st.image(page_png(name, 1), caption="Page 1 as received", width="stretch")
     with c2:
         cache = OUT / f"scan_{Path(name).stem}.json"
-        if st.button("🤖 Read with Grok vision", disabled=not grok.available()):
-            with st.spinner("Grok is reading the scan…"):
-                res = grok.read_scanned(find_pdf(name))
+        if st.button("🤖 Read with AI vision", disabled=not llm.available()):
+            with st.spinner("Reading the scan…"):
+                res = ai.read_scanned(find_pdf(name))
                 cache.write_text(json.dumps(res, indent=1))
         if cache.exists():
             res = json.loads(cache.read_text())
@@ -254,7 +350,7 @@ with tab_scan:
                 rows, ok, n = [], 0, 0
                 for k, v in twin["ratings"].items():
                     got = str((res.get("ratings") or {}).get(k))
-                    rows.append({"field": f"Item {k}", "truth": v["value"], "grok": got,
+                    rows.append({"field": f"Item {k}", "truth": v["value"], "model": got,
                                  "match": got == v["value"]})
                     ok += got == v["value"]; n += 1
                 truth_d = {(d["element"].lower(), d["severity"], d["urgency"]) for d in twin["deficiencies"]}
@@ -265,16 +361,40 @@ with tab_scan:
                 st.metric("Deficiencies matched (element+severity+urgency)", f"{hit}/{len(truth_d)}")
                 st.dataframe(pd.DataFrame(rows), hide_index=True)
             st.json(res, expanded=False)
-        elif not grok.available():
-            st.info("Set XAI_API_KEY to enable vision extraction.")
+        elif not llm.available():
+            st.info("Offline mode: connect a vision-capable model to read scans.")
 
 # ------------------------------------------------------------------ ask
 with tab_ask:
-    q = st.text_input("Ask about the backlog",
-                      placeholder="Which Western MA bridges need the contractor crew before spring?")
-    if q:
-        with st.spinner("Grok is thinking…"):
-            st.markdown(grok.ask(q, findings))
+    st.markdown("Ask in plain English. The agent calls tools on the data; every step is shown, "
+                "and only ids a tool returned can be cited.")
+    examples = ["Which Western Mass bridges have findings with no matching work order?",
+                "What work was done on B-16-061 after its 2024 inspection?",
+                "Which crew could do structural steel repair in Western Mass?"]
+    ec = st.columns(len(examples))
+    for i, ex in enumerate(examples):
+        if ec[i].button(ex, key=f"ex{i}"):
+            st.session_state["q"] = ex
+    q = st.text_input("Question", key="q")
+    if q and llm.available():
+        with st.spinner("Agent working…"):
+            res = ai.ask(q)
+        for k, stp in enumerate(res["steps"], 1):
+            args = ", ".join(f"{a}={v!r}" for a, v in stp["args"].items())
+            with st.expander(f"Step {k}: called {stp['tool']}({args}) → {stp['n_rows']} rows"):
+                st.json(stp["result"], expanded=False)
+        st.markdown(res["answer"])
+        if res["dropped"]:
+            st.warning(f"Removed {len(res['dropped'])} id(s) the tools never returned: {res['dropped']}")
+        byid = {f["id"]: f for f in findings}
+        for cid in res["cited"]:
+            if cid in byid:
+                f = byid[cid]
+                ev = next((e for e in f["evidence"] if "file" in e), {})
+                st.info(f"**[{cid}] {f['bdept']} {f['town']}** — {f['title']}  \n"
+                        f"📄 `{ev.get('file')}` p.{ev.get('page')} · 🟧 SIMULATED report")
+    elif q:
+        st.warning("Offline mode: the agent needs a model. The queue and bridge pages still work.")
 
 # ------------------------------------------------------------------ audit
 with tab_audit:
@@ -284,3 +404,7 @@ with tab_audit:
         st.download_button("Export audit log (CSV)", AUDIT.read_bytes(), file_name="bridgewatch_audit_log.csv")
     else:
         st.caption("No decisions yet. Every approve/reject is recorded here with evidence and the AI model used.")
+
+st.divider()
+st.caption("Draft for human review. Not an engineering determination. · Hackathon exercise on public and "
+           "simulated data; simulated findings are not real bridge conditions.")
