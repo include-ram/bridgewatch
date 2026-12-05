@@ -17,22 +17,36 @@ LABEL = {"bridges": "DERIVED (NBI 2025)", "history": "DERIVED (NBI 1992-2025)",
          "public_report": "PUBLIC report"}
 
 
-@lru_cache(maxsize=1)
 def _bridges():
-    b = pd.read_csv(DATA / "DERIVED_bridges.csv", dtype=str, low_memory=False)
+    # current data = provided file + active user corrections (data_store); recomputed on change
+    import data_store as DS
+    return _bridges_v(DS.version())
+
+
+@lru_cache(maxsize=8)
+def _bridges_v(_ver):
+    import data_store as DS
+    b = DS.table("bridges").copy()
     b["REGION"] = b.HIGHWAY_DISTRICT_002.map(lambda d: "Western Mass" if d == "01" else "Greater Boston")
     b["BDEPT"] = b.STRUCTURE_NUMBER_008.str[0] + "-" + b.STRUCTURE_NUMBER_008.str[1:3] + "-" + b.STRUCTURE_NUMBER_008.str[3:6]
     return b
 
 
-@lru_cache(maxsize=1)
 def _history():
-    return pd.read_csv(DATA / "DERIVED_rating_history.csv", dtype=str, low_memory=False)
+    import data_store as DS
+    return DS.table("rating_history")
 
 
-@lru_cache(maxsize=1)
 def _wo():
-    return pd.read_csv(DATA / "SIMULATED_work_orders.csv", dtype=str)
+    import data_store as DS
+    return DS.table("work_orders")
+
+
+def _edited(table, key_values):
+    """Fields of this record changed by a user correction: {col: {source_value, new_value, who, at, reason}}."""
+    import data_store as DS
+    e = DS.edits_for(table, key_values)
+    return {c: {k: v[k] for k in ("source_value", "new_value", "who", "at", "reason")} for c, v in e.items()} or None
 
 
 def _findings():
@@ -81,6 +95,7 @@ def find_bridges(town: str = None, query: str = None, region: str = None, poor_o
              "super": r.SUPERSTRUCTURE_COND_059, "sub": r.SUBSTRUCTURE_COND_060,
              "condition": {"G": "Good", "F": "Fair", "P": "Poor"}.get(r.BRIDGE_CONDITION),
              "adt": r.ADT_029, "nbi_last_inspection_item90": _item90(r.DATE_OF_INSPECT_090),
+             "edited_fields": _edited("bridges", [r.STRUCTURE_NUMBER_008]),
              "label": LABEL["bridges"]} for r in b.head(limit).itertuples()]
 
 
@@ -94,6 +109,7 @@ def get_bridge_history(bridge_id: str) -> list[dict]:
              "super": r.SUPERSTRUCTURE_COND_059, "sub": r.SUBSTRUCTURE_COND_060,
              "channel": r.CHANNEL_COND_061, "culvert": r.CULVERT_COND_062,
              "nbi_last_inspection_item90": _item90(r.DATE_OF_INSPECT_090),
+             "edited_fields": _edited("rating_history", [r.CURRENT_STRUCTURE_NUMBER_008, r.NBI_YEAR]),
              "source": "NBI inventory record - NOT an inspection report",
              "label": LABEL["history"]} for r in h.itertuples()]
 
@@ -226,7 +242,8 @@ def get_work_orders(bridge_id: str, since: str = None, limit: int = 25) -> list[
     w = w.sort_values("DATE_OPENED", ascending=False)
     return [{"work_order_id": r.WORK_ORDER_ID, "bridge_id": sn, "date": r.DATE_OPENED,
              "work_type": r.WORK_TYPE, "category": r.CATEGORY, "crew": r.CREW,
-             "status": r.STATUS, "label": LABEL["work_orders"]} for r in w.head(limit).itertuples()]
+             "status": r.STATUS, "edited_fields": _edited("work_orders", [r.WORK_ORDER_ID]),
+             "label": LABEL["work_orders"]} for r in w.head(limit).itertuples()]
 
 
 TASK_KEYWORDS = {
@@ -268,7 +285,8 @@ def check_crew_fit(task_type: str, region: str = None, on_date: str = None) -> l
     Returns one row per crew with the fields that decided it. BOOKED_THROUGH is reported
     as 'booked through', never as an availability slot."""
     from datetime import date as _date
-    crews = pd.read_csv(DATA / "SIMULATED_crews_calendar.csv", dtype=str)
+    import data_store as DS
+    crews = DS.table("crews")
     if task_type not in TASK_KEYWORDS:
         return [{"result": "Needs staff to choose task type", "why": f"unknown task type '{task_type}'",
                  "valid_task_types": list(TASK_KEYWORDS), "label": LABEL["crews"]}]

@@ -522,7 +522,8 @@ def test_brief_does_not_modify_source_pdfs():
 
 
 def _txt(pdf):
-    return " ".join(p.get_text() for p in fitz.open("pdf", pdf)).replace("ﬁ", "fi")
+    t = " ".join(p.get_text() for p in fitz.open("pdf", pdf)).replace("ﬁ", "fi").replace("ﬂ", "fl")
+    return re.sub(r"\s+", " ", t)     # table cells wrap long values across lines
 
 
 def test_ui_brief_live_for_selected_bridge(app):
@@ -686,3 +687,83 @@ def test_agent_tools_expose_item90_month_year():
     fb = next(x for x in T.find_bridges(query="A13001") if x["bridge_id"] == "A130010KBDOTNBI")
     assert fb["nbi_last_inspection_item90"] == {"raw": "924", "mmyy": "0924", "month_year": "September 2024"}
     assert T.get_bridge_history("A-13-001")[-1]["nbi_last_inspection_item90"]["month_year"] == "September 2024"
+
+
+# =================================================================== user corrections (real-time, auditable)
+import data_store as DS  # noqa: E402
+
+
+def _flag_present(sn="A130010KBDOTNBI", kind="UNADDRESSED"):
+    f = json.loads((config.OUT / "findings.json").read_text(encoding="utf-8"))
+    return any(x["structure_number"] == sn and x["kind"] == kind for x in f)
+
+
+def test_corrections_apply_everywhere_and_revert(app):
+    src = {n: hashlib.sha256((DATA / s["file"]).read_bytes()).hexdigest() for n, s in DS.TABLES.items()}
+    ids = []
+    try:
+        ids += DS.save("bridges", [{"key": ["A130010KBDOTNBI"], "col": "DECK_COND_058", "new": "5"}],
+                       "QA engineer", "Field visit found deck worse")
+        ids += DS.save("work_orders", [{"add": {"WORK_ORDER_ID": "WO-QA-1", "STRUCTURE_NUMBER_008": "A130010KBDOTNBI",
+                                                "BDEPT": "A-13-001", "TOWN": "Ashfield", "DATE_OPENED": "2026-12-02",
+                                                "WORK_TYPE": "Emergency shoring / temporary repair",
+                                                "CATEGORY": "Emergency", "CREW": "D1-CONTRACTOR", "STATUS": "Open"}}],
+                       "QA engineer", "Contractor mobilised for scour shoring")
+        # tools / agent data
+        b = next(x for x in T.find_bridges(query="A13001") if x["bridge_id"] == "A130010KBDOTNBI")
+        assert b["deck"] == "5" and b["edited_fields"]["DECK_COND_058"]["source_value"] == "6"
+        assert not _flag_present()                                     # flags recomputed immediately
+        # running app (rerun picks it up)
+        app.session_state["main_tab"] = "Bridge detail"
+        app.run()
+        _open_bridge(app, "A130010KBDOTNBI")
+        assert {m.label: m.value for m in app.metric}["Deck ✏️"] == "5"
+        assert any("correction(s) apply to this bridge" in c.value for c in app.caption)
+        assert not any("A-13-001" in e.label and "scour" in e.label for e in app.expander)
+        txt = _txt(app.session_state["brief_current"]["pdf"])
+        assert "(corrected; source value 6)" in txt and "Field visit found deck worse" in txt
+    finally:
+        for cid in ids:
+            DS.revert(cid, "QA engineer", "test cleanup")
+    assert _flag_present()
+    assert next(x for x in T.find_bridges(query="A13001") if x["bridge_id"] == "A130010KBDOTNBI")["deck"] == "6"
+    assert src == {n: hashlib.sha256((DATA / s["file"]).read_bytes()).hexdigest() for n, s in DS.TABLES.items()}
+    log = list(csv.DictReader(open(config.OUT / "audit_log.csv", encoding="utf-8")))
+    assert {"Data corrected", "Row added", "Correction reverted"} <= {r["decision"] for r in log}
+
+
+def test_corrections_validation():
+    bad = [("bridges", [{"key": ["A130010KBDOTNBI"], "col": "DECK_COND_058", "new": "12"}], "r"),
+           ("bridges", [{"key": ["A130010KBDOTNBI"], "col": "DECK_COND_058", "new": "4"}], " "),
+           ("bridges", [{"key": ["A130010KBDOTNBI"], "col": "STRUCTURE_NUMBER_008", "new": "X"}], "r"),
+           ("work_orders", [{"key": ["WO-B-002515"], "col": "DATE_OPENED", "new": "12/02/2026"}], "r"),
+           ("bridges", [{"add": {"STRUCTURE_NUMBER_008": "NEW"}}], "r")]
+    for t, ch, reason in bad:
+        with pytest.raises(ValueError):
+            DS.save(t, ch, "QA", reason)
+
+
+def test_edit_screen_renders(app):
+    app.radio(key="data_mode").set_value("Edit data (corrections)").run()
+    assert not app.exception
+    assert any("never modified" in i.value for i in app.info)
+    for t in DS.TABLES:
+        app.selectbox(key="edit_table").set_value(t).run()
+        assert not app.exception, t
+
+
+
+def test_every_brief_is_complete_and_within_margins():
+    """Regression for silent content loss: the PDF layout engine used to draw past the page edge."""
+    f = json.loads((config.OUT / "findings.json").read_text(encoding="utf-8"))
+    for sn in ["A130010KBDOTNBI", "B160614RMDOTNBI", "B160813HPDOT634", "B160444TEDOTNBI", "A130200FMMUNNBI"]:
+        doc = fitz.open("pdf", BR.build_brief(sn, generated="T"))
+        txt = _txt(doc.tobytes())
+        for need in ("5. Inspection findings", "6. Work orders", "Corrections applied", "7. Engineer notes"):
+            assert need in txt, (sn, need)
+        assert all(f"[{x['id']}]" in txt for x in f if x["structure_number"] == sn)
+        for p in doc:
+            if p.get_text().lstrip().startswith("Cited report page"):
+                continue
+            assert all(b[3] <= 741 or "BridgeWatch Bridge Brief" in b[4] or "organizes source data" in b[4]
+                       for b in p.get_text("blocks")), sn

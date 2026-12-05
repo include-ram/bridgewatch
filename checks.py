@@ -19,13 +19,17 @@ from config import (AS_OF, CRITICAL_FOLLOWUP_DAYS, COMPONENTS, DATA, EXPECTED_UR
 
 # ---------------------------------------------------------------- reference data
 def load():
-    b = pd.read_csv(DATA / "DERIVED_bridges.csv", low_memory=False, dtype=str)
-    wo = pd.read_csv(DATA / "SIMULATED_work_orders.csv", dtype=str)
-    wo["DATE_OPENED"] = pd.to_datetime(wo.DATE_OPENED).dt.date
-    crews = pd.read_csv(DATA / "SIMULATED_crews_calendar.csv", dtype=str)
-    uc = pd.read_csv(DATA / "DERIVED_unit_costs.csv", dtype={"item_no": str})
-    proj = pd.read_csv(DATA / "DERIVED_projects.csv", dtype=str)
-    hist = pd.read_csv(DATA / "DERIVED_rating_history.csv", low_memory=False, dtype=str)
+    # current data = provided files + active user corrections (data_store); copies, never the cache
+    import data_store as DS
+    b = DS.table("bridges").copy()
+    wo = DS.table("work_orders").copy()
+    wo["DATE_OPENED"] = pd.to_datetime(wo.DATE_OPENED, errors="coerce").dt.date
+    crews = DS.table("crews").copy()
+    uc = DS.table("unit_costs").copy()
+    for c in ("quantity", "office_estimate_unit", "low_bid_unit", "avg_other_bids_unit"):
+        uc[c] = pd.to_numeric(uc[c], errors="coerce")
+    proj = DS.table("projects").copy()
+    hist = DS.table("rating_history").copy()
     return b, wo, crews, uc, proj, hist
 
 

@@ -12,3 +12,4 @@ out/brief_*.pdf
 out/drafts/
 out/reviews.json
 out/reviews.tmp
+out/corrections.sqlite

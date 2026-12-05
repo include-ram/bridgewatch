@@ -83,7 +83,8 @@ def _mtime(p):
 def data_version() -> tuple:
     """Changes whenever app-created data the brief reads is saved or refreshed."""
     return tuple(_mtime(OUT / n) for n in ("findings.json", "reports.json", "decisions.json",
-                                           "audit_log.csv", "reviews.json", "bridgewatch.sqlite"))
+                                           "audit_log.csv", "reviews.json", "bridgewatch.sqlite",
+                                           "corrections.sqlite"))
 
 
 def dataset_as_of() -> str:

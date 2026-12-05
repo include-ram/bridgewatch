@@ -57,9 +57,15 @@ def load_findings():  # not cached: checks.py may refresh it
     return json.loads((OUT / "findings.json").read_text(encoding="utf-8"))
 
 
-@st.cache_data
 def load_bridges():
-    b = pd.read_csv(DATA / "DERIVED_bridges.csv", low_memory=False, dtype=str)
+    import data_store as DS
+    return _load_bridges(DS.version())
+
+
+@st.cache_data
+def _load_bridges(ver):  # no leading underscore: st.cache_data must hash the version
+    import data_store as DS
+    b = DS.table("bridges").copy()
 
     def dms(v, deg_len):
         v = str(v).zfill(deg_len + 6)
@@ -234,19 +240,91 @@ tab_q, tab_bridge, tab_ask, tab_map, tab_scan, tab_audit, tab_data = st.tabs(
 
 # ------------------------------------------------------------------ dataset browser
 with tab_data:
-    st.markdown("Browse the hackathon data as provided. **PUBLIC** = real published, "
+    import data_store as DS
+    st.markdown("Browse or correct the hackathon data. **PUBLIC** = real published, "
                 "**DERIVED** = built from public sources, **SIMULATED** = synthetic stand-in.")
-    kind = st.radio("Show", ["Tables (CSV)", "Report PDFs"], horizontal=True)
+    kind = st.radio("Show", ["Tables (as provided)", "Edit data (corrections)", "Report PDFs"], horizontal=True,
+                    key="data_mode")
     if kind.startswith("Tables"):
         csvs = sorted(p.name for p in DATA.glob("*.csv"))
         fname = st.selectbox("File", csvs)
         df = pd.read_csv(DATA / fname, dtype=str, low_memory=False)
-        st.caption(f"{len(df):,} rows × {df.shape[1]} columns")
+        st.caption(f"{len(df):,} rows × {df.shape[1]} columns · the provided file, without corrections")
         q = st.text_input("Filter rows containing (e.g. a bridge number like B-16-061 or B16061)")
         if q:
             df = df[df.apply(lambda r: r.str.contains(q, case=False, na=False, regex=False).any(), axis=1)]
             st.caption(f"{len(df):,} matching rows")
         st.dataframe(df.head(2000), hide_index=True, width="stretch", height=480)
+    elif kind.startswith("Edit"):
+        st.info("Any value in these tables can be corrected. The provided dataset files are never modified: "
+                "each change is saved as a correction (original value kept, who / when / why recorded, "
+                "audit-logged, revertible) and applied immediately everywhere — queue flags are recomputed, "
+                "and Bridge detail, the Bridge Brief and the chatbot use the corrected value, marked as edited. "
+                "Report PDFs and the values printed in them are evidence and are not editable.")
+        tname = st.selectbox("Table", list(DS.TABLES), format_func=lambda k: f"{DS.TABLES[k]['title']} · "
+                             f"{DS.TABLES[k]['label']}", key="edit_table")
+        spec = DS.TABLES[tname]
+        cur = DS.table(tname)
+        flt = st.text_input("Find rows (text in any column, e.g. A13001 or WO-B-002515)", key=f"edit_q_{tname}")
+        view_df = cur[cur.apply(lambda r: r.str.contains(flt, case=False, regex=False).any(), axis=1)] if flt else cur
+        if len(view_df) > 300:
+            st.caption(f"{len(view_df):,} rows match — showing the first 300; narrow the search to edit others.")
+        view_df = view_df.head(300).reset_index(drop=True)
+        st.caption(f"Key column(s) {spec['key']} identify the record and can't be edited."
+                   + (" Add a row at the bottom of the grid to record a new work order." if spec["add_rows"] else ""))
+        edited = st.data_editor(view_df, key=f"editor_{tname}_{flt}", hide_index=True, width="stretch", height=380,
+                                disabled=spec["key"] if not spec["add_rows"] else False,
+                                num_rows="dynamic" if spec["add_rows"] else "fixed")
+        keys = spec["key"]
+        kf = lambda r: tuple(str(r[k]) for k in keys)                                     # noqa: E731
+        before = {kf(r): r for _, r in view_df.iterrows()}
+        changes, removed = [], []
+        for _, r in edited.fillna("").astype(str).iterrows():
+            k = kf(r)
+            if k in before:
+                for c in view_df.columns:
+                    if c not in keys and str(r[c]) != str(before[k][c]):
+                        changes.append({"key": list(k), "col": c, "new": r[c]})
+            elif any(str(v).strip() for v in r.values):
+                changes.append({"add": r.to_dict()})
+        after_keys = {kf(r) for _, r in edited.fillna("").astype(str).iterrows()}
+        removed = [k for k in before if k not in after_keys]
+        if removed:
+            st.warning("Deleting rows isn't supported (records are kept for the audit trail). Change a field "
+                       "such as STATUS instead. Removed rows will be ignored.")
+        reason = st.text_input("Reason for these changes (required)", key=f"edit_reason_{tname}")
+        st.caption(f"{len(changes)} pending change(s) · will be saved as **{engineer}**")
+        if st.button("💾 Save changes", key=f"edit_save_{tname}", disabled=not changes or not reason.strip()):
+            try:
+                ids = DS.save(tname, changes, engineer, reason)
+                st.session_state["edit_msg"] = (f"Saved {len(ids)} change(s) to {spec['title']} — flags recomputed; "
+                                                "all views now use the corrected data.")
+                st.session_state.pop(f"editor_{tname}_{flt}", None)
+                st.rerun()
+            except ValueError as e:
+                st.error(f"Not saved: {e}")
+        if st.session_state.get("edit_msg"):
+            st.success(st.session_state.pop("edit_msg"))
+        st.markdown("**Corrections log** (newest first; originals kept)")
+        hist = DS.history()
+        if hist.empty:
+            st.caption("No corrections yet.")
+        else:
+            st.dataframe(hist[["id", "at", "who", "tbl", "row_key", "col", "source_value", "previous_value",
+                               "new_value", "reason", "active", "reverted_at", "reverted_by", "revert_reason"]],
+                         hide_index=True, width="stretch", height=240)
+            act = hist[hist.active == 1]
+            if not act.empty:
+                r1, r2, r3 = st.columns([2, 4, 1], vertical_alignment="bottom")
+                cid = r1.selectbox("Revert correction #", act.id.tolist(), key="rev_id")
+                rr = r2.text_input("Reason for revert (required)", key="rev_reason")
+                if r3.button("↩ Revert", key="rev_btn", disabled=not rr.strip()):
+                    try:
+                        DS.revert(int(cid), engineer, rr)
+                        st.session_state["edit_msg"] = f"Correction #{cid} reverted — all views updated."
+                        st.rerun()
+                    except ValueError as e:
+                        st.error(f"Not reverted: {e}")
     else:
         folder = st.selectbox("Folder", list(REPORT_DIRS), format_func=lambda k: REPORT_DIRS[k].name)
         pdfs = sorted(p.name for p in REPORT_DIRS[folder].glob("*.pdf"))
@@ -424,12 +502,20 @@ with tab_bridge:
     with left:
         st.caption(f"Crosses {b.FEATURES_DESC_006A.strip()} · built {b.YEAR_BUILT_027} · ADT {b.ADT_029} · "
                    f"detour {b.DETOUR_KILOS_019} km · owner code {b.OWNER_022} · 🟩 DERIVED (NBI 2025)")
+        import data_store as _DS
+        _bridge_edits = _DS.edits_for("bridges", [sn])
+        _bridge_corr = _DS.corrections_for_bridge(sn)
         m1, m2, m3, m4, m5 = st.columns(5)
         for col, (lbl, c) in zip((m1, m2, m3, m4, m5), [("Deck", "DECK_COND_058"), ("Superstructure", "SUPERSTRUCTURE_COND_059"),
                                                        ("Substructure", "SUBSTRUCTURE_COND_060"), ("Channel", "CHANNEL_COND_061"),
                                                        ("Culvert", "CULVERT_COND_062")]):
-            col.metric(lbl, b[c])
-        st.caption("↑ NBI 2025 inventory values (🟩 DERIVED) — not taken from an inspection report.")
+            e = _bridge_edits.get(c)
+            col.metric(lbl + (" ✏️" if e else ""), b[c],
+                       help=(f"Corrected by {e['who']} at {e['at']}: source value {e['source_value']!r} -> "
+                             f"{e['new_value']!r}. Reason: {e['reason']}") if e else None)
+        st.caption("↑ NBI 2025 inventory values (🟩 DERIVED) — not taken from an inspection report."
+                   + (f" ✏️ = corrected in this app ({len(_bridge_corr)} correction(s) apply to this bridge; "
+                      "originals kept — see Dataset → Edit data)." if _bridge_corr else ""))
 
         # ---- reconciliation: report (as printed) vs NBI, side by side, each clickable
         ev = T.get_report_evidence(sn)

@@ -131,6 +131,8 @@ def gather(sn: str) -> dict:
     return {"sn": sn, "row": row, "flags": flags, "reports": reports, "report_status": ev["status"],
             "recs": recs,
             "history": T.get_bridge_history(sn), "work_orders": T.get_work_orders(sn, limit=15),
+            "corrections": __import__("data_store").corrections_for_bridge(sn),
+            "bridge_edits": __import__("data_store").edits_for("bridges", [sn]),
             "review": RS.get_review(sn), "dataset_as_of": RS.dataset_as_of(), "app_data_as_of": RS.app_data_as_of(),
             "public": public, "decisions": {k: v for k, v in decisions.items() if k in {f["id"] for f in flags}},
             "audit": audit}
@@ -191,8 +193,11 @@ def summary_html(g, generated, engineer):
     h.append(f"<h2>2. Current condition ratings — two separate sources</h2>")
     h.append(f"<p><b>NBI 2025 record</b> {tag('DERIVED (NBI)')} · last inspection (Item 90, MMYY "
              f"{raw90.zfill(4) if raw90.isdigit() else NA}): {esc(nbi_month_text(raw90)) if raw90 else NA}</p>")
+    def nbi_cell(c):
+        e = g["bridge_edits"].get(c)
+        return esc(r.get(c)) + (f" <b>(corrected; source value {esc(e['source_value'])})</b>" if e else "")
     h.append("<table><tr><th>Item</th><th>NBI 2025 value</th></tr>"
-             + "".join(f"<tr><td>{k} {n}</td><td>{esc(r.get(c))}</td></tr>" for k, (n, c) in ITEMS.items())
+             + "".join(f"<tr><td>{k} {n}</td><td>{nbi_cell(c)}</td></tr>" for k, (n, c) in ITEMS.items())
              + "</table>")
     if not g["reports"]:
         h.append(f"<p><b>Inspection report ratings:</b> {NA} — no inspection report on file for this bridge.</p>")
@@ -248,7 +253,7 @@ def summary_html(g, generated, engineer):
         h.append("<table>" + "".join(
             f"<tr><td>{tag(e.get('label', 'SIMULATED report'))}</td><td>"
             + (f"{esc(e['file'])} p.{e['page']}" + (f" — {esc(e['role'])}" if e.get("role") else "")
-               if "file" in e else f"{esc(e.get('dataset') or e.get('rule'))}: {esc(e.get('note'))}")
+               if "file" in e else f"{esc(e.get('dataset') or e.get('rule'))}: {esc(short_note(e.get('note')))}")
             + "</td></tr>" for e in f["evidence"]) + "</table>")
     if g["public"]:
         h.append(f"<p><b>Findings extracted from the public report(s)</b> {tag('PUBLIC report')} — "
@@ -278,6 +283,17 @@ def summary_html(g, generated, engineer):
         h.append(f"<p>{NA} — no work orders for this bridge in the provided dataset.</p>")
 
     # 7. decisions
+    h.append("<h2>Corrections applied to this bridge's data</h2>")
+    if g["corrections"]:
+        h.append("<p class='small'>Values below were changed in this app; the provided dataset files are "
+                 "unchanged and the source values are kept.</p><table><tr><th>When</th><th>By</th><th>Table</th>"
+                 "<th>Field</th><th>Source value</th><th>New value</th><th>Reason</th></tr>"
+                 + "".join(f"<tr><td>{esc(c['at'])}</td><td>{esc(c['who'])}</td><td>{esc(c['tbl'])}</td>"
+                           f"<td>{esc(c['col'] if c['kind'] == 'edit' else 'new row')}</td>"
+                           f"<td>{esc(c['source_value'])}</td><td>{esc(c['new_value'])[:160]}</td>"
+                           f"<td>{esc(c['reason'])}</td></tr>" for c in g["corrections"]) + "</table>")
+    else:
+        h.append(f"<p>{NA} — no corrections to this bridge's data; all values are as provided.</p>")
     h.append("<h2>7. Engineer notes and logged decisions</h2>")
     rv = g["review"]
     h.append("<p><b>Bridge review</b> (engineer input, saved in the app)</p><table>"
@@ -294,6 +310,31 @@ def summary_html(g, generated, engineer):
     h.append(f"<p class='small'>Cited report pages follow, with highlights only where the evidence locator "
              "confirmed the exact value or quote.</p>")
     return "\n".join(h)
+
+
+def short_note(note, limit=420):
+    """Keep table cells short enough to lay out (one cell can't split across pages). Long
+    related-work-order lists are cut with a count; the full list is in section 6 and the app."""
+    note = note or ""
+    if len(note) <= limit:
+        return note
+    head = note[:limit].rsplit(";", 1)[0]
+    rest = note[len(head):].count(";") + 1
+    return f"{head}; … and {rest} more (see section 6 / the app for the full list)"
+
+
+def chunk_tables(html_text: str, rows: int = 4) -> str:
+    """Split long tables into consecutive tables of <= `rows` rows (repeating a header row of
+    <th> cells), so the layout engine can break pages between them instead of overflowing."""
+    def split(m):
+        body = m.group(1)
+        trs = re.findall(r"<tr>.*?</tr>", body, re.S)
+        if len(trs) <= rows + 1:
+            return m.group(0)
+        head = trs[0] if "<td" not in trs[0] else ""
+        data = trs[1:] if head else trs
+        return "".join(f"<table>{head}{''.join(data[i:i + rows])}</table>" for i in range(0, len(data), rows))
+    return re.sub(r"<table>(.*?)</table>", split, html_text, flags=re.S)
 
 
 # ------------------------------------------------------------------ evidence pages
@@ -369,17 +410,48 @@ def build_brief(sn: str, engineer: str = "", generated: str = None) -> bytes:
     loc = locator_png(sn)
     if loc:
         arch.add(loc[0], "locator.png")
-    story = fitz.Story(html=summary_html(g, generated, engineer), user_css=CSS, archive=arch)
+    # Measure-then-place layout. PyMuPDF's own page splitting overshoots the page when it can't split
+    # a block, so we paginate ourselves: split into small blocks (paragraph / table chunk / image;
+    # a heading stays with the block after it), measure each block's height, start a new page when
+    # it doesn't fit, then place it into a box exactly its height. A block taller than a whole page
+    # raises - content is never drawn past the margin or silently dropped.
+    blocks = [b for b in re.split(r"(?=<h2>|<p[ >]|<table>|<img )",
+                                  chunk_tables(summary_html(g, generated, engineer))) if b.strip()]
+    merged = []
+    for b in blocks:                                # keep headings with their first block
+        if merged and merged[-1].lstrip().startswith("<h2>") and "</h2>" in merged[-1] \
+                and merged[-1].rstrip().endswith("</h2>"):
+            merged[-1] += b
+        else:
+            merged.append(b)
     buf = io.BytesIO()
     writer = fitz.DocumentWriter(buf)
     mediabox = fitz.paper_rect("letter")
     where = mediabox + (40, 40, -40, -52)
-    more = 1
-    while more:
-        dev = writer.begin_page(mediabox)
-        more, _ = story.place(where)
+
+    def height(block):
+        more, filled = fitz.Story(html=block, user_css=CSS, archive=arch).place(
+            fitz.Rect(where.x0, 0, where.x1, 20000))
+        return fitz.Rect(filled).y1
+
+    dev = writer.begin_page(mediabox)
+    y = where.y0
+    for block in merged:
+        h = height(block)
+        if h > where.height:
+            raise RuntimeError(f"Bridge Brief layout: a block is {h:.0f} pt tall, taller than a page "
+                               f"({where.height:.0f} pt)")
+        if y + h > where.y1:
+            writer.end_page()
+            dev = writer.begin_page(mediabox)
+            y = where.y0
+        story = fitz.Story(html=block, user_css=CSS, archive=arch)
+        more, filled = story.place(fitz.Rect(where.x0, y, where.x1, min(where.y1, y + h + 2)))
+        if more or fitz.Rect(filled).y1 > where.y1 + 1:
+            raise RuntimeError("Bridge Brief layout: block did not fit where it was measured to fit")
         story.draw(dev)
-        writer.end_page()
+        y = fitz.Rect(filled).y1 + 2
+    writer.end_page()
     writer.close()
     doc = fitz.open("pdf", buf.getvalue())
 

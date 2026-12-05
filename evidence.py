@@ -150,14 +150,14 @@ def render(file: str, page: int, rects=(), zoom: float = 1.6, clip_to=None) -> b
 
 
 # ------------------------------------------------------------------ NBI record
-@lru_cache(maxsize=1)
 def _bridges():
-    return pd.read_csv(DATA / "DERIVED_bridges.csv", dtype=str, low_memory=False)
+    import data_store as DS
+    return DS.table("bridges")
 
 
-@lru_cache(maxsize=1)
 def _history():
-    return pd.read_csv(DATA / "DERIVED_rating_history.csv", dtype=str, low_memory=False)
+    import data_store as DS
+    return DS.table("rating_history")
 
 
 NBI_FIELDS = ["STRUCTURE_NUMBER_008", "TOWN", "FACILITY_CARRIED_007", "FEATURES_DESC_006A",
@@ -180,6 +180,7 @@ def nbi_record(structure_number: str, year: str = "2025") -> dict:
     return {
         "source": "DERIVED NBI record (database row) - not an inspection report, not a PDF",
         "table_row": {"file": "DERIVED_bridges.csv", "fields": fields} if fields else None,
+        "edited_fields": __import__("data_store").edits_for("bridges", [structure_number]),
         "history_row": {"file": "DERIVED_rating_history.csv", "key": "CURRENT_STRUCTURE_NUMBER_008",
                         "NBI_YEAR": year,
                         "fields": hy.iloc[0][["NBI_YEAR", "STRUCTURE_NUMBER_008", "CURRENT_STRUCTURE_NUMBER_008",
